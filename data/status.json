@@ -1289,5 +1289,46 @@
         "last_success": "2026-12-30"
       }
     }
+  },
+  "ro": {
+    "checked_on": "2026-12-30",
+    "providers": {
+      "omv": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "petrom": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "eldrive": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "evconnect": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "mol": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "eon": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "evspots": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "rompetrol": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "sibiu": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      }
+    }
   }
 }

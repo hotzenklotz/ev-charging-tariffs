@@ -1,0 +1,792 @@
+{
+  "schema_version": 1,
+  "country": "RO",
+  "currency": "RON",
+  "vat_included": true,
+  "timezone": "Europe/Bucharest",
+  "providers": [
+    {
+      "id": "omv",
+      "name": "OMV eMotion",
+      "url": "https://www.omv.ro/ro/mobilitate/mobilitate-electrica/abonamente-si-tarife"
+    },
+    {
+      "id": "petrom",
+      "name": "Petrom (OMV eMotion)",
+      "url": "https://www.petrom.ro/ro/mobilitate/mobilitate-electrica/aplicatia-emotion"
+    },
+    {
+      "id": "eldrive",
+      "name": "Eldrive",
+      "url": "https://www.eldrive.eu/ro-ro/pricing"
+    },
+    {
+      "id": "evconnect",
+      "name": "EVconnect / Voltrelli",
+      "url": "https://evconnect.ro/tarife"
+    },
+    {
+      "id": "mol",
+      "name": "MOL Plugee",
+      "url": "https://molplugee.ro/ro/tarife"
+    },
+    {
+      "id": "eon",
+      "name": "E.ON Drive",
+      "url": "https://www.edri.com/ro-ro/tariffs"
+    },
+    {
+      "id": "evspots",
+      "name": "EV Spots",
+      "url": "https://evspots.ro/pret-incarcare/"
+    },
+    {
+      "id": "rompetrol",
+      "name": "Rompetrol EV-Charge",
+      "url": "https://www.rompetrol.ro/ev-charge"
+    },
+    {
+      "id": "sibiu",
+      "name": "Municipiul Sibiu (SPADPP)",
+      "url": "https://spadpp.sibiu.ro/Statie_incarcare"
+    }
+  ],
+  "tariffs": [
+    {
+      "id": "omv-premium-plus",
+      "provider": "omv",
+      "name": "eMotion Premium Plus",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 11.98,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 2.09,
+              "price_max": 2.59,
+              "precision": "range"
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "per_minute": 0.35,
+                "after_minutes": 120,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.omv.ro/ro/mobilitate/mobilitate-electrica/abonamente-si-tarife",
+            "method": "scraped"
+          },
+          "notes": "The price depends on the charging speed, \"ultra-rapidă\" / \"rapidă\" / \"semi-rapidă\": 2.59 / 2.29 / 2.09 lei. The page does not say from which power they apply. The fee per minute applies to ultra fast charging.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "omv-premium",
+      "provider": "omv",
+      "name": "eMotion Premium",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 2.14,
+              "price_max": 2.79,
+              "precision": "range"
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "per_minute": 0.35,
+                "after_minutes": 120,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.omv.ro/ro/mobilitate/mobilitate-electrica/abonamente-si-tarife",
+            "method": "scraped"
+          },
+          "notes": "The price depends on the charging speed, \"ultra-rapidă\" / \"rapidă\" / \"semi-rapidă\": 2.79 / 2.49 / 2.14 lei. The page does not say from which power they apply. The description of the plan states 2.19 instead of 2.14 lei. The fee per minute applies to ultra fast charging.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "omv-adhoc",
+      "provider": "omv",
+      "name": "eMotion Basic",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 2.19,
+              "price_max": 2.99,
+              "precision": "range"
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "per_minute": 0.35,
+                "after_minutes": 120,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.omv.ro/ro/mobilitate/mobilitate-electrica/abonamente-si-tarife",
+            "method": "scraped"
+          },
+          "notes": "The price depends on the charging speed, \"ultra-rapidă\" / \"rapidă\" / \"semi-rapidă\": 2.99 / 2.69 / 2.19 lei. The page does not say from which power they apply. The fee per minute applies to ultra fast charging.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "petrom-premium-plus",
+      "provider": "petrom",
+      "name": "eMotion Premium Plus",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 11.98,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 2.06,
+              "price_max": 2.54,
+              "precision": "range"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.petrom.ro/ro/mobilitate/mobilitate-electrica/aplicatia-emotion",
+            "method": "scraped"
+          },
+          "notes": "The price depends on the charging speed, three levels without a name: 2.54 / 2.24 / 2.06 lei. The page does not say from which power they apply. The description of the plan states 2.09 instead of 2.06 lei. Paid in the OMV eMotion app or, with Basic, at the terminal.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "petrom-premium",
+      "provider": "petrom",
+      "name": "eMotion Premium",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 2.11,
+              "price_max": 2.74,
+              "precision": "range"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.petrom.ro/ro/mobilitate/mobilitate-electrica/aplicatia-emotion",
+            "method": "scraped"
+          },
+          "notes": "The price depends on the charging speed, three levels without a name: 2.74 / 2.44 / 2.11 lei. The page does not say from which power they apply. The description of the plan states 2.49 instead of 2.44 lei. Paid in the OMV eMotion app or, with Basic, at the terminal.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "petrom-adhoc",
+      "provider": "petrom",
+      "name": "eMotion Basic",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 2.16,
+              "price_max": 2.94,
+              "precision": "range"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.petrom.ro/ro/mobilitate/mobilitate-electrica/aplicatia-emotion",
+            "method": "scraped"
+          },
+          "notes": "The price depends on the charging speed, three levels without a name: 2.94 / 2.64 / 2.16 lei. The page does not say from which power they apply. Paid in the OMV eMotion app or, with Basic, at the terminal.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eldrive-app",
+      "provider": "eldrive",
+      "name": "Eldrive",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 2.55,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 2.55,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 24,
+                "up_to": 400
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.eldrive.eu/ro-ro/pricing",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eldrive-smart",
+      "provider": "eldrive",
+      "name": "Eldrive SMART",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 29,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 1.9,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 1.9,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.eldrive.eu/ro-ro/pricing",
+            "method": "scraped"
+          },
+          "notes": "For private customers only. Covers up to 250 kWh per month, after that the standard prices apply.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eldrive-pro",
+      "provider": "eldrive",
+      "name": "Eldrive PRO",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 55,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 1.75,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 1.75,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.eldrive.eu/ro-ro/pricing",
+            "method": "scraped"
+          },
+          "notes": "For private customers only. Covers up to 250 kWh per month, after that the standard prices apply.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "evconnect-app",
+      "provider": "evconnect",
+      "name": "Voltrelli",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 1.72,
+              "price_max": 1.92,
+              "precision": "range",
+              "current": "AC"
+            },
+            {
+              "price": 1.92,
+              "price_max": 2.36,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://evconnect.ro/tarife",
+            "method": "scraped"
+          },
+          "notes": "AC 1.72 and DC 1.92 lei/kWh at shopping centres, AC 1.92 and DC 2.36 lei/kWh elsewhere. At least 5 lei are charged per session. Partners set their own prices at their stations.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "mol-registered",
+      "provider": "mol",
+      "name": "Utilizator înregistrat",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 1.7,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 25
+              }
+            },
+            {
+              "price": 2.3,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 100
+              }
+            },
+            {
+              "price": 2.85,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://molplugee.ro/ro/tarife",
+            "method": "scraped"
+          },
+          "notes": "Paid in the app or on the driver portal. The page states the price per \"unit\", which is taken as a kWh.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "mol-adhoc",
+      "provider": "mol",
+      "name": "Utilizator neînregistrat",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 2,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 25
+              }
+            },
+            {
+              "price": 2.4,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 100
+              }
+            },
+            {
+              "price": 2.95,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://molplugee.ro/ro/tarife",
+            "method": "scraped"
+          },
+          "notes": "Paid in the app or on the driver portal. The page states the price per \"unit\", which is taken as a kWh.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eon-adhoc",
+      "provider": "eon",
+      "name": "Ad-hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 2.39,
+              "precision": "from",
+              "current": "AC",
+              "power_kw": {
+                "below": 45
+              },
+              "time": {
+                "from": "08:00",
+                "to": "20:00"
+              }
+            },
+            {
+              "price": 1.69,
+              "precision": "from",
+              "current": "AC",
+              "power_kw": {
+                "below": 45
+              },
+              "time": {
+                "from": "20:00",
+                "to": "08:00"
+              }
+            },
+            {
+              "price": 2.59,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 100
+              },
+              "time": {
+                "from": "08:00",
+                "to": "20:00"
+              }
+            },
+            {
+              "price": 1.79,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 100
+              },
+              "time": {
+                "from": "20:00",
+                "to": "08:00"
+              }
+            },
+            {
+              "price": 2.69,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "over": 100
+              },
+              "time": {
+                "from": "08:00",
+                "to": "20:00"
+              }
+            },
+            {
+              "price": 1.89,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "over": 100
+              },
+              "time": {
+                "from": "20:00",
+                "to": "08:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.edri.com/ro-ro/tariffs",
+            "method": "scraped"
+          },
+          "notes": "The page shows a blocking fee of 0, but also says that there is none for the AC night price, so there may be one during the day.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "evspots-app",
+      "provider": "evspots",
+      "name": "EV Spots",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 1.9,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 2.59,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 2.66,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50,
+                "up_to": 180
+              }
+            },
+            {
+              "price": 2.92,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 180
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://evspots.ro/pret-incarcare/",
+            "method": "scraped"
+          },
+          "notes": "Paid in the app. The page calls the two highest prices \"Up to 180\" and \"Ultra fast 180\", so it is not clear which one applies at exactly 180 kW.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "rompetrol-registered",
+      "provider": "rompetrol",
+      "name": "Înregistrat",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 1.99,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 2.49,
+              "price_max": 2.79,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.rompetrol.ro/ev-charge",
+            "method": "scraped"
+          },
+          "notes": "On motorways (up to 300 kW): AC 1.99, DC 2.79 RON/kWh. Elsewhere (up to 150 kW): AC 1.99, DC 2.49 RON/kWh.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "rompetrol-adhoc",
+      "provider": "rompetrol",
+      "name": "Neînregistrat",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 2.19,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 2.69,
+              "price_max": 2.99,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.rompetrol.ro/ev-charge",
+            "method": "scraped"
+          },
+          "notes": "On motorways (up to 300 kW): AC 2.19, DC 2.99 RON/kWh. Elsewhere (up to 150 kW): AC 2.19, DC 2.69 RON/kWh.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "sibiu-adhoc",
+      "provider": "sibiu",
+      "name": "Tarif SPADPP",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 2,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 2.5,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://spadpp.sibiu.ro/Statie_incarcare",
+            "method": "scraped"
+          },
+          "notes": "15 stations of the city. Some car parks charge a parking fee on top.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    }
+  ]
+}
