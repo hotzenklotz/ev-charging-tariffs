@@ -6,21 +6,299 @@
   "timezone": "Europe/Prague",
   "providers": [
     {
-      "id": "electra",
-      "name": "Electra",
-      "url": "https://www.go-electra.com/de/price/"
+      "id": "cez",
+      "name": "ČEZ futurego",
+      "url": "https://futurego.cz/cs/verejne-dobijeni/cenik"
+    },
+    {
+      "id": "pre",
+      "name": "PRE POINT",
+      "url": "https://www.pre.cz/cs/domacnosti/emobilita/verejne-dobijeni/"
+    },
+    {
+      "id": "eon",
+      "name": "E.ON Drive",
+      "url": "https://www.eon-drive.cz/pro-ridice"
+    },
+    {
+      "id": "teplarny-brno",
+      "name": "Teplárny Brno",
+      "url": "https://www.emobilitabrno.cz/cs/cenik-dobijeni"
+    },
+    {
+      "id": "lidl",
+      "name": "Lidl",
+      "url": "https://www.lidl.cz/c/e-mobilita/s10012567"
+    },
+    {
+      "id": "mol",
+      "name": "MOL Plugee",
+      "url": "https://molplugee.cz/cz/ceny"
+    },
+    {
+      "id": "innogy",
+      "name": "innogy",
+      "url": "https://emobilita.innogy.cz/"
+    },
+    {
+      "id": "shell",
+      "name": "Shell Recharge",
+      "url": "https://www.shell.cz/dobijeni/cenik.html"
     },
     {
       "id": "ionity",
       "name": "IONITY",
       "url": "https://www.ionity.eu/de/abonnements"
+    },
+    {
+      "id": "orlen",
+      "name": "ORLEN Charge",
+      "url": "https://www.orlen.cz/paliva/orlen-charge"
+    },
+    {
+      "id": "omv",
+      "name": "OMV eMotion",
+      "url": "https://www.omv.cz/cs/mobilita/e-mobilita/tarify-omv-emotion"
+    },
+    {
+      "id": "electra",
+      "name": "Electra",
+      "url": "https://www.go-electra.com/de/price/"
     }
   ],
   "tariffs": [
     {
-      "id": "electra-adhoc",
-      "provider": "electra",
-      "name": "Bank card",
+      "id": "cez-basic",
+      "provider": "cez",
+      "name": "Basic",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 9.9,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 49
+              }
+            },
+            {
+              "price": 12.9,
+              "precision": "exact",
+              "power_kw": {
+                "over": 49,
+                "up_to": 149
+              }
+            },
+            {
+              "price": 15.9,
+              "precision": "exact",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 49
+                },
+                "per_minute": 2,
+                "after_minutes": 480,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 49,
+                  "up_to": 149
+                },
+                "per_minute": 2,
+                "after_minutes": 90,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "at_least": 150
+                },
+                "per_minute": 2,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://futurego.cz/cs/verejne-dobijeni/cenik",
+            "method": "scraped"
+          },
+          "notes": "Own and partner stations. The blocking fee also applies from the 11th minute after charging has ended.",
+          "valid_from": "2026-11-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "cez-standard",
+      "provider": "cez",
+      "name": "Standard",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 100,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 9.9,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 49
+              }
+            },
+            {
+              "price": 12.4,
+              "precision": "exact",
+              "power_kw": {
+                "over": 49,
+                "up_to": 149
+              }
+            },
+            {
+              "price": 12.4,
+              "precision": "exact",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 49
+                },
+                "per_minute": 2,
+                "after_minutes": 480,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 49,
+                  "up_to": 149
+                },
+                "per_minute": 2,
+                "after_minutes": 90,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "at_least": 150
+                },
+                "per_minute": 2,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://futurego.cz/cs/verejne-dobijeni/cenik",
+            "method": "scraped"
+          },
+          "notes": "Own and partner stations. The blocking fee also applies from the 11th minute after charging has ended.",
+          "valid_from": "2026-11-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "cez-premium",
+      "provider": "cez",
+      "name": "Premium",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 300,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 9.9,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 49
+              }
+            },
+            {
+              "price": 11.4,
+              "precision": "exact",
+              "power_kw": {
+                "over": 49,
+                "up_to": 149
+              }
+            },
+            {
+              "price": 11.4,
+              "precision": "exact",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 49
+                },
+                "per_minute": 2,
+                "after_minutes": 480,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 49,
+                  "up_to": 149
+                },
+                "per_minute": 2,
+                "after_minutes": 90,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "at_least": 150
+                },
+                "per_minute": 2,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://futurego.cz/cs/verejne-dobijeni/cenik",
+            "method": "scraped"
+          },
+          "notes": "Own and partner stations. The blocking fee also applies from the 11th minute after charging has ended.",
+          "valid_from": "2026-11-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "cez-adhoc",
+      "provider": "cez",
+      "name": "Neregistrovaný",
       "kind": "adhoc",
       "scope": "own_network",
       "versions": [
@@ -28,16 +306,138 @@
           "base_fee": null,
           "energy": [
             {
-              "price": 16,
-              "precision": "from",
-              "current": "DC"
+              "price": 11.9,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 49
+              }
+            },
+            {
+              "price": 16.9,
+              "precision": "exact",
+              "power_kw": {
+                "over": 49,
+                "up_to": 149
+              }
+            },
+            {
+              "price": 22.9,
+              "precision": "exact",
+              "power_kw": {
+                "at_least": 150
+              }
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 49
+                },
+                "per_minute": 2,
+                "after_minutes": 480,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 49,
+                  "up_to": 149
+                },
+                "per_minute": 2,
+                "after_minutes": 90,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "at_least": 150
+                },
+                "per_minute": 2,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
           },
           "source": {
-            "url": "https://www.go-electra.com/de/price/",
+            "url": "https://futurego.cz/cs/verejne-dobijeni/cenik",
+            "method": "scraped"
+          },
+          "notes": "Own and partner stations. The blocking fee also applies from the 11th minute after charging has ended.",
+          "valid_from": "2026-11-03",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "pre-start",
+      "provider": "pre",
+      "name": "PRE CHARGE START",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 9,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 49
+              }
+            },
+            {
+              "price": 12,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 149
+              }
+            },
+            {
+              "price": 14,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 149
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "power_kw": {
+                  "up_to": 49
+                },
+                "per_minute": 1,
+                "after_minutes": 180,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "up_to": 149
+                },
+                "per_minute": 2,
+                "after_minutes": 60,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "over": 149
+                },
+                "per_minute": 2,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.pre.cz/cs/domacnosti/emobilita/verejne-dobijeni/pre-charge-start/",
             "method": "scraped"
           },
           "valid_from": "2026-12-30",
@@ -47,9 +447,415 @@
       ]
     },
     {
-      "id": "electra-app",
-      "provider": "electra",
-      "name": "Electra app",
+      "id": "pre-silver",
+      "provider": "pre",
+      "name": "PRE CHARGE SILVER",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 150,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 8,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 49
+              }
+            },
+            {
+              "price": 11,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 149
+              }
+            },
+            {
+              "price": 13,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 149
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "power_kw": {
+                  "up_to": 49
+                },
+                "per_minute": 0.5,
+                "after_minutes": 180,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "up_to": 149
+                },
+                "per_minute": 1,
+                "after_minutes": 60,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "over": 149
+                },
+                "per_minute": 2,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.pre.cz/cs/domacnosti/emobilita/verejne-dobijeni/pre-charge-silver/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "pre-gold",
+      "provider": "pre",
+      "name": "PRE CHARGE GOLD",
+      "kind": "subscription",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "energy_contract",
+        "description": "Energy customers of the PRE group"
+      },
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 150,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 7,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 49
+              }
+            },
+            {
+              "price": 10,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 149
+              }
+            },
+            {
+              "price": 12,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 149
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "power_kw": {
+                  "up_to": 49
+                },
+                "per_minute": 0.5,
+                "after_minutes": 180,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "up_to": 149
+                },
+                "per_minute": 1,
+                "after_minutes": 60,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "over": 149
+                },
+                "per_minute": 2,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.pre.cz/cs/domacnosti/emobilita/verejne-dobijeni/pre-charge-gold/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "pre-platinum",
+      "provider": "pre",
+      "name": "PRE CHARGE PLATINUM",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 300,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 7,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 49
+              }
+            },
+            {
+              "price": 10,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 149
+              }
+            },
+            {
+              "price": 11,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 149
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "power_kw": {
+                  "up_to": 49
+                },
+                "per_minute": 0.5,
+                "after_minutes": 240,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "up_to": 149
+                },
+                "per_minute": 1,
+                "after_minutes": 90,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "over": 149
+                },
+                "per_minute": 2,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.pre.cz/cs/domacnosti/emobilita/verejne-dobijeni/pre-charge-platinum/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "pre-night",
+      "provider": "pre",
+      "name": "PRE CHARGE NIGHT",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 300,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 8,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 49
+              }
+            },
+            {
+              "price": 11,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 149
+              }
+            },
+            {
+              "price": 13,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 149
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "power_kw": {
+                  "up_to": 49
+                },
+                "per_minute": 0.5,
+                "after_minutes": 240,
+                "max": null,
+                "time": {
+                  "from": "06:00",
+                  "to": "22:00"
+                }
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "up_to": 149
+                },
+                "per_minute": 1,
+                "after_minutes": 60,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "over": 149
+                },
+                "per_minute": 2,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.pre.cz/cs/domacnosti/emobilita/verejne-dobijeni/pre-charge-night/",
+            "method": "scraped"
+          },
+          "notes": "The free AC minutes do not run during the free night hours.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "pre-adhoc",
+      "provider": "pre",
+      "name": "Jednorázové dobíjení",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 10,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 49
+              }
+            },
+            {
+              "price": 13,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 149
+              }
+            },
+            {
+              "price": 15,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 149
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "power_kw": {
+                  "up_to": 49
+                },
+                "per_minute": 1,
+                "after_minutes": 180,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "up_to": 149
+                },
+                "per_minute": 2,
+                "after_minutes": 60,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "over": 149
+                },
+                "per_minute": 2,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.pre.cz/cs/domacnosti/emobilita/verejne-dobijeni/chci-dobijet-jednorazove/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eon-registered",
+      "provider": "eon",
+      "name": "Registrovaný",
       "kind": "registered",
       "scope": "own_network",
       "versions": [
@@ -57,7 +863,447 @@
           "base_fee": null,
           "energy": [
             {
-              "price": 16,
+              "price": 9.5,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 100
+              },
+              "time": {
+                "from": "08:00",
+                "to": "20:00"
+              }
+            },
+            {
+              "price": 13,
+              "precision": "exact",
+              "power_kw": {
+                "over": 100,
+                "up_to": 200
+              },
+              "time": {
+                "from": "08:00",
+                "to": "20:00"
+              }
+            },
+            {
+              "price": 16.9,
+              "precision": "exact",
+              "power_kw": {
+                "over": 200
+              },
+              "time": {
+                "from": "08:00",
+                "to": "20:00"
+              }
+            },
+            {
+              "price": 8,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 100
+              },
+              "time": {
+                "from": "20:00",
+                "to": "08:00"
+              }
+            },
+            {
+              "price": 10,
+              "precision": "exact",
+              "power_kw": {
+                "over": 100,
+                "up_to": 200
+              },
+              "time": {
+                "from": "20:00",
+                "to": "08:00"
+              }
+            },
+            {
+              "price": 12,
+              "precision": "exact",
+              "power_kw": {
+                "over": 200
+              },
+              "time": {
+                "from": "20:00",
+                "to": "08:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "power_kw": {
+                  "up_to": 100
+                },
+                "per_minute": 2,
+                "after_minutes": 480,
+                "max": null,
+                "time": {
+                  "from": "08:00",
+                  "to": "20:00"
+                }
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "up_to": 100
+                },
+                "per_minute": 2,
+                "after_minutes": 120,
+                "max": null,
+                "time": {
+                  "from": "08:00",
+                  "to": "20:00"
+                }
+              },
+              {
+                "power_kw": {
+                  "over": 100,
+                  "up_to": 200
+                },
+                "per_minute": 2,
+                "after_minutes": 60,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 200
+                },
+                "per_minute": 2,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.eon-drive.cz/pro-ridice",
+            "method": "scraped"
+          },
+          "notes": "The price changes during a session when the tariff period changes. Partner stations (P) set their own prices.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eon-adhoc",
+      "provider": "eon",
+      "name": "Neregistrovaný",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 10.5,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 100
+              },
+              "time": {
+                "from": "08:00",
+                "to": "20:00"
+              }
+            },
+            {
+              "price": 14.5,
+              "precision": "exact",
+              "power_kw": {
+                "over": 100,
+                "up_to": 200
+              },
+              "time": {
+                "from": "08:00",
+                "to": "20:00"
+              }
+            },
+            {
+              "price": 20,
+              "precision": "exact",
+              "power_kw": {
+                "over": 200
+              },
+              "time": {
+                "from": "08:00",
+                "to": "20:00"
+              }
+            },
+            {
+              "price": 8.5,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 100
+              },
+              "time": {
+                "from": "20:00",
+                "to": "08:00"
+              }
+            },
+            {
+              "price": 11,
+              "precision": "exact",
+              "power_kw": {
+                "over": 100,
+                "up_to": 200
+              },
+              "time": {
+                "from": "20:00",
+                "to": "08:00"
+              }
+            },
+            {
+              "price": 14,
+              "precision": "exact",
+              "power_kw": {
+                "over": 200
+              },
+              "time": {
+                "from": "20:00",
+                "to": "08:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.eon-drive.cz/pro-ridice",
+            "method": "scraped"
+          },
+          "notes": "The price changes during a session when the tariff period changes. Partner stations (P) set their own prices. The page lists free minutes, but no price for the minutes beyond.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "teplarny-brno-registered",
+      "provider": "teplarny-brno",
+      "name": "S registrací",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 8.3,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 10.5,
+              "price_max": 12.5,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 1,
+                "after_minutes": 240,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "19:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 1,
+                "after_minutes": 60,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "19:00"
+                }
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.emobilitabrno.cz/cs/cenik-dobijeni",
+            "method": "scraped"
+          },
+          "notes": "Temporary introductory prices at single stations are not included.",
+          "valid_from": "2026-01-01",
+          "valid_from_basis": "published",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 9.5,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 10.5,
+              "price_max": 12.5,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 1,
+                "after_minutes": 240,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "19:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 1,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.emobilitabrno.cz/cs/cenik-dobijeni",
+            "method": "scraped"
+          },
+          "notes": "Temporary introductory prices at single stations are not included.",
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "teplarny-brno-adhoc",
+      "provider": "teplarny-brno",
+      "name": "Bez registrace",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 13,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 17.8,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 1,
+                "after_minutes": 240,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "19:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 1,
+                "after_minutes": 60,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "19:00"
+                }
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.emobilitabrno.cz/cs/cenik-dobijeni",
+            "method": "scraped"
+          },
+          "notes": "Temporary introductory prices at single stations are not included.",
+          "valid_from": "2026-01-01",
+          "valid_from_basis": "published",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 13,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 17.8,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 1,
+                "after_minutes": 240,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "19:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 1,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.emobilitabrno.cz/cs/cenik-dobijeni",
+            "method": "scraped"
+          },
+          "notes": "Temporary introductory prices at single stations are not included.",
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "lidl-plus",
+      "provider": "lidl",
+      "name": "Lidl Plus",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 7,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 10,
               "precision": "exact",
               "current": "DC"
             }
@@ -66,9 +1312,180 @@
             "status": "unknown"
           },
           "source": {
-            "url": "https://www.go-electra.com/de/price/",
+            "url": "https://www.lidl.cz/c/e-mobilita/s10012567",
             "method": "scraped"
           },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "mol-registered",
+      "provider": "mol",
+      "name": "S registrací",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 8.3,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 25
+              }
+            },
+            {
+              "price": 13,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 100
+              }
+            },
+            {
+              "price": 14,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.5,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://molplugee.cz/cz/ceny",
+            "method": "scraped"
+          },
+          "notes": "Paid in the app or on the website. At the till of the fuel station, MOL sells packages of 20 or 40 kWh at a higher price.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "mol-adhoc",
+      "provider": "mol",
+      "name": "Bez registrace",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 10,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 25
+              }
+            },
+            {
+              "price": 14.5,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 100
+              }
+            },
+            {
+              "price": 15.5,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.5,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://molplugee.cz/cz/ceny",
+            "method": "scraped"
+          },
+          "notes": "Paid in the app or on the website. At the till of the fuel station, MOL sells packages of 20 or 40 kWh at a higher price.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "innogy-adhoc",
+      "provider": "innogy",
+      "name": "Jednorázově",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 10.9,
+              "precision": "from"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://emobilita.innogy.cz/",
+            "method": "scraped"
+          },
+          "notes": "Registered customers get a discount. The full price list is only available as a PDF.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "shell-adhoc",
+      "provider": "shell",
+      "name": "Ad hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 10,
+              "price_max": 15,
+              "precision": "range"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.shell.cz/dobijeni/cenik.html",
+            "method": "scraped"
+          },
+          "notes": "Fixed price per location: 10 CZK at 2 of 28, 15 CZK at 26 of 28.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -319,6 +1736,200 @@
           },
           "source": {
             "url": "https://www.ionity.eu/de/abonnements",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "orlen-adhoc",
+      "provider": "orlen",
+      "name": "ORLEN Charge",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 11,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.orlen.cz/paliva/orlen-charge",
+            "method": "scraped"
+          },
+          "notes": "Only ORLEN Charge stations. Other operators run further chargers at ORLEN fuel stations at their own prices.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "omv-flow",
+      "provider": "omv",
+      "name": "eMotion Flow",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 17.9,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 2,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.omv.cz/cs/mobilita/e-mobilita/tarify-omv-emotion",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "omv-boost",
+      "provider": "omv",
+      "name": "eMotion Boost",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 79,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 16.9,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 2,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.omv.cz/cs/mobilita/e-mobilita/tarify-omv-emotion",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "omv-adhoc",
+      "provider": "omv",
+      "name": "Ad-hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 18.7,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "none"
+          },
+          "source": {
+            "url": "https://www.omv.cz/cs/mobilita/e-mobilita/tarify-omv-emotion",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "electra-adhoc",
+      "provider": "electra",
+      "name": "Bank card",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 16,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "electra-app",
+      "provider": "electra",
+      "name": "Electra app",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 16,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
             "method": "scraped"
           },
           "valid_from": "2026-12-30",
