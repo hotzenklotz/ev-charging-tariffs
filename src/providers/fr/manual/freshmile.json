@@ -1,0 +1,20 @@
+[
+  {
+    "id": "freshmile-pass",
+    "provider": "freshmile",
+    "name": "Pass Freshmile",
+    "kind": "registered",
+    "versions": [
+      {
+        "valid_from": null,
+        "base_fee": null,
+        "energy": [
+          { "price": 0.4, "price_max": 0.55, "precision": "range", "current": "AC" }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://www.freshmile.com/nos-solutions/cartes-de-recharge/cartes-de-recharge-particuliers/", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). One-time Pass fee of 4.99 € (no monthly subscription). Freshmile does not publish a uniform tariff table; prices depend on the host network/station and may include per-minute fees. Check the Freshmile app."
+      }
+    ]
+  }
+]

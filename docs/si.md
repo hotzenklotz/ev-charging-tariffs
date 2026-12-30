@@ -6,6 +6,8 @@ Prices in EUR incl. VAT, checked on 2026-12-30.
 |---|---|---|
 | Petrol | <https://www.petrol.si/mobilnost/zasebni-uporabniki/javne-elektricne-polnilnice/cenik-polnjenje>, plans from <https://www.petrol.si/mobilnost/zasebni-uporabniki/paketi-polnjenja> | Provider's website, from HTML |
 | Gremo na elektriko (Elektro Ljubljana) | <https://www.gremonaelektriko.si/vozniki> | Provider's website, from HTML |
+| MOONcharge (Porsche Slovenija) | <https://www.moon-energija.si/podjetja/produkti/moon-charge> | Reviewed PDF price list; daily check verifies the linked PDF URL has not changed |
+| MegaTel (Mega Mobility) | <https://www.megatel.si/ceniki> | Reviewed PDF price list; daily check verifies the linked PDF URL has not changed |
 | Enertec E-charge | <https://enertec.si/e-mobilnost/mreza-polnilnih-postaj-enertec-e-charge/> | Provider's website, from HTML |
 | MOL Plugee | <https://molplugee.si/si/cene> | Provider's website, from HTML |
 | GEN-I | <https://www.gen-i.si/dom/trajnostne-resitve/e-mobilnost/cenik/redni-cenik-e-polnjenja/> | Provider's website, from HTML |
@@ -23,13 +25,11 @@ Prices in EUR incl. VAT, checked on 2026-12-30.
   valid "until further notice", so it is included with `location` `hofer`. The page does not mention a blocking fee.
 - **MOL:** the fee after 30 minutes is a usage fee that also applies while charging. The page does not state whether VAT is included.
   These are consumer prices and taken as including VAT.
+- **MOONcharge, MegaTel:** both publish their price lists only as versioned/dated PDFs. As long as the linked PDF URL on the website matches `src/providers/si/manual/mooncharge.json` / `megatel.json`, those reviewed values apply; if a new PDF is linked, the status becomes `needs_review`.
 - **GEN-I:** the page states the prices with and without VAT. The fee of 0.05 € per minute is a parking fee after five hours.
 
 ## Missing
 
-- **MOONcharge (Porsche Slovenija):** large network, but the price list is only a PDF (<https://www.moon-energija.si/podjetja/produkti/moon-charge>).
-  Petrol's page only has its own roaming prices for these stations.
-- **MegaTel / Mega Mobility:** price list only as PDF (<https://www.megatel.si/ceniki>).
 - **Lidl:** the prices are on a customer service page (informacije.lidl.si) that is empty without JavaScript. The terms of use on lidl.si name no price.
 - **Petrol BREZSKRBNI M, L, XL:** 36, 71 and 125 € per month incl. 1,425, 2,850 and 5,000 kWh per year. The schema cannot express included energy,
   and the page states no price beyond it.

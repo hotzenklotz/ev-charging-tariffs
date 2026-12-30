@@ -1,14 +1,17 @@
 # Malta
 
-Checked on 2026-12-30. There are no providers yet: the only operator found with prices on its website forbids automated reading.
+Checked on 2026-12-30.
+
+| Provider | Page | Method |
+|---|---|---|
+| Charge My Ride | <https://chargemyride.mt/> | Manual (`src/providers/mt/manual/chargemyride.json`): website terms forbid automated scraping |
 
 ## Missing
 
-- **Charge My Ride** (chargemyride.mt), the public national network: the home page states prices per unit (kWh) for medium and fast
+- **Charge My Ride (automated):** the home page states prices per unit (kWh) for medium and fast
   pillars, peak and off-peak, as plain HTML, and robots.txt allows reading it. However, the
   [terms](https://chargemyride.mt/terms-conditions/) forbid to use any "page-scrape", "robot", "spider" or other automatic device
-  "to access, acquire, copy or monitor any portion of the Services or any content provided through this Website". A daily parser needs
-  the operator's permission. With it, the page is easy to read, but it does not say whether the prices include VAT.
+  "to access, acquire, copy or monitor any portion of the Services or any content provided through this Website". Maintained manually until the operator grants permission.
 - **EVPoint** (evpoint.mt): the pages checked (home, commercial, software, insights, terms) state no prices. According to the terms, prices are
   displayed for the charging process.
 - **Tallinja Technology / Malta Public Transport**, fast charging at the bus depots together with EVPoint: the

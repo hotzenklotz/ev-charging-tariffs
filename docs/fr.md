@@ -4,7 +4,7 @@ All prices come from the operators' own websites (`scraped`), in EUR incl. VAT, 
 
 | Provider | Page | Method |
 |---|---|---|
-| Allego, Electra, Fastned, IONITY | see `src/operators` | Shared pages for all countries |
+| Allego, Atlante, Electra, Fastned, IONITY | see `src/operators` | Shared pages for all countries |
 | ENGIE Vianeo | [Prices](https://www.engie-vianeo.com/tarifs-recharge-voiture-electrique/), [subscription](https://www.engie-vianeo.com/abonnement-recharge-voiture-electrique/) | HTML, only the block for France |
 | Lidl | [Prices](https://www.lidl.fr/c/tarifs-bornes/s10027299), [Lidl Plus](https://www.lidl.fr/c/e-mobilite/s10037236) | HTML |
 | TotalEnergies | [Service stations](https://services.totalenergies.fr/particuliers/energies-vehicules/electrique-rechargeable/pourquoi-choisir-electrique-totalenergies), [option Zen](https://chargeplus.totalenergies.com/fr/optionzen/) | HTML, Zen calculated from the discount |
@@ -15,6 +15,7 @@ All prices come from the operators' own websites (`scraped`), in EUR incl. VAT, 
 | Ouest Charge (Brittany, Pays de la Loire) | [Prices](https://ouestcharge.fr/tarifs-borne-ouest-charge/) | HTML, range over the departments |
 | MObiVE (Nouvelle-Aquitaine) | [Prices](https://mobive.fr/nos-offres-et-tarifs/) | HTML |
 | Métropolis (Grand Paris) | [Prices](https://www.metropolis-recharge.fr/) | HTML |
+| Belib', E.Leclerc, Driveco, Freshmile, Powerdot, Tesla | `src/providers/fr/manual/`, `src/operators/manual/` | Manual (bot/CAPTCHA blocks, `robots.txt`, or app-only tariffs) |
 
 ## Limits of the data
 
@@ -26,6 +27,7 @@ All prices come from the operators' own websites (`scraped`), in EUR incl. VAT, 
 - **Métropolis "Liberté"** has an annual fee but the same prices as without a subscription.
 - **IZIVIA Grand Lyon:** Stations up to 24 kW are billed per hour, which does not fit the schema.
 - **Ouest Charge:** The fee per minute differs per department and is missing. The page has no prices for four departments.
+- **Atlante:** only the AtlanteGo subscription is published on the website; prices without a subscription differ per station and are only in the app. `src/certificates.ts` supplies the missing public intermediate certificates for `atlante.energy`.
 - **MObiVE:** The different prices of the department 64 are missing.
 
 ## Missing
@@ -34,7 +36,6 @@ All prices come from the operators' own websites (`scraped`), in EUR incl. VAT, 
 |---|---|
 | Tesla, E.Leclerc, Belib' (Paris), bp pulse | Website rejects bots (HTTP 403 or captcha) |
 | Powerdot | No price on the pages checked, robots.txt excludes the tariff pages |
-| Atlante | Server sends an incomplete certificate chain, Node.js refuses the connection. According to the press, there is no public price without a subscription |
 | Shell Recharge | Prices are only in an Excel file, `fetchText` reads text only |
 | Zunder | Prices are now shown per station. The page still contains an outdated price table |
 | Révéo (Occitanie) | Prices differ per department and are not in the text of the page |

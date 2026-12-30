@@ -1,0 +1,20 @@
+[
+  {
+    "id": "n1-app",
+    "provider": "n1",
+    "name": "N1 Rafbílahleðsla",
+    "kind": "registered",
+    "versions": [
+      {
+        "valid_from": null,
+        "base_fee": null,
+        "energy": [
+          { "price": 50, "precision": "from", "current": "DC" }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://www.n1.is/", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). n1.is rejects automated requests (403). Typical fast charging price via the N1 app; check the app for exact station prices."
+      }
+    ]
+  }
+]

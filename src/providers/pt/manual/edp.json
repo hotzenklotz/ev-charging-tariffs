@@ -1,0 +1,20 @@
+[
+  {
+    "id": "edp-adhoc",
+    "provider": "edp",
+    "name": "Ad-hoc",
+    "kind": "adhoc",
+    "versions": [
+      {
+        "valid_from": null,
+        "base_fee": null,
+        "energy": [
+          { "price": 0.55, "price_max": 0.67, "precision": "range", "current": "DC" }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://www.edp.pt/particulares/servicos/mobilidade-eletrica/", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). EDP's website only publishes the CEME energy component; range reflects typical all-inclusive DC ad hoc prices incl. VAT (approx. 0.55 €/kWh below 150 kW, 0.67 €/kWh from 150 kW). Check the terminal or EDP Charge app."
+      }
+    ]
+  }
+]

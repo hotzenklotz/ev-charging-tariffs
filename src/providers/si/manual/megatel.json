@@ -1,0 +1,169 @@
+{
+  "pdf_url": "https://www.megatel.si/inc/files/CENIK%20ZA%20eMobilnost%20-%201.12.2026.pdf",
+  "tariffs": [
+    {
+      "id": "megatel-registered",
+      "provider": "megatel",
+      "name": "Registrirani uporabniki",
+      "kind": "registered",
+      "versions": [
+        {
+          "valid_from": "2026-12-01",
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "session_fee": 0.5
+            },
+            {
+              "price": 0.5,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 40
+              },
+              "session_fee": 1
+            },
+            {
+              "price": 0.65,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 40
+              },
+              "session_fee": 1
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "power_kw": {
+                  "up_to": 22
+                },
+                "per_minute": 0.04,
+                "after_minutes": 180,
+                "max": null,
+                "time": {
+                  "from": "06:00",
+                  "to": "19:00"
+                }
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "up_to": 40
+                },
+                "per_minute": 0.08,
+                "after_minutes": 90,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "over": 40
+                },
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.megatel.si/inc/files/CENIK%20ZA%20eMobilnost%20-%201.12.2026.pdf",
+            "method": "reviewed"
+          },
+          "notes": "Incl. VAT. Duration surcharge applies while charging above the free minutes."
+        }
+      ]
+    },
+    {
+      "id": "megatel-adhoc",
+      "provider": "megatel",
+      "name": "Neregistrirani uporabniki",
+      "kind": "adhoc",
+      "versions": [
+        {
+          "valid_from": "2026-12-01",
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "session_fee": 0.5
+            },
+            {
+              "price": 0.65,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 40
+              },
+              "session_fee": 1
+            },
+            {
+              "price": 0.7,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 40
+              },
+              "session_fee": 1
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "power_kw": {
+                  "up_to": 22
+                },
+                "per_minute": 0.04,
+                "after_minutes": 180,
+                "max": null,
+                "time": {
+                  "from": "06:00",
+                  "to": "19:00"
+                }
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "up_to": 40
+                },
+                "per_minute": 0.08,
+                "after_minutes": 90,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "over": 40
+                },
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.megatel.si/inc/files/CENIK%20ZA%20eMobilnost%20-%201.12.2026.pdf",
+            "method": "reviewed"
+          },
+          "notes": "Incl. VAT. Duration surcharge applies while charging above the free minutes."
+        }
+      ]
+    }
+  ]
+}

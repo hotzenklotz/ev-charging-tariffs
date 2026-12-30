@@ -1,0 +1,21 @@
+[
+  {
+    "id": "eleclerc-app",
+    "provider": "eleclerc",
+    "name": "Charge E-Lec",
+    "kind": "registered",
+    "versions": [
+      {
+        "valid_from": null,
+        "base_fee": null,
+        "energy": [
+          { "price": 0.17, "precision": "from", "current": "AC", "power_kw": { "up_to": 22 } },
+          { "price": 0.28, "precision": "from", "current": "DC" }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://charge-elec.leclerc/", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). charge-elec.leclerc requires human CAPTCHA verification. Prices can vary by E.Leclerc store; check the Charge E-Lec app."
+      }
+    ]
+  }
+]

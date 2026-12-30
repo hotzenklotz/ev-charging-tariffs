@@ -1,0 +1,65 @@
+[
+  {
+    "id": "iberdrola-standard",
+    "provider": "iberdrola",
+    "name": "Recarga Pública (sin suscripción)",
+    "kind": "registered",
+    "versions": [
+      {
+        "valid_from": null,
+        "base_fee": null,
+        "energy": [
+          { "price": 0.39, "price_max": 0.45, "precision": "range", "current": "AC", "power_kw": { "up_to": 22 } },
+          { "price": 0.45, "price_max": 0.5, "precision": "range", "current": "DC", "power_kw": { "over": 22, "up_to": 60 } },
+          { "price": 0.6, "precision": "exact", "current": "DC", "power_kw": { "over": 60, "up_to": 200 } },
+          { "price": 0.67, "price_max": 0.79, "precision": "range", "current": "DC", "power_kw": { "over": 200 } }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://www.iberdrola.es/movilidad-electrica/recarga-publica", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). Covers Iberdrola and Iberdrola | bp pulse in Spain; websites reject automated requests (403). Check the Recarga Pública Iberdrola / bp pulse app for exact station prices."
+      }
+    ]
+  },
+  {
+    "id": "iberdrola-plan-recarga",
+    "provider": "iberdrola",
+    "name": "Plan Recarga",
+    "kind": "subscription",
+    "versions": [
+      {
+        "valid_from": null,
+        "base_fee": { "amount": 2.99, "per": "month" },
+        "energy": [
+          { "price": 0.35, "precision": "from", "current": "AC", "power_kw": { "up_to": 22 } },
+          { "price": 0.4, "precision": "from", "current": "DC", "power_kw": { "over": 22, "up_to": 60 } },
+          { "price": 0.54, "precision": "from", "current": "DC", "power_kw": { "over": 60, "up_to": 200 } },
+          { "price": 0.6, "precision": "from", "current": "DC", "power_kw": { "over": 200 } }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://www.iberdrola.es/movilidad-electrica/recarga-publica", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). Covers Iberdrola and Iberdrola | bp pulse in Spain; websites reject automated requests (403). Check the app for exact station prices."
+      }
+    ]
+  },
+  {
+    "id": "iberdrola-plan-recarga-plus",
+    "provider": "iberdrola",
+    "name": "Plan Recarga+",
+    "kind": "subscription",
+    "versions": [
+      {
+        "valid_from": null,
+        "base_fee": { "amount": 9.99, "per": "month" },
+        "energy": [
+          { "price": 0.31, "precision": "from", "current": "AC", "power_kw": { "up_to": 22 } },
+          { "price": 0.36, "precision": "from", "current": "DC", "power_kw": { "over": 22, "up_to": 60 } },
+          { "price": 0.48, "precision": "from", "current": "DC", "power_kw": { "over": 60, "up_to": 200 } },
+          { "price": 0.54, "precision": "from", "current": "DC", "power_kw": { "over": 200 } }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://www.iberdrola.es/movilidad-electrica/recarga-publica", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). Covers Iberdrola and Iberdrola | bp pulse in Spain; websites reject automated requests (403). Check the app for exact station prices."
+      }
+    ]
+  }
+]

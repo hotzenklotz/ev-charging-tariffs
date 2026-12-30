@@ -13,16 +13,17 @@ Prices in PLN incl. 23 % VAT, checked on 2026-12-30.
 | Eleport | <https://eleport.com/pl/ladowanie/> | Provider's website, from HTML |
 | Enefit | <https://www.enefit.pl/pl/ladowanie-samochodow-elektrycznych/laduj-sie-z-enefit> | Provider's website, from HTML. Ad hoc is calculated from the stated surcharge |
 | Polenergia eMobility | <https://polenergia-emobility.pl/siec-ogolnodostepnych-stacji-ladowania/> | Provider's website, from the text in the SVG table |
-| Lidl, ChargeEuropa | <https://stacjeladowaniapojazdow.pl/cennik/lidl>, <https://stacjeladowaniapojazdow.pl/cennik/charge-polska> | Third party: median of the prices the operator reported to the public register EIPA |
+| Lidl, ChargeEuropa, Tesla Supercharger | <https://stacjeladowaniapojazdow.pl/cennik/lidl>, <https://stacjeladowaniapojazdow.pl/cennik/charge-polska>, <https://stacjeladowaniapojazdow.pl/cennik/tesla> | Third party: median of the prices the operator reported to the public register EIPA |
 | IONITY, Allego | see `src/operators` | Provider's website, from HTML |
+| Powerdot | `src/operators/manual/powerdot.json` | Manual (`robots.txt` excludes `/*/tariffs` and EIPA data is from 2024) |
 
 The register page is updated daily. The parser fails if it is older than 14 days, or if the operator has not reported prices for 180 days.
-Its terms allow using the EIPA data (prices, operators), but not copying the whole station database. Only two pages are read per day.
+Its terms allow using the EIPA data (prices, operators), but not copying the whole station database. Only three pages are read per day.
 
 ## Missing
 
 - **Powerdot:** robots.txt excludes the tariff pages (`/*/tariffs`), prices differ per station, and the last report to EIPA is from 2024.
-- **Tesla:** website answers with 403, prices differ per location and time.
+- **Tesla membership and dynamic prices:** tesla.com answers with 403; only the EIPA median without subscription is included.
 - **EKOEN:** dynamic prices per station that change during the day, no national price or range.
 - **TAURON without subscription:** dynamic prices, not found on the website.
 - **Shell Recharge:** no prices found on shell.pl, the app for private customers has been discontinued according to the press.

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "moeve-standard",
+    "provider": "moeve",
+    "name": "Pago por uso",
+    "kind": "registered",
+    "versions": [
+      {
+        "valid_from": null,
+        "base_fee": null,
+        "energy": [
+          { "price": 0.45, "price_max": 0.6, "precision": "range", "current": "DC" }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://www.moeve.es/es/particular/movilidad-electrica", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). moeve.es returns HTTP 403 to automated requests; standard rate is typically 0.60 €/kWh (select stations from 0.45 €/kWh). Check the Moeve gow app."
+      }
+    ]
+  },
+  {
+    "id": "moeve-electric-plan",
+    "provider": "moeve",
+    "name": "Electric Plan",
+    "kind": "subscription",
+    "versions": [
+      {
+        "valid_from": null,
+        "base_fee": { "amount": 1.99, "per": "month" },
+        "energy": [
+          { "price": 0.48, "precision": "exact", "current": "DC", "power_kw": { "at_least": 150 } }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://www.moeve.es/es/particular/movilidad-electrica", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). moeve.es returns HTTP 403 to automated requests; incl. VAT on Moeve ultra-fast chargers via Moeve gow app."
+      }
+    ]
+  }
+]

@@ -14,6 +14,7 @@ Prices in CHF incl. VAT, last compared with the pages on 2026-12-30.
 | IWB (Basel) | [iwb.ch](https://www.iwb.ch/servicecenter/oeffentliches-ladenetz/allmend-basel) | Website, HTML |
 | AMAG (autoSense) | [autosense.ch](https://www.autosense.ch/en/lade-app/promotions) | Website, HTML |
 | Electra, Fastned, IONITY | see `src/operators` | Shared parsers |
+| evpass, AGROLA, AVIA VOLT, Tesla | `src/providers/ch/manual/`, `src/operators/manual/` | Manual (`robots.txt`, bot blocks, or per-station app prices) |
 
 JOYA is the joint brand of MOVE, GOFAST, Swisscharge and the charging network of Energie 360° since autumn 2026.
 Their old price pages are partly still online but no longer used.

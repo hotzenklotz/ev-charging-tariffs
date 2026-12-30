@@ -1,0 +1,39 @@
+[
+  {
+    "id": "belib-visitor",
+    "provider": "belib",
+    "name": "Visiteur",
+    "kind": "adhoc",
+    "versions": [
+      {
+        "valid_from": "2026-12-07",
+        "base_fee": null,
+        "energy": [
+          { "price": 0.35, "precision": "exact", "current": "AC", "power_kw": { "up_to": 7 } }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://belib.paris/", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). belib.paris rejects automated requests. Flex (3.7-7 kW) adds 0.58 €/15 min (Moto 3.7 kW: 0.23 €/15 min); Boost (22 kW) and Boost+ (50 kW) are billed per time block (2.30 €/15 min and 0.42 €/min). Penalty of 10 €/h applies after 14 hours."
+      }
+    ]
+  },
+  {
+    "id": "belib-abonnement",
+    "provider": "belib",
+    "name": "Abonné (résident / non-résident)",
+    "kind": "subscription",
+    "versions": [
+      {
+        "valid_from": "2026-12-07",
+        "base_fee": { "amount": 7, "per": "year" },
+        "energy": [
+          { "price": 0.35, "precision": "exact", "current": "AC", "power_kw": { "up_to": 7 } },
+          { "price": 0.25, "precision": "exact", "current": "AC", "power_kw": { "up_to": 7 }, "time": { "from": "23:00", "to": "08:00" } }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://belib.paris/", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). belib.paris rejects automated requests. Daytime Flex (08:00-20:00) adds 0.37 €/15 min (Moto: 0.17 €/15 min). Night rate (0.25 €/kWh, 23:00-08:00) and evening no-time-fee window (20:00-23:00) apply to Paris resident subscribers. Penalty of 10 €/h after 14 hours."
+      }
+    ]
+  }
+]

@@ -13,6 +13,7 @@ Prices in RON, checked on 2026-12-30.
 | EV Spots | <https://evspots.ro/pret-incarcare/> | Provider's website, from HTML. Table and text have to agree |
 | Rompetrol EV-Charge | <https://www.rompetrol.ro/ev-charge> | Provider's website, from the data in a script on the page |
 | City of Sibiu (SPADPP) | <https://spadpp.sibiu.ro/Statie_incarcare> | Provider's website, from HTML |
+| e-charge (Renovatio), PPC blue, Tesla | `src/providers/ro/manual/`, `src/operators/manual/` | Manual (bot challenges / cookie redirects) |
 
 ## Notes
 

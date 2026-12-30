@@ -1,0 +1,42 @@
+[
+  {
+    "id": "elektrum-app",
+    "provider": "elektrum",
+    "name": "Elektrum Drive",
+    "kind": "registered",
+    "versions": [
+      {
+        "valid_from": null,
+        "base_fee": null,
+        "energy": [
+          { "price": 0.32, "price_max": 0.47, "precision": "range" }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://www.elektrum.ee/ee/eraklient/elektriauto-laadimine", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). Elektrum Drive does not publish prices on its Estonian website; prices depend on station and charger type (AC/DC/HPC) and are shown in the Elektrum Drive app."
+      }
+    ]
+  },
+  {
+    "id": "elektrum-customer",
+    "provider": "elektrum",
+    "name": "Elektrum Drive (elektrilepinguga)",
+    "kind": "registered",
+    "eligibility": {
+      "type": "energy_contract",
+      "description": "Private Elektrum electricity customers with a collective invoice contract"
+    },
+    "versions": [
+      {
+        "valid_from": null,
+        "base_fee": null,
+        "energy": [
+          { "price": 0.29, "price_max": 0.42, "precision": "range" }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://www.elektrum.ee/ee/eraklient/elektriauto-laadimine", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). 10 % discount off Elektrum Drive app prices (rounded) for Elektrum electricity customers with a collective invoice. Check the Elektrum Drive app."
+      }
+    ]
+  }
+]

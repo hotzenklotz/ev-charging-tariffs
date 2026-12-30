@@ -1,0 +1,40 @@
+[
+  {
+    "id": "ppcblue-app",
+    "provider": "ppcblue",
+    "name": "Charge & Pay",
+    "kind": "registered",
+    "versions": [
+      {
+        "valid_from": null,
+        "base_fee": null,
+        "energy": [
+          { "price": 1.99, "precision": "exact", "current": "AC", "power_kw": { "up_to": 22 } },
+          { "price": 2.5, "precision": "exact", "current": "DC" }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://www.ppcblue.ro/", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). ppcblue.ro uses cookie-based bot protection. Standard app prices incl. VAT; check the PPC blue app."
+      }
+    ]
+  },
+  {
+    "id": "ppcblue-adhoc",
+    "provider": "ppcblue",
+    "name": "Charge & Pay Guest",
+    "kind": "adhoc",
+    "versions": [
+      {
+        "valid_from": null,
+        "base_fee": null,
+        "energy": [
+          { "price": 2.19, "precision": "exact", "current": "AC", "power_kw": { "up_to": 22 } },
+          { "price": 2.69, "precision": "exact", "current": "DC" }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://www.ppcblue.ro/", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). ppcblue.ro uses cookie-based bot protection. Guest/ad hoc prices incl. VAT; check the PPC blue app or terminal."
+      }
+    ]
+  }
+]

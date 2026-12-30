@@ -4,7 +4,9 @@ import { test } from "node:test";
 import { parseGremo } from "../src/providers/si/gremo.ts";
 import { parseEnertec, parseGenI, parseMol } from "../src/providers/si/networks.ts";
 import { parsePetrol } from "../src/providers/si/petrol.ts";
+import { parseMegatel, parseMooncharge } from "../src/providers/si/reviewed.ts";
 import type { ParsedTariff } from "../src/schema.ts";
+import { NeedsReview } from "../src/util.ts";
 
 // Page excerpts from 2026-12-30
 const file = (name: string) => readFileSync(new URL(`./fixtures/si/${name}`, import.meta.url), "utf8");
@@ -91,4 +93,29 @@ test("GEN-I: gross prices at its own stations", () => {
   assert.deepEqual(fees(t[0]!), [[0.05, 300]]);
   assert.throws(() => parseGenI(change(html, "z 22% DDV", "z 25% DDV")), /price table/);
   assert.throws(() => parseGenI(change(html, "5 ur", "5 minut")), /price table/);
+});
+
+test("MOONcharge: reviewed PDF tariffs and NeedsReview when PDF link changes", () => {
+  const html = file("mooncharge.html");
+  const t = parseMooncharge(html);
+  assert.deepEqual(prices(t), { "mooncharge-app": [0.35, 0.45, 0.65], "mooncharge-adhoc": [0.5, 0.55, 0.75] });
+  assert.equal(t[0]!.versions[0]!.valid_from, "2026-12-28");
+  assert.equal(t[0]!.versions[0]!.source.method, "reviewed");
+  assert.deepEqual(t[0]!.versions[0]!.energy.map((e) => e.session_fee), [0.5, 1, 1]);
+  assert.deepEqual(fees(t[0]!), [[0.025, 180], [0.25, 60]]);
+  assert.deepEqual(fees(t[1]!), [[0.025, 180], [0.25, 180]]);
+  assert.throws(() => parseMooncharge(change(html, "12-2026-V2.pdf", "01-2027-V1.pdf")), NeedsReview);
+  assert.throws(() => parseMooncharge("<html><body></body></html>"), /not found unambiguously/);
+});
+
+test("MegaTel: reviewed PDF tariffs and NeedsReview when PDF link changes", () => {
+  const html = file("megatel.html");
+  const t = parseMegatel(html);
+  assert.deepEqual(prices(t), { "megatel-registered": [0.45, 0.5, 0.65], "megatel-adhoc": [0.45, 0.65, 0.7] });
+  assert.equal(t[0]!.versions[0]!.valid_from, "2026-12-01");
+  assert.equal(t[0]!.versions[0]!.source.method, "reviewed");
+  assert.deepEqual(t[0]!.versions[0]!.energy.map((e) => e.session_fee), [0.5, 1, 1]);
+  assert.deepEqual(fees(t[0]!), [[0.04, 180], [0.08, 90], [0.1, 60]]);
+  assert.throws(() => parseMegatel(change(html, "1.12.2026.pdf", "1.1.2027.pdf")), NeedsReview);
+  assert.throws(() => parseMegatel("<html><body></body></html>"), /not found unambiguously/);
 });

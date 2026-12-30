@@ -12,6 +12,7 @@ Prices in EUR incl. VAT. Checked on 2026-12-30.
 | Alexela | <https://www.alexela.ee/et/e-mobiilsus-avalik-laadimine> | Provider's website, from HTML, range of the dynamic prices |
 | Terminal | <https://terminalenergia.ee/elekter/avalik-laadimine/> | Provider's website, from HTML. Prices for customers are calculated from the stated discounts |
 | IONITY, Allego | see `src/operators` | Provider's website |
+| Elektrum Drive | `src/providers/ee/manual/elektrum.json` | Manual (prices are only shown in the app) |
 
 - **Enefit:** the page also lists prices at Eleport stations, they are roaming and left out. The discounted price above 100 kW by day is
   stated as 0.400 €/kWh, although 10 % off 0.45 € would be 0.405 €. The stated price is used.

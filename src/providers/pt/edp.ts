@@ -1,4 +1,6 @@
-import type { ParsedTariff } from "../../schema.ts";
+import { z } from "zod";
+import edpManualJson from "./manual/edp.json" with { type: "json" };
+import { ParsedTariff } from "../../schema.ts";
 import { find, NeedsReview, pageText, parseAmount, type Provider } from "../../util.ts";
 import { portugueseDate, tariff } from "./common.ts";
 
@@ -33,7 +35,9 @@ export function parseEdpUve(html: string, today: string): ParsedTariff[] {
   }, "third_party")];
 }
 
+const manualTariffs = z.array(ParsedTariff).parse(edpManualJson);
+
 export const edp: Provider = {
   id: "edp", name: "EDP", url,
-  load: async (fetchText, today) => parseEdpUve(await fetchText(url, "pt"), today),
+  load: async (fetchText, today) => [...manualTariffs, ...parseEdpUve(await fetchText(url, "pt"), today)],
 };

@@ -14,6 +14,7 @@ All pages state prices incl. VAT, except Interparking, which does not mention VA
 | Sparki | [Laadpas](https://sparki.be/elektrisch-rijden/laadpas/) | HTML |
 | Shell Recharge | [Tarieven](https://www.shell.be/nl_be/elektrisch-opladen/tarieven-shell-recharge.html) | Data file behind the page (`.model.json`) |
 | ALDI | [Supermarkten](https://www.aldi.be/supermarkten.html) | HTML |
+| Powerdot, Tesla | `src/operators/manual/` | Manual (`robots.txt` / HTTP 403) |
 
 ## Remarks
 

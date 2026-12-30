@@ -1,0 +1,177 @@
+{
+  "fr": {
+    "url": "https://powerdot.eu/fr",
+    "tariffs": [
+      {
+        "id": "powerdot-adhoc",
+        "provider": "powerdot",
+        "name": "Powerdot",
+        "kind": "adhoc",
+        "versions": [
+          {
+            "valid_from": null,
+            "base_fee": null,
+            "energy": [
+              {
+                "price": 0.4,
+                "price_max": 0.65,
+                "precision": "range",
+                "current": "DC"
+              }
+            ],
+            "blocking_fee": { "status": "unknown" },
+            "source": { "url": "https://powerdot.eu/fr", "method": "manual" },
+            "notes": "Manual entry (checked 2026-12-30). Powerdot's robots.txt disallows /*/tariffs; prices vary by retail site and payment method. Check the station terminal or mobility app."
+          }
+        ]
+      }
+    ]
+  },
+  "es": {
+    "url": "https://powerdot.eu/es",
+    "tariffs": [
+      {
+        "id": "powerdot-adhoc",
+        "provider": "powerdot",
+        "name": "Powerdot",
+        "kind": "adhoc",
+        "versions": [
+          {
+            "valid_from": null,
+            "base_fee": null,
+            "energy": [
+              {
+                "price": 0.45,
+                "price_max": 0.65,
+                "precision": "range",
+                "current": "DC"
+              }
+            ],
+            "blocking_fee": { "status": "unknown" },
+            "source": { "url": "https://powerdot.eu/es", "method": "manual" },
+            "notes": "Manual entry (checked 2026-12-30). Powerdot's robots.txt disallows /*/tariffs; prices vary by retail site and payment method. Check the station terminal or mobility app."
+          }
+        ]
+      }
+    ]
+  },
+  "pt": {
+    "url": "https://powerdot.eu/pt",
+    "tariffs": [
+      {
+        "id": "powerdot-adhoc",
+        "provider": "powerdot",
+        "name": "Powerdot",
+        "kind": "adhoc",
+        "versions": [
+          {
+            "valid_from": null,
+            "base_fee": null,
+            "energy": [
+              {
+                "price": 0.5,
+                "price_max": 0.75,
+                "precision": "range",
+                "current": "DC"
+              }
+            ],
+            "blocking_fee": { "status": "unknown" },
+            "source": { "url": "https://powerdot.eu/pt", "method": "manual" },
+            "notes": "Manual entry (checked 2026-12-30). Powerdot's robots.txt disallows /*/tariffs; prices vary by location and payment method (ad hoc vs. MOBI.E CEME). Check the station terminal or mobility app."
+          }
+        ]
+      }
+    ]
+  },
+  "be": {
+    "url": "https://powerdot.eu/be",
+    "tariffs": [
+      {
+        "id": "powerdot-adhoc",
+        "provider": "powerdot",
+        "name": "Powerdot",
+        "kind": "adhoc",
+        "versions": [
+          {
+            "valid_from": null,
+            "base_fee": null,
+            "energy": [
+              {
+                "price": 0.6,
+                "price_max": 0.79,
+                "precision": "range",
+                "current": "DC"
+              }
+            ],
+            "blocking_fee": { "status": "unknown" },
+            "source": { "url": "https://powerdot.eu/be", "method": "manual" },
+            "notes": "Manual entry (checked 2026-12-30). Powerdot's robots.txt disallows /*/tariffs; prices vary by retail site and payment method. Check the station terminal or mobility app."
+          }
+        ]
+      }
+    ]
+  },
+  "pl": {
+    "url": "https://powerdot.eu/pl",
+    "tariffs": [
+      {
+        "id": "powerdot-adhoc",
+        "provider": "powerdot",
+        "name": "Powerdot",
+        "kind": "adhoc",
+        "versions": [
+          {
+            "valid_from": null,
+            "base_fee": null,
+            "energy": [
+              {
+                "price": 1.91,
+                "price_max": 2.4,
+                "precision": "range",
+                "current": "AC",
+                "power_kw": { "up_to": 22 }
+              },
+              {
+                "price": 2.4,
+                "price_max": 3.08,
+                "precision": "range",
+                "current": "DC"
+              }
+            ],
+            "blocking_fee": { "status": "unknown" },
+            "source": { "url": "https://powerdot.eu/pl", "method": "manual" },
+            "notes": "Manual entry (checked 2026-12-30). Powerdot's robots.txt disallows /*/tariffs and its EIPA report has not been updated since 2024; prices vary by location. Check the station terminal or mobility app."
+          }
+        ]
+      }
+    ]
+  },
+  "se": {
+    "url": "https://powerdot.eu/se",
+    "tariffs": [
+      {
+        "id": "powerdot-adhoc",
+        "provider": "powerdot",
+        "name": "Powerdot",
+        "kind": "adhoc",
+        "versions": [
+          {
+            "valid_from": null,
+            "base_fee": null,
+            "energy": [
+              {
+                "price": 5,
+                "price_max": 6.5,
+                "precision": "range",
+                "current": "DC"
+              }
+            ],
+            "blocking_fee": { "status": "unknown" },
+            "source": { "url": "https://powerdot.eu/se", "method": "manual" },
+            "notes": "Manual entry (checked 2026-12-30). Powerdot's robots.txt disallows /*/tariffs; prices vary by retail site and payment method. Check the station terminal or mobility app."
+          }
+        ]
+      }
+    ]
+  }
+}

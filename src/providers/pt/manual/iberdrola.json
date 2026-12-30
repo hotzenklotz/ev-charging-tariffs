@@ -1,0 +1,20 @@
+[
+  {
+    "id": "iberdrola-adhoc",
+    "provider": "iberdrola",
+    "name": "Ad-hoc",
+    "kind": "adhoc",
+    "versions": [
+      {
+        "valid_from": null,
+        "base_fee": null,
+        "energy": [
+          { "price": 0.46, "price_max": 0.58, "precision": "range", "current": "DC" }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://www.iberdrola.pt/mobilidade-eletrica", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). Covers Iberdrola | bp pulse in Portugal; websites reject automated requests (403). Prices vary by station and payment method (ad hoc vs. MOBI.E CEME)."
+      }
+    ]
+  }
+]

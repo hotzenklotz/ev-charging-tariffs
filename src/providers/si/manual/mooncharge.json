@@ -1,0 +1,140 @@
+{
+  "pdf_url": "https://www.moon-energija.si/dam/files/80f1ca080b05277ba5ddb20393fac85fcffc7088/39364b4d2d11b1b77ce8df0f21167db4/85a9c991-7cce-424f-a374-f4102b246601/Cenik-polnjenja-MOON-charge-12-2026-V2.pdf",
+  "tariffs": [
+    {
+      "id": "mooncharge-app",
+      "provider": "mooncharge",
+      "name": "MOONcharge",
+      "kind": "registered",
+      "versions": [
+        {
+          "valid_from": "2026-12-28",
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.35,
+              "precision": "exact",
+              "current": "AC",
+              "session_fee": 0.5
+            },
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              },
+              "session_fee": 1
+            },
+            {
+              "price": 0.65,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              },
+              "session_fee": 1
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.025,
+                "after_minutes": 180,
+                "max": null,
+                "time": {
+                  "from": "06:00",
+                  "to": "22:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.25,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.moon-energija.si/dam/files/80f1ca080b05277ba5ddb20393fac85fcffc7088/39364b4d2d11b1b77ce8df0f21167db4/85a9c991-7cce-424f-a374-f4102b246601/Cenik-polnjenja-MOON-charge-12-2026-V2.pdf",
+            "method": "reviewed"
+          },
+          "notes": "Incl. 22 % VAT. At GZS AC stations the price is 0.60 €/kWh. Duration surcharge applies while charging above the free minutes. The MOONcharge app is authoritative."
+        }
+      ]
+    },
+    {
+      "id": "mooncharge-adhoc",
+      "provider": "mooncharge",
+      "name": "Plačilo s kreditno kartico / QR kodo",
+      "kind": "adhoc",
+      "versions": [
+        {
+          "valid_from": "2026-12-28",
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.5,
+              "precision": "exact",
+              "current": "AC",
+              "session_fee": 0.5
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              },
+              "session_fee": 0.5
+            },
+            {
+              "price": 0.75,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              },
+              "session_fee": 1
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.025,
+                "after_minutes": 180,
+                "max": null,
+                "time": {
+                  "from": "06:00",
+                  "to": "21:00"
+                }
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "up_to": 50
+                },
+                "per_minute": 0.25,
+                "after_minutes": 180,
+                "max": null,
+                "time": {
+                  "from": "06:00",
+                  "to": "21:00"
+                }
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.moon-energija.si/dam/files/80f1ca080b05277ba5ddb20393fac85fcffc7088/39364b4d2d11b1b77ce8df0f21167db4/85a9c991-7cce-424f-a374-f4102b246601/Cenik-polnjenja-MOON-charge-12-2026-V2.pdf",
+            "method": "reviewed"
+          },
+          "notes": "Incl. 22 % VAT. Applies at chargers with card terminal or QR code where no other ad hoc price is displayed. No duration surcharge is listed for DC above 50 kW."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "galp-adhoc",
+    "provider": "galp",
+    "name": "Ad-hoc",
+    "kind": "adhoc",
+    "versions": [
+      {
+        "valid_from": null,
+        "base_fee": null,
+        "energy": [
+          { "price": 0.6, "price_max": 0.74, "precision": "range" }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://www.galp.com/pt/pt/particulares/estrada/mobilidade-eletrica", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). Galp's website only publishes the CEME energy component; range reflects all-inclusive ad hoc prices incl. VAT (PlugNow Dec 2026 barometer median: 0.738 €/kWh across AC and DC). Check the terminal or Mundo Galp app."
+      }
+    ]
+  }
+]

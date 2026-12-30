@@ -1,3 +1,4 @@
+import { tesla } from "../../operators/tesla.ts";
 import type { Provider } from "../../util.ts";
 import { eldrive } from "./eldrive.ts";
 import { electrocharge } from "./electrocharge.ts";
@@ -7,4 +8,4 @@ import { omv } from "./omv.ts";
 import { wink } from "./wink.ts";
 
 /** Large operators first */
-export const providers: Provider[] = [eldrive, fines, wink, electrocharge, omv, kaufland];
+export const providers: Provider[] = [eldrive, fines, wink, electrocharge, omv, kaufland, tesla("bg")];

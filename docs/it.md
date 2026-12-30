@@ -14,7 +14,7 @@ Prices incl. VAT. All sources are the operators' own websites, read from the HTM
 | Free To X (motorways) | [Pagamento con carta](https://freeto-x.it/metodi-di-pagamento/pagamento-con-carta-di-credito/), power of the DC chargers from an [article](https://freeto-x.it/articolo/come-funzionano-le-colonnine-di-ricarica-auto-elettriche/) | HTML |
 | Neogy (Alperia, Dolomiti Energia) | [Direct payment](https://www.neogy.it/rete-di-ricarica/direct-payment.html) | HTML |
 | Duferco Mobility | [Servizi di ricarica](https://dufercoenergia.com/dufercomobility/servizi-ricarica/) | HTML |
-| IONITY, Electra, Allego, Fastned | See `src/operators` | See there |
+| IONITY, Electra, Allego, Fastned, Atlante | See `src/operators` | See there |
 
 ## Remarks
 
@@ -29,6 +29,7 @@ Prices incl. VAT. All sources are the operators' own websites, read from the HTM
   Other pages of Duferco contradict each other (50 or 100 kW).
 - **Neogy:** the page was last edited in August 2025. Dolomiti Energia states the same prices for its card until 31 December 2026.
 - **Duferco:** the English page still shows 0.52 instead of 0.56 €/kWh off-peak. It is older than the Italian one, which is used.
+- **Atlante:** only the AtlanteGo subscription is published on the website; prices without a subscription differ per station and are only in the app. `src/certificates.ts` supplies the missing public intermediate certificates for `atlante.energy`.
 - **Free To X** charges extra for parking after charging, but the page does not state the amount.
 
 ## Missing
@@ -36,7 +37,6 @@ Prices incl. VAT. All sources are the operators' own websites, read from the HTM
 | Operator | Reason |
 |---|---|
 | Subscriptions with a kWh package: Enel Urban, Traveler and Explorer, Plenitude Smart, Fast and Open Road, packages of Electrip | Monthly fee including a number of kWh, no price per kWh |
-| Atlante | Server sends an incomplete certificate chain, Node.js refuses the connection. The English page states AtlanteGo for Italy: 9.99 € per month and 0.49 €/kWh. The Italian one also shows 0.34 €/kWh, probably the Spanish price. Prices without a subscription are only in the app |
 | A2A E-moving | Website was down for maintenance on 30 December 2026, worth another try |
 | Tesla | Website rejects bots (403) |
 | Q8 | Bot challenge |

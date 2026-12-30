@@ -1,4 +1,5 @@
 import { ionity } from "../../operators/ionity.ts";
+import { tesla } from "../../operators/tesla.ts";
 import type { Provider } from "../../util.ts";
 import { electrip } from "./electrip.ts";
 import { elen } from "./elen.ts";
@@ -11,5 +12,5 @@ import { petrol } from "./petrol.ts";
 
 /** Large operators first */
 export const providers: Provider[] = [
-  elen, petrol, hrvatskiTelekom, electrip, ionity("hr"), eleport, greenway, mol, lidl,
+  elen, petrol, hrvatskiTelekom, electrip, tesla("hr"), ionity("hr"), eleport, greenway, mol, lidl,
 ];

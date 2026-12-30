@@ -12,6 +12,7 @@ Prices in ISK incl. VAT. Checked on 2026-12-30.
 | InstaVolt | <https://instavolt.is/pricing-terms-and-conditions/> | Provider's website, from HTML |
 | Atlantsolía | <https://www.atlantsolia.is/stodvar/> | Provider's website, from HTML: price list of the stations, and the blocking fee from the page of each station with chargers |
 | HS Orka | <https://www.hsorka.is/hledslustoedvar/hlada-med-e1/> | Provider's website, from HTML. Only a "from" price |
+| Ísorka, N1, Tesla | `src/providers/is/manual/`, `src/operators/manual/` | Manual (app-only prices or HTTP 403) |
 
 - **VAT:** only ON states that its charging prices include VAT. The other pages do not mention VAT next to them. They are consumer
   prices, so they are taken as incl. VAT, and `notes` says that the page does not mention it.

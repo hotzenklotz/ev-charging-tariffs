@@ -18,6 +18,7 @@ Prices in SEK incl. VAT. Checked on 2026-12-30.
 | St1 | https://st1.se/privat/produkter/ladda-bilen/priser | Provider's website, range over all stations listed |
 | Uppsala Parkering | https://uppsalaparkering.se/elladdning/parkera-och-ladda/ | Provider's website |
 | Vattenfall InCharge | https://incharge.vattenfall.se/ladda-pa-vagen/laddpriser | Provider's website, usual range at its own stations |
+| Powerdot, Tesla | `src/operators/manual/` | Manual (`robots.txt` / HTTP 403) |
 
 - **VAT:** none of the operators' pages mentions it. Consumer prices in Sweden have to include it, so they are taken as they are.
   The parsers fail if a page starts to mention prices without VAT.

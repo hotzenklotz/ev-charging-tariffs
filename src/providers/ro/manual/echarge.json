@@ -1,0 +1,21 @@
+[
+  {
+    "id": "echarge-app",
+    "provider": "echarge",
+    "name": "e-charge",
+    "kind": "registered",
+    "versions": [
+      {
+        "valid_from": null,
+        "base_fee": null,
+        "energy": [
+          { "price": 1.99, "price_max": 2.09, "precision": "range", "current": "AC" },
+          { "price": 2.49, "price_max": 2.79, "precision": "range", "current": "DC" }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://www.e-charge.ro/", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). e-charge.ro rejects automated requests (403). Formerly Renovatio, now part of OMV Petrom. Prices vary by station and power; check the e-charge / OMV eMotion app."
+      }
+    ]
+  }
+]

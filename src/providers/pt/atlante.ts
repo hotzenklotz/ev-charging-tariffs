@@ -1,6 +1,6 @@
 import type { ParsedTariff } from "../../schema.ts";
 import { find, pageText, parseAmount, type Provider } from "../../util.ts";
-import { addIntermediates } from "./certificates.ts";
+import { addIntermediates } from "../../certificates.ts";
 import { portugueseDate, tariff } from "./common.ts";
 
 const url = "https://atlante.energy/pt-pt/tarifas-de-energia/";

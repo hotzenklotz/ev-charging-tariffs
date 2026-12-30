@@ -1,6 +1,7 @@
 import { allego } from "../../operators/allego.ts";
 import { fastned } from "../../operators/fastned.ts";
 import { ionity } from "../../operators/ionity.ts";
+import { tesla } from "../../operators/tesla.ts";
 import type { Provider } from "../../util.ts";
 import { beev } from "./beev.ts";
 import { believ } from "./believ.ts";
@@ -16,6 +17,6 @@ import { shell, ubitricity } from "./shell.ts";
 
 /** Large operators first */
 export const providers: Provider[] = [
-  ubitricity, instavolt, mfg, bppulse, gridserve, shell, osprey, believ, beev, chargy, lidl, smartCharge, evyve,
+  ubitricity, tesla("gb"), instavolt, mfg, bppulse, gridserve, shell, osprey, believ, beev, chargy, lidl, smartCharge, evyve,
   ionity("gb"), fastned("gb"), arnoldClark, allego("gb"),
 ];

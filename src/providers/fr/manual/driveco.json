@@ -1,0 +1,44 @@
+[
+  {
+    "id": "driveco-app",
+    "provider": "driveco",
+    "name": "Application Driveco",
+    "kind": "registered",
+    "versions": [
+      {
+        "valid_from": null,
+        "base_fee": null,
+        "energy": [
+          { "price": 0.35, "precision": "from", "current": "AC", "power_kw": { "up_to": 22 } },
+          { "price": 0.5, "precision": "from", "current": "DC", "power_kw": { "at_least": 50, "below": 150 } },
+          { "price": 0.53, "precision": "from", "current": "DC", "power_kw": { "at_least": 150, "up_to": 200 } },
+          { "price": 0.58, "precision": "from", "current": "DC", "power_kw": { "over": 200 } }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://driveco.com/", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). Driveco does not publish a tariff table on its website; prices vary by site (select hubs have discounted night rates from 0.39 €/kWh). Check the Driveco app."
+      }
+    ]
+  },
+  {
+    "id": "driveco-adhoc",
+    "provider": "driveco",
+    "name": "Paiement direct",
+    "kind": "adhoc",
+    "versions": [
+      {
+        "valid_from": null,
+        "base_fee": null,
+        "energy": [
+          { "price": 0.39, "precision": "from", "current": "AC", "power_kw": { "up_to": 22 } },
+          { "price": 0.56, "precision": "from", "current": "DC", "power_kw": { "at_least": 50, "below": 150 } },
+          { "price": 0.59, "precision": "from", "current": "DC", "power_kw": { "at_least": 150, "up_to": 200 } },
+          { "price": 0.64, "precision": "from", "current": "DC", "power_kw": { "over": 200 } }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://driveco.com/", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). Driveco does not publish a tariff table on its website; ad hoc prices vary by station. Check the terminal or QR code."
+      }
+    ]
+  }
+]

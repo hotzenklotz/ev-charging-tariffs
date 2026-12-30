@@ -1,0 +1,21 @@
+[
+  {
+    "id": "evpass-adhoc",
+    "provider": "evpass",
+    "name": "evpass",
+    "kind": "adhoc",
+    "versions": [
+      {
+        "valid_from": null,
+        "base_fee": null,
+        "energy": [
+          { "price": 0.59, "precision": "from", "current": "AC", "power_kw": { "up_to": 22 } },
+          { "price": 0.79, "price_max": 0.89, "precision": "range", "current": "DC" }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://www.evpass.ch/", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). evpass.ch disallows all crawlers in robots.txt. Owned by Shell (see Shell Recharge for subscription plans); prices vary by station. Check the app."
+      }
+    ]
+  }
+]

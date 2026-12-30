@@ -1,0 +1,22 @@
+[
+  {
+    "id": "aviavolt-app",
+    "provider": "aviavolt",
+    "name": "AVIA VOLT",
+    "kind": "registered",
+    "versions": [
+      {
+        "valid_from": null,
+        "base_fee": null,
+        "energy": [
+          { "price": 0.48, "price_max": 0.5, "precision": "range", "current": "AC" },
+          { "price": 0.68, "price_max": 0.71, "precision": "range", "current": "DC", "power_kw": { "below": 150 } },
+          { "price": 0.84, "price_max": 0.88, "precision": "range", "current": "DC", "power_kw": { "at_least": 150 } }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://aviavolt.ch/", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). AVIA VOLT FAQ states there is no uniform standard price; rates vary by location and are shown in the AVIA VOLT app."
+      }
+    ]
+  }
+]

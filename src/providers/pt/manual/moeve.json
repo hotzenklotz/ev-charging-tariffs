@@ -1,0 +1,20 @@
+[
+  {
+    "id": "moeve-adhoc",
+    "provider": "moeve",
+    "name": "Carregamento ultrarrápido",
+    "kind": "adhoc",
+    "versions": [
+      {
+        "valid_from": null,
+        "base_fee": null,
+        "energy": [
+          { "price": 0.5, "price_max": 0.65, "precision": "range", "current": "DC" }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://www.moeve.pt/pt/particular/mobilidade-eletrica", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). 0.50 €/kWh all-inclusive campaign applied until 2026-12-31; regular post-2026 prices vary by station and payment method. Check the Moeve gow app or station terminal."
+      }
+    ]
+  }
+]

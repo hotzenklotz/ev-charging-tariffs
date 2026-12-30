@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import tls from "node:tls";
 import { parseAtlante } from "../src/providers/pt/atlante.ts";
-import { addIntermediates } from "../src/providers/pt/certificates.ts";
+import { addIntermediates } from "../src/certificates.ts";
 import { portugueseDate } from "../src/providers/pt/common.ts";
 import { parseContinente } from "../src/providers/pt/continente.ts";
 import { parseEdpUve } from "../src/providers/pt/edp.ts";

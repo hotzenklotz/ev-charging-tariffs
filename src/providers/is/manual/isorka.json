@@ -1,0 +1,21 @@
+[
+  {
+    "id": "isorka-app",
+    "provider": "isorka",
+    "name": "Ísorka",
+    "kind": "registered",
+    "versions": [
+      {
+        "valid_from": null,
+        "base_fee": null,
+        "energy": [
+          { "price": 20, "price_max": 30, "precision": "range", "current": "AC" },
+          { "price": 73.73, "price_max": 78.78, "precision": "range", "current": "DC" }
+        ],
+        "blocking_fee": { "status": "unknown" },
+        "source": { "url": "https://isorka.is/", "method": "manual" },
+        "notes": "Manual entry (checked 2026-12-30). Ísorka only displays exact per-station prices in its app. Incl. VAT; home-charging customers may receive up to 20 % off."
+      }
+    ]
+  }
+]

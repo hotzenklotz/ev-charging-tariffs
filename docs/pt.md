@@ -9,6 +9,7 @@ All prices are final amounts for the driver incl. VAT, checked on 2026-12-30.
 | Continente | [PlugNow](https://plugnow.pt/continente-plug-charge-precos/) | Third party, HTML: Continente's own page rejects bots (403) |
 | IONITY | see `src/operators` | Provider's website, from HTML |
 | Enable Mobility | [Condutores](https://www.enable-mobility.com/condutores) | Provider's website, from HTML |
+| Galp, EDP (ad hoc), Iberdrola / bp pulse, Moeve, Powerdot, Tesla | `src/providers/pt/manual/`, `src/operators/manual/` | Manual (bot blocks, `robots.txt`, or only CEME energy part published on website) |
 
 ## How prices work in Portugal
 
@@ -24,7 +25,7 @@ the transitional period lasts until 2027-12-31, so cards still work this way. Us
 - **Atlante:** the prices with app and with AtlanteGo apply from 2027-01-01 and are added on that day, for the same reason. The ad hoc prices have no date
   on the page.
 - **Continente:** PlugNow states when it last compared the prices with Continente's page. After 60 days the status becomes `needs_review`.
-- **Atlante, Enable Mobility:** their servers send an incomplete certificate chain. `src/providers/pt/certificates.ts` adds the missing public
+- **Atlante, Enable Mobility:** their servers send an incomplete certificate chain. `src/certificates.ts` adds the missing public
   intermediate certificates (needs Node 24.5), verification stays on. If a site changes its certificate authority, its status becomes `error`.
 - **Enable Mobility:** the opening offer at the station in Maia is left out.
 

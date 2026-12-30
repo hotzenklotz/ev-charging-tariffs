@@ -3,10 +3,16 @@ import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { countryCodes } from "../src/country.ts";
 import { parseAllego } from "../src/operators/allego.ts";
+import { parseAtlanteGo } from "../src/operators/atlante.ts";
 import { parseElectra } from "../src/operators/electra.ts";
 import { parseFastned } from "../src/operators/fastned.ts";
 import { parseIonity } from "../src/operators/ionity.ts";
+import { powerdot } from "../src/operators/powerdot.ts";
+import { tesla } from "../src/operators/tesla.ts";
 import { providers } from "../src/providers/index.ts";
+import { chargemyride } from "../src/providers/mt/manual.ts";
+import { mergeTariff } from "../src/merge.ts";
+import { priceAt } from "../src/resolve.ts";
 import { assertPlausible, Dataset, type ParsedTariff } from "../src/schema.ts";
 import { parseAmount, parsePrice } from "../src/util.ts";
 
@@ -93,6 +99,62 @@ test("Electra: prices per country, subscriptions as a discount on the app price"
   const es = parseElectra(price, plus, "es"); // the two pages contradict each other
   assert.equal(es[1]!.versions[0]!.notes, undefined);
   assert.match(es[2]!.versions[0]!.notes!, /states 0\.39-0\.59€/);
+});
+
+test("Atlante: AtlanteGo subscription for Italy, Spain and France", () => {
+  const change = (html: string, from: string, to: string) => {
+    assert.ok(html.includes(from), from);
+    return html.replaceAll(from, to);
+  };
+  const itHtml = file("atlante-it.html");
+  const it = parseAtlanteGo(itHtml, "it", "2026-12-30");
+  assert.deepEqual(prices(it), { "atlante-go": [0.49] });
+  assert.deepEqual(it[0]!.versions[0]!.base_fee, { amount: 9.99, per: "month" });
+  assert.equal(it[0]!.versions[0]!.valid_from, null);
+  assert.throws(() => parseAtlanteGo(change(itHtml, "0,49€/kWh", "0,52€/kWh"), "it", "2026-12-30"), /different prices/);
+  assert.throws(() => parseAtlanteGo(change(itHtml, "9,99€ al mese", "9,99€ all'anno"), "it", "2026-12-30"), /AtlanteGo/);
+
+  const frHtml = file("atlante-fr.html");
+  const fr = parseAtlanteGo(frHtml, "fr", "2026-12-30");
+  assert.deepEqual(prices(fr), { "atlante-go": [0.29] });
+  assert.deepEqual(fr[0]!.versions[0]!.base_fee, { amount: 9.99, per: "month" });
+  assert.equal(fr[0]!.versions[0]!.valid_from, null);
+  assert.throws(() => parseAtlanteGo(change(frHtml, "0,29€/kWh", "0,35€/kWh"), "fr", "2026-12-30"), /different prices/);
+  assert.throws(() => parseAtlanteGo(change(frHtml, "9,99 €/mois", "9,99 €/an"), "fr", "2026-12-30"), /AtlanteGo/);
+
+  const esHtml = file("atlante-es.html");
+  assert.deepEqual(parseAtlanteGo(esHtml, "es", "2026-12-30"), []);
+  const es = parseAtlanteGo(esHtml, "es", "2027-01-01");
+  assert.deepEqual(prices(es), { "atlante-go": [0.36] });
+  assert.deepEqual(es[0]!.versions[0]!.base_fee, { amount: 9.99, per: "month" });
+  assert.equal(es[0]!.versions[0]!.valid_from, "2027-01-01");
+  assert.throws(() => parseAtlanteGo(change(esHtml, "0,36€/kWh", "0,34€/kWh"), "es", "2027-01-01"), /different prices/);
+  assert.throws(() => parseAtlanteGo(change(esHtml, "9,99€/mes", "9,99€/año"), "es", "2027-01-01"), /AtlanteGo/);
+});
+
+test("Manual operators: Powerdot, Tesla, and Malta Charge My Ride time windows", async () => {
+  const noop = async () => { throw new Error("manual providers must not fetch"); };
+  for (const cc of ["fr", "es", "pt", "be", "pl", "se"] as const) {
+    const t = await powerdot(cc).load(noop, "2026-12-30");
+    assert.equal(t[0]!.versions[0]!.source.method, "manual");
+  }
+  for (const cc of ["at", "ch", "fr", "gb", "no", "se"] as const) {
+    const t = await tesla(cc).load(noop, "2026-12-30");
+    assert.deepEqual(t.map((x) => x.id), ["tesla-driver", "tesla-adhoc", "tesla-membership"]);
+    assert.ok(t.every((x) => x.versions[0]!.source.method === "manual"));
+  }
+  const [mtParsed] = await chargemyride.load(noop, "2026-12-30");
+  const mt = mergeTariff(undefined, mtParsed!, "2026-12-30");
+  const at = (iso: string, current: "AC" | "DC", kw: number) =>
+    priceAt(mt, { at: new Date(iso), timezone: "Europe/Malta", current, kw })?.price;
+  // Wednesday 2026-12-30 (CET = UTC+1)
+  assert.equal(at("2026-12-30T03:00:00+01:00", "AC", 22), 0.1698);
+  assert.equal(at("2026-12-30T09:00:00+01:00", "AC", 22), 0.1885);
+  assert.equal(at("2026-12-30T13:00:00+01:00", "AC", 22), 0.1698);
+  assert.equal(at("2026-12-30T18:00:00+01:00", "DC", 50), 0.1985);
+  // Sunday 2027-01-03: off-peak all day
+  assert.equal(at("2027-01-03T18:00:00+01:00", "AC", 22), 0.1698);
+  assert.equal(at("2027-01-03T18:00:00+01:00", "DC", 50), 0.1798);
 });
 
 test("datasets are valid, plausible and have unique ids", () => {

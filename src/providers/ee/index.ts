@@ -5,8 +5,9 @@ import { eleport } from "./eleport.ts";
 import { enefit } from "./enefit.ts";
 import { alexela, terminal } from "./fuel.ts";
 import { ignitis } from "./ignitis.ts";
+import { elektrum } from "./manual.ts";
 
 /** Large operators first */
 export const providers: Provider[] = [
-  enefit, eleport, ignitis, alexela, terminal, ionity("ee"), allego("ee"),
+  enefit, elektrum, eleport, ignitis, alexela, terminal, ionity("ee"), allego("ee"),
 ];

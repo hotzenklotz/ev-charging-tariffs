@@ -50,7 +50,7 @@ test("Orlen: regular column, with and without promotion", () => {
   assert.throws(() => parseOrlen(page.replaceAll("Cena za ładowanie", "Cena")), /column/);
 });
 
-test("Registry: Lidl and ChargeEuropa, only while up to date", () => {
+test("Registry: Lidl, ChargeEuropa and Tesla, only while up to date", () => {
   const parse = (page: string, today = "2026-12-30") => parseRegistry(page, today, "lidl", "Lidl", "https://example.com");
   const lidl = html("lidl");
   assert.deepEqual(prices(parse(lidl)), { "lidl-adhoc": [1.85, 2.4] });
@@ -60,6 +60,11 @@ test("Registry: Lidl and ChargeEuropa, only while up to date", () => {
   assert.throws(() => parse(lidl.replace("DC (50-149 kW) 2,40", "DC (50-149 kW) od 2,40")), /prices not found/);
   assert.deepEqual(prices(parseRegistry(html("chargeeuropa"), "2026-12-30", "chargeeuropa", "CHARGE POLSKA", "https://example.com")),
     { "chargeeuropa-adhoc": [1.75, 2.3] });
+  const tesla = parseRegistry(html("tesla"), "2026-12-30", "tesla", "Tesla Poland", "https://example.com");
+  assert.deepEqual(prices(tesla), { "tesla-adhoc": [2.4, 2.2] });
+  assert.deepEqual(tesla[0]!.versions[0]!.energy.map((e) => [e.current, e.power_kw]), [
+    ["AC", { up_to: 22 }], ["DC", { at_least: 150 }],
+  ]);
 });
 
 test("Tauron: current season and the next one with its date", () => {

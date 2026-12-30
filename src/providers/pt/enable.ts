@@ -1,6 +1,6 @@
 import type { ParsedTariff } from "../../schema.ts";
 import { find, pageText, parseAmount, type Provider } from "../../util.ts";
-import { addIntermediates } from "./certificates.ts";
+import { addIntermediates } from "../../certificates.ts";
 import { tariff } from "./common.ts";
 
 const url = "https://www.enable-mobility.com/condutores";
