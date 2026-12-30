@@ -160,8 +160,9 @@
         "last_success": "2026-12-30"
       },
       "kelag": {
-        "status": "ok",
-        "last_success": "2026-12-30"
+        "status": "error",
+        "last_success": "2026-12-30",
+        "message": "fetch failed (Connect Timeout Error (attempted address: www.kelag.at:443, timeout: 10000ms))"
       },
       "energie-ag": {
         "status": "ok",
@@ -176,8 +177,9 @@
         "last_success": "2026-12-30"
       },
       "linz-ag": {
-        "status": "ok",
-        "last_success": "2026-12-30"
+        "status": "error",
+        "last_success": "2026-12-30",
+        "message": "fetch failed (Connect Timeout Error (attempted address: www.linzag.at:443, timeout: 10000ms))"
       },
       "tiwag": {
         "status": "ok",
