@@ -347,8 +347,9 @@
         "last_success": "2026-12-30"
       },
       "orlen": {
-        "status": "ok",
-        "last_success": "2026-12-30"
+        "status": "error",
+        "last_success": "2026-12-30",
+        "message": "HTTP 450 for https://www.orlen.cz/paliva/orlen-charge"
       },
       "omv": {
         "status": "ok",
