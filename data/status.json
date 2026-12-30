@@ -1163,7 +1163,39 @@
   "hr": {
     "checked_on": "2026-12-30",
     "providers": {
+      "elen": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "petrol": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "hrvatski-telekom": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "electrip": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
       "ionity": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "eleport": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "greenway": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "mol": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "lidl": {
         "status": "ok",
         "last_success": "2026-12-30"
       }
