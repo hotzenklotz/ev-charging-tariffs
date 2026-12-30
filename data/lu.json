@@ -6,12 +6,418 @@
   "timezone": "Europe/Luxembourg",
   "providers": [
     {
+      "id": "enodrive",
+      "name": "enodrive (Chargy, SuperChargy)",
+      "url": "https://www.enodrive.lu/de/tarife/"
+    },
+    {
+      "id": "bestcharge",
+      "name": "Bestcharge (Petro-Center)",
+      "url": "https://petro-center.lu/de/e-mobility/"
+    },
+    {
+      "id": "sudstroum",
+      "name": "Sudstroum",
+      "url": "https://www.sudstroum.lu/en/products/electromobility/"
+    },
+    {
+      "id": "lidl",
+      "name": "Lidl",
+      "url": "https://www.lidl.lu/c/bornes-de-recharge/s10023344"
+    },
+    {
+      "id": "q8",
+      "name": "Q8 electric",
+      "url": "https://www.q8.lu/recharge-electrique/q8-electric-tarifs"
+    },
+    {
       "id": "electra",
       "name": "Electra",
       "url": "https://www.go-electra.com/de/price/"
+    },
+    {
+      "id": "shell",
+      "name": "Shell Recharge",
+      "url": "https://www.shell.lu/recharge-electrique/tarifs-de-shell-recharge.html"
     }
   ],
   "tariffs": [
+    {
+      "id": "enodrive-registered",
+      "provider": "enodrive",
+      "name": "enodrive",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.528,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.6185,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.enodrive.lu/de/tarife/",
+            "method": "scraped"
+          },
+          "notes": "Applies at the public Chargy and SuperChargy stations, where each charging service provider sets its own price.",
+          "valid_from": "2026-10-01",
+          "valid_from_basis": "published",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.564,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.596,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.enodrive.lu/de/tarife/",
+            "method": "scraped"
+          },
+          "notes": "Applies at the public Chargy and SuperChargy stations, where each charging service provider sets its own price.",
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "enodrive-adhoc",
+      "provider": "enodrive",
+      "name": "Ad hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.568,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.62,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.enodrive.lu/de/tarife/",
+            "method": "scraped"
+          },
+          "notes": "Applies at the public Chargy and SuperChargy stations, where each charging service provider sets its own price.",
+          "valid_from": "2026-10-01",
+          "valid_from_basis": "published",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.6,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.enodrive.lu/de/tarife/",
+            "method": "scraped"
+          },
+          "notes": "Applies at the public Chargy and SuperChargy stations, where each charging service provider sets its own price.",
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "bestcharge-account",
+      "provider": "bestcharge",
+      "name": "BESTCHARGE-Konto",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.53,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://petro-center.lu/de/ihr-bestcharge-ladetarif-sinkt-zum-1-juli/",
+            "method": "scraped"
+          },
+          "notes": "Partner sites of the network may have other prices.",
+          "valid_from": "2026-07-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "bestcharge-adhoc",
+      "provider": "bestcharge",
+      "name": "Kreditkarte",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.53,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://petro-center.lu/de/ihr-bestcharge-ladetarif-sinkt-zum-1-juli/",
+            "method": "scraped"
+          },
+          "notes": "Partner sites of the network may have other prices.",
+          "valid_from": "2026-07-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "sudstroum-card",
+      "provider": "sudstroum",
+      "name": "E-MOB-KAART",
+      "kind": "subscription",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "energy_contract",
+        "description": "Sudstroum energy customers"
+      },
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 12,
+            "per": "year"
+          },
+          "energy": [
+            {
+              "price": 0.455,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.535,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.sudstroum.lu/en/e-mobility-price-reduction-as-of-june-1-2026/",
+            "method": "scraped"
+          },
+          "notes": "Applies at Chargy and SuperChargy stations. The price per kWh is the same for all customers, but the annual fee is only stated for energy customers.",
+          "valid_from": "2026-06-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "lidl-plus",
+      "provider": "lidl",
+      "name": "Lidl Plus",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.lidl.lu/c/bornes-de-recharge/s10023344",
+            "method": "scraped"
+          },
+          "notes": "According to Lidl, the state contribution is already applied. Temporary promotions are not included.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "lidl-adhoc",
+      "provider": "lidl",
+      "name": "Lidl.lu",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.5,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.68,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.lidl.lu/c/bornes-de-recharge/s10023344",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "q8-card",
+      "provider": "q8",
+      "name": "Q8 electric",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.68,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.q8.lu/recharge-electrique/q8-electric-tarifs",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "q8-adhoc",
+      "provider": "q8",
+      "name": "Carte bancaire",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.68,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.q8.lu/recharge-electrique/q8-electric-tarifs",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
     {
       "id": "electra-adhoc",
       "provider": "electra",
@@ -192,6 +598,73 @@
             "url": "https://www.go-electra.com/de/price/",
             "method": "scraped"
           },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "shell-card",
+      "provider": "shell",
+      "name": "Carte de recharge Shell Recharge",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.65,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              },
+              "session_fee": 0.35
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.shell.lu/recharge-electrique/tarifs-de-shell-recharge.html",
+            "method": "scraped"
+          },
+          "notes": "According to Shell, the price shown in the app is authoritative.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "shell-adhoc",
+      "provider": "shell",
+      "name": "Carte bancaire",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.69,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.shell.lu/recharge-electrique/tarifs-de-shell-recharge.html",
+            "method": "scraped"
+          },
+          "notes": "According to Shell, the price shown in the app is authoritative.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
