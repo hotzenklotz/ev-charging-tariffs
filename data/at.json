@@ -6,9 +6,89 @@
   "timezone": "Europe/Vienna",
   "providers": [
     {
-      "id": "allego",
-      "name": "Allego",
-      "url": "https://www.allego.eu/de/preisgestaltung/"
+      "id": "wien-energie",
+      "name": "Wien Energie",
+      "url": "https://www.wienenergie.at/privat/produkte/e-mobilitaet/tanke-tarife/"
+    },
+    {
+      "id": "evn",
+      "name": "EVN",
+      "url": "https://www.evn.at/home/e-mobilitaet/e-mobilitaet-tarifuebersicht"
+    },
+    {
+      "id": "smatrics",
+      "name": "SMATRICS EnBW",
+      "url": "https://smatrics.com/de/laden/tarife"
+    },
+    {
+      "id": "omv",
+      "name": "OMV eMotion",
+      "url": "https://www.omv.at/de/mobilitaet/e-mobilitaet/omv-emotion-tarife"
+    },
+    {
+      "id": "ionity",
+      "name": "IONITY",
+      "url": "https://www.ionity.eu/de/abonnements"
+    },
+    {
+      "id": "shell",
+      "name": "Shell Recharge",
+      "url": "https://www.shell.at/laden/ladetarife-fuer-ihr-elektroauto.html"
+    },
+    {
+      "id": "kelag",
+      "name": "Kelag",
+      "url": "https://www.kelag.at/privatkunden/laden-unterwegs.htm"
+    },
+    {
+      "id": "energie-ag",
+      "name": "Energie AG Oberösterreich",
+      "url": "https://www.energieag.at/privat/elektromobilitaet/unterwegs-laden/ladekarte"
+    },
+    {
+      "id": "energie-steiermark",
+      "name": "Energie Steiermark",
+      "url": "https://www.e-steiermark.com/privat/produkte/e-mobility/lade-app/"
+    },
+    {
+      "id": "salzburg-ag",
+      "name": "Salzburg AG",
+      "url": "https://www.salzburg-ag.at/e-mobilitaet/ladeloesungen/ladestationen/ladetarife.html"
+    },
+    {
+      "id": "linz-ag",
+      "name": "LINZ AG",
+      "url": "https://www.linzag.at/portal/de/privatkunden/unterwegs/e_mobilitaet_1/unterwegs_laden/ladetarife"
+    },
+    {
+      "id": "tiwag",
+      "name": "TIWAG",
+      "url": "https://www.tiwag.at/privat/e-mobilitaet/produkt/tiwag-mobil/"
+    },
+    {
+      "id": "ikb",
+      "name": "IKB",
+      "url": "https://www.ikb.at/energie/e-mobilitaet/e-ladekarte-e-lade-app-e-tarife"
+    },
+    {
+      "id": "vkw",
+      "name": "illwerke vkw",
+      "url": "https://www.vkw.at/ladetarife"
+    },
+    {
+      "id": "burgenland-energie",
+      "name": "Burgenland Energie",
+      "url": "https://burgenlandenergie.at/de/privat/e-mobilitaetstarif/"
+    },
+    {
+      "id": "oeamtc",
+      "name": "ÖAMTC ePower",
+      "url": "https://www.oeamtc.at/oeamtc-epower/"
+    },
+    {
+      "id": "da-emobil",
+      "name": "da emobil",
+      "url": "https://www.da-emobil.com/laden-tarife/tarife-roaming/"
     },
     {
       "id": "electra",
@@ -16,133 +96,16 @@
       "url": "https://www.go-electra.com/de/price/"
     },
     {
-      "id": "ionity",
-      "name": "IONITY",
-      "url": "https://www.ionity.eu/de/abonnements"
+      "id": "allego",
+      "name": "Allego",
+      "url": "https://www.allego.eu/de/preisgestaltung/"
     }
   ],
   "tariffs": [
     {
-      "id": "allego-plus",
-      "provider": "allego",
-      "name": "Allego Plus",
-      "kind": "subscription",
-      "scope": "own_network",
-      "versions": [
-        {
-          "base_fee": {
-            "amount": 9.99,
-            "per": "month"
-          },
-          "energy": [
-            {
-              "price": 0.49,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "over": 50
-              }
-            },
-            {
-              "price": 0.44,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "up_to": 50
-              }
-            },
-            {
-              "price": 0.6,
-              "precision": "exact",
-              "current": "AC",
-              "power_kw": {
-                "up_to": 22
-              }
-            }
-          ],
-          "blocking_fee": {
-            "status": "possible",
-            "rules": [
-              {
-                "current": "DC",
-                "per_minute": 0.248,
-                "after_minutes": 45,
-                "max": null
-              }
-            ]
-          },
-          "source": {
-            "url": "https://www.allego.eu/de/preisgestaltung/",
-            "method": "scraped"
-          },
-          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
-          "valid_from": "2026-12-30",
-          "valid_from_basis": "observed",
-          "valid_until": null
-        }
-      ]
-    },
-    {
-      "id": "allego-smart",
-      "provider": "allego",
-      "name": "Allego Smart",
-      "kind": "registered",
-      "scope": "own_network",
-      "versions": [
-        {
-          "base_fee": null,
-          "energy": [
-            {
-              "price": 0.69,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "over": 50
-              }
-            },
-            {
-              "price": 0.59,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "up_to": 50
-              }
-            },
-            {
-              "price": 0.6,
-              "precision": "exact",
-              "current": "AC",
-              "power_kw": {
-                "up_to": 22
-              }
-            }
-          ],
-          "blocking_fee": {
-            "status": "possible",
-            "rules": [
-              {
-                "current": "DC",
-                "per_minute": 0.248,
-                "after_minutes": 45,
-                "max": null
-              }
-            ]
-          },
-          "source": {
-            "url": "https://www.allego.eu/de/preisgestaltung/",
-            "method": "scraped"
-          },
-          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
-          "valid_from": "2026-12-30",
-          "valid_from_basis": "observed",
-          "valid_until": null
-        }
-      ]
-    },
-    {
-      "id": "allego-adhoc",
-      "provider": "allego",
-      "name": "Direkt laden & bezahlen",
+      "id": "wien-energie-direct",
+      "provider": "wien-energie",
+      "name": "Direct Payment",
       "kind": "adhoc",
       "scope": "own_network",
       "versions": [
@@ -150,65 +113,13 @@
           "base_fee": null,
           "energy": [
             {
-              "price": 0.73,
+              "price": 0.56,
               "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "over": 50
-              }
+              "current": "AC"
             },
             {
-              "price": 0.63,
+              "price": 0.56,
               "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "up_to": 50
-              }
-            },
-            {
-              "price": 0.6,
-              "precision": "exact",
-              "current": "AC",
-              "power_kw": {
-                "up_to": 22
-              }
-            }
-          ],
-          "blocking_fee": {
-            "status": "possible",
-            "rules": [
-              {
-                "current": "DC",
-                "per_minute": 0.248,
-                "after_minutes": 45,
-                "max": null
-              }
-            ]
-          },
-          "source": {
-            "url": "https://www.allego.eu/de/preisgestaltung/",
-            "method": "scraped"
-          },
-          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
-          "valid_from": "2026-12-30",
-          "valid_from_basis": "observed",
-          "valid_until": null
-        }
-      ]
-    },
-    {
-      "id": "electra-adhoc",
-      "provider": "electra",
-      "name": "Bank card",
-      "kind": "adhoc",
-      "scope": "own_network",
-      "versions": [
-        {
-          "base_fee": null,
-          "energy": [
-            {
-              "price": 0.69,
-              "precision": "from",
               "current": "DC"
             }
           ],
@@ -216,9 +127,10 @@
             "status": "unknown"
           },
           "source": {
-            "url": "https://www.go-electra.com/de/price/",
+            "url": "https://www.wienenergie.at/privat/produkte/e-mobilitaet/tanke-tarife/",
             "method": "scraped"
           },
+          "notes": "An idle fee applies, but the page does not state its amount for Direct Payment.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -226,9 +138,9 @@
       ]
     },
     {
-      "id": "electra-app",
-      "provider": "electra",
-      "name": "Electra app",
+      "id": "evn-drive-easy",
+      "provider": "evn",
+      "name": "#Drive Easy",
       "kind": "registered",
       "scope": "own_network",
       "versions": [
@@ -238,16 +150,33 @@
             {
               "price": 0.54,
               "precision": "exact",
-              "current": "DC"
+              "current": "AC"
+            },
+            {
+              "price": 0.54,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.54,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
             }
           ],
           "blocking_fee": {
             "status": "unknown"
           },
           "source": {
-            "url": "https://www.go-electra.com/de/price/",
+            "url": "https://www.evn.at/home/e-mobilitaet/e-mobilitaet-tarifuebersicht",
             "method": "scraped"
           },
+          "notes": "No idle fee while charging. After the end of charging and a grace period, a fee per minute applies. Price guaranteed until 30.06.2027.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -255,31 +184,48 @@
       ]
     },
     {
-      "id": "electra-essential-monthly",
-      "provider": "electra",
-      "name": "Electra+ Essential (monthly)",
+      "id": "evn-drive-smart",
+      "provider": "evn",
+      "name": "#Drive Smart",
       "kind": "subscription",
       "scope": "own_network",
       "versions": [
         {
           "base_fee": {
-            "amount": 1.99,
+            "amount": 4.95,
             "per": "month"
           },
           "energy": [
             {
-              "price": 0.44,
+              "price": 0.45,
               "precision": "exact",
-              "current": "DC"
+              "current": "AC"
+            },
+            {
+              "price": 0.47,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
             }
           ],
           "blocking_fee": {
             "status": "unknown"
           },
           "source": {
-            "url": "https://www.go-electra.com/de/price/",
+            "url": "https://www.evn.at/home/e-mobilitaet/e-mobilitaet-tarifuebersicht",
             "method": "scraped"
           },
+          "notes": "No idle fee while charging. After the end of charging and a grace period, a fee per minute applies. Price guaranteed until 30.06.2027.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -287,63 +233,292 @@
       ]
     },
     {
-      "id": "electra-essential-annual",
-      "provider": "electra",
-      "name": "Electra+ Essential (annual)",
-      "kind": "subscription",
+      "id": "smatrics-direct-simple",
+      "provider": "smatrics",
+      "name": "Charge Direct Simple",
+      "kind": "registered",
       "scope": "own_network",
       "versions": [
         {
-          "base_fee": {
-            "amount": 19.99,
-            "per": "year"
-          },
+          "base_fee": null,
           "energy": [
             {
-              "price": 0.44,
+              "price": 0.55,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.65,
               "precision": "exact",
               "current": "DC"
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 480,
+                "max": 18
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.2,
+                "after_minutes": 60,
+                "max": 36
+              }
+            ]
           },
           "source": {
-            "url": "https://www.go-electra.com/de/price/",
+            "url": "https://smatrics.com/de/laden/direct-tarife",
             "method": "scraped"
           },
-          "valid_from": "2026-12-30",
-          "valid_from_basis": "observed",
+          "notes": "Contract without a charging card.",
+          "valid_from": "2024-10-08",
+          "valid_from_basis": "published",
           "valid_until": null
         }
       ]
     },
     {
-      "id": "electra-smart-monthly",
-      "provider": "electra",
-      "name": "Electra+ Smart (monthly)",
+      "id": "smatrics-simple",
+      "provider": "smatrics",
+      "name": "Charge Simple",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.65,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 480,
+                "max": 18
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "below": 80
+                },
+                "per_minute": 0.2,
+                "after_minutes": 180,
+                "max": 36
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "at_least": 80
+                },
+                "per_minute": 0.2,
+                "after_minutes": 60,
+                "max": 36
+              }
+            ]
+          },
+          "source": {
+            "url": "https://smatrics.com/de/laden/tarife",
+            "method": "scraped"
+          },
+          "notes": "Also valid in the partner networks. One-time activation fee of 19,90€.",
+          "valid_from": "2024-10-08",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "smatrics-roam",
+      "provider": "smatrics",
+      "name": "Charge & Roam",
       "kind": "subscription",
       "scope": "own_network",
       "versions": [
         {
           "base_fee": {
-            "amount": 4.99,
+            "amount": 4.9,
             "per": "month"
           },
           "energy": [
             {
-              "price": 0.34,
+              "price": 0.55,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.65,
               "precision": "exact",
               "current": "DC"
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 480,
+                "max": 18
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "below": 80
+                },
+                "per_minute": 0.2,
+                "after_minutes": 180,
+                "max": 36
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "at_least": 80
+                },
+                "per_minute": 0.2,
+                "after_minutes": 60,
+                "max": 36
+              }
+            ]
           },
           "source": {
-            "url": "https://www.go-electra.com/de/price/",
+            "url": "https://smatrics.com/de/laden/tarife",
             "method": "scraped"
           },
+          "notes": "Also valid in the partner networks. One-time activation fee of 19,90€.",
+          "valid_from": "2024-10-08",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "smatrics-roam-plus",
+      "provider": "smatrics",
+      "name": "Charge & Roam+",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 8.9,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.5,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 480,
+                "max": 18
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "below": 80
+                },
+                "per_minute": 0.2,
+                "after_minutes": 180,
+                "max": 36
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "at_least": 80
+                },
+                "per_minute": 0.2,
+                "after_minutes": 60,
+                "max": 36
+              }
+            ]
+          },
+          "source": {
+            "url": "https://smatrics.com/de/laden/tarife",
+            "method": "scraped"
+          },
+          "notes": "Also valid in the partner networks. One-time activation fee of 19,90€.",
+          "valid_from": "2024-10-08",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "omv-adhoc",
+      "provider": "omv",
+      "name": "OMV eMotion Ad-Hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.69,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.69,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.07,
+                "after_minutes": 480,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.07,
+                "after_minutes": 120,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.omv.at/de/mobilitaet/e-mobilitaet/omv-emotion-tarife",
+            "method": "scraped"
+          },
+          "notes": "The price table does not cover the AC stations.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -351,31 +526,170 @@
       ]
     },
     {
-      "id": "electra-smart-annual",
-      "provider": "electra",
-      "name": "Electra+ Smart (annual)",
+      "id": "omv-premium",
+      "provider": "omv",
+      "name": "OMV eMotion Premium",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.56,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.65,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.07,
+                "after_minutes": 480,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.07,
+                "after_minutes": 120,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.omv.at/de/mobilitaet/e-mobilitaet/omv-emotion-tarife",
+            "method": "scraped"
+          },
+          "notes": "The price table does not cover the AC stations.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "omv-premium-plus",
+      "provider": "omv",
+      "name": "OMV eMotion Premium Plus",
       "kind": "subscription",
       "scope": "own_network",
       "versions": [
         {
           "base_fee": {
-            "amount": 49.99,
-            "per": "year"
+            "amount": 3.99,
+            "per": "month"
           },
           "energy": [
             {
-              "price": 0.34,
+              "price": 0.52,
               "precision": "exact",
-              "current": "DC"
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.07,
+                "after_minutes": 480,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.07,
+                "after_minutes": 120,
+                "max": null
+              }
+            ]
           },
           "source": {
-            "url": "https://www.go-electra.com/de/price/",
+            "url": "https://www.omv.at/de/mobilitaet/e-mobilitaet/omv-emotion-tarife",
             "method": "scraped"
           },
+          "notes": "The price table does not cover the AC stations.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "omv-pro",
+      "provider": "omv",
+      "name": "OMV eMotion Pro",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 14.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.07,
+                "after_minutes": 480,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.07,
+                "after_minutes": 120,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.omv.at/de/mobilitaet/e-mobilitaet/omv-emotion-tarife",
+            "method": "scraped"
+          },
+          "notes": "The price table does not cover the AC stations.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -628,6 +942,1618 @@
             "url": "https://www.ionity.eu/de/abonnements",
             "method": "scraped"
           },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "shell-adhoc",
+      "provider": "shell",
+      "name": "Ad hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.54,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.79,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.shell.at/laden/ladetarife-fuer-ihr-elektroauto.html",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "shell-basic",
+      "provider": "shell",
+      "name": "Shell Recharge Basic",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.54,
+              "precision": "exact",
+              "current": "AC",
+              "session_fee": 0.35
+            },
+            {
+              "price": 0.69,
+              "precision": "exact",
+              "current": "DC",
+              "session_fee": 0.35
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.shell.at/laden/ladetarife-fuer-ihr-elektroauto.html",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "shell-e-deal",
+      "provider": "shell",
+      "name": "Shell Recharge e-Deal",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.9,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.43,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.shell.at/laden/shell-recharge-e-deal-e-auto-gnstiger-laden.html",
+            "method": "scraped"
+          },
+          "notes": "For private use, up to 500 kWh per month.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "kelag-direct",
+      "provider": "kelag",
+      "name": "Direktzahlung",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.6,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.67,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.kelag.at/privatkunden/laden-unterwegs.htm",
+            "method": "scraped"
+          },
+          "notes": "The price sheet may add an idle fee.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "kelag-estart",
+      "provider": "kelag",
+      "name": "Kelag eStart",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 1.98,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.5,
+              "precision": "exact",
+              "current": "AC",
+              "session_fee": 0.99
+            },
+            {
+              "price": 0.6,
+              "precision": "exact",
+              "current": "DC",
+              "session_fee": 0.99
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.kelag.at/privatkunden/laden-unterwegs.htm",
+            "method": "scraped"
+          },
+          "notes": "With a Kelag electricity contract the base fee is 0,99 € per month. The price sheet may add an idle fee.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "kelag-eplus",
+      "provider": "kelag",
+      "name": "Kelag ePlus",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.98,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.kelag.at/privatkunden/laden-unterwegs.htm",
+            "method": "scraped"
+          },
+          "notes": "With a Kelag electricity contract the base fee is 4,99 € per month. The price sheet may add an idle fee.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "kelag-emax",
+      "provider": "kelag",
+      "name": "Kelag eMax",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 19.98,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.4,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.5,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.kelag.at/privatkunden/laden-unterwegs.htm",
+            "method": "scraped"
+          },
+          "notes": "With a Kelag electricity contract the base fee is 9,99 € per month. The price sheet may add an idle fee.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "energie-ag-mobil",
+      "provider": "energie-ag",
+      "name": "Energie Mobil",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.54,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.65,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 240,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.energieag.at/privat/elektromobilitaet/unterwegs-laden/ladekarte",
+            "method": "scraped"
+          },
+          "notes": "One-time issuing fee of 19,90 € per card.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "energie-ag-mobil-plus",
+      "provider": "energie-ag",
+      "name": "Energie Mobil+",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 6,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.6,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 240,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.energieag.at/privat/elektromobilitaet/unterwegs-laden/ladekarte",
+            "method": "scraped"
+          },
+          "notes": "One-time issuing fee of 19,90 € per card. Energy customers of Energie AG pay a base fee of 3,00 € per month.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "energie-steiermark-s",
+      "provider": "energie-steiermark",
+      "name": "Ladetarif S",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.58,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.035,
+                "after_minutes": 60,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.12,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.e-steiermark.com/privat/produkte/e-mobility/lade-app/",
+            "method": "scraped"
+          },
+          "notes": "3,90 € per month are charged if charging sessions do not reach this amount. Minimum turnover waived until the end of 2026.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "energie-steiermark-m",
+      "provider": "energie-steiermark",
+      "name": "Ladetarif M",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 6.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.419,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.539,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.035,
+                "after_minutes": 60,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.12,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.e-steiermark.com/privat/produkte/e-mobility/lade-app/",
+            "method": "scraped"
+          },
+          "notes": "Base fee waived until the end of 2026.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "energie-steiermark-l",
+      "provider": "energie-steiermark",
+      "name": "Ladetarif L",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 19.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.383,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.493,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.035,
+                "after_minutes": 60,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.12,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.e-steiermark.com/privat/produkte/e-mobility/lade-app/",
+            "method": "scraped"
+          },
+          "notes": "Base fee waived until the end of 2026.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "salzburg-ag-easy",
+      "provider": "salzburg-ag",
+      "name": "Stromladen Easy",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.5,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.58,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.15,
+                "after_minutes": 360,
+                "max": 24
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "up_to": 50
+                },
+                "per_minute": 0.12,
+                "after_minutes": 120,
+                "max": 24
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "at_least": 75
+                },
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": 24
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.salzburg-ag.at/e-mobilitaet/ladeloesungen/ladestationen/ladetarife.html",
+            "method": "scraped"
+          },
+          "notes": "Partner stations operated by Salzburg AG may charge different prices.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "salzburg-ag-pro",
+      "provider": "salzburg-ag",
+      "name": "Stromladen Pro",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 4.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.52,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.15,
+                "after_minutes": 360,
+                "max": 24
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "up_to": 50
+                },
+                "per_minute": 0.12,
+                "after_minutes": 120,
+                "max": 24
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "at_least": 75
+                },
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": 24
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.salzburg-ag.at/e-mobilitaet/ladeloesungen/ladestationen/ladetarife.html",
+            "method": "scraped"
+          },
+          "notes": "Customers of Salzburg AG pay no base fee. Partner stations operated by Salzburg AG may charge different prices.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "linz-ag-adhoc",
+      "provider": "linz-ag",
+      "name": "Direktbezahlen",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.62,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.72,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 200
+              }
+            },
+            {
+              "price": 0.89,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 200
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.12,
+                "after_minutes": 180,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.12,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.linzag.at/portal/de/privatkunden/unterwegs/e_mobilitaet_1/unterwegs_laden/direktbezahlen",
+            "method": "scraped"
+          },
+          "valid_from": "2026-11-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "linz-ag-easy-power",
+      "provider": "linz-ag",
+      "name": "StromMOBIL EASY POWER",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.54,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 43
+              }
+            },
+            {
+              "price": 0.64,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 200
+              }
+            },
+            {
+              "price": 0.89,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 200
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.12,
+                "after_minutes": 240,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.12,
+                "after_minutes": 90,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.linzag.at/portal/de/privatkunden/unterwegs/e_mobilitaet_1/unterwegs_laden/ladetarife",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "linz-ag-more-power",
+      "provider": "linz-ag",
+      "name": "StromMOBIL MORE POWER",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 7.5,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 43
+              }
+            },
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 200
+              }
+            },
+            {
+              "price": 0.74,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 200
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.12,
+                "after_minutes": 240,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.12,
+                "after_minutes": 90,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.linzag.at/portal/de/privatkunden/unterwegs/e_mobilitaet_1/unterwegs_laden/ladetarife",
+            "method": "scraped"
+          },
+          "notes": "Electricity customers of LINZ AG pay no base fee for the first card.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "linz-ag-partner",
+      "provider": "linz-ag",
+      "name": "StromMOBIL Partner",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "membership",
+        "description": "Customers of Business Solution Home, members and employees of partner companies"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.51,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 43
+              }
+            },
+            {
+              "price": 0.61,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 200
+              }
+            },
+            {
+              "price": 0.86,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 200
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.12,
+                "after_minutes": 240,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.12,
+                "after_minutes": 90,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.linzag.at/portal/de/privatkunden/unterwegs/e_mobilitaet_1/unterwegs_laden/ladetarife",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "tiwag-mobil",
+      "provider": "tiwag",
+      "name": "TIWAG mobil",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.36,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.56,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": 30
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.tiwag.at/privat/e-mobilitaet/produkt/tiwag-mobil/",
+            "method": "scraped"
+          },
+          "notes": "Requires a mobility contract via the TIWAG customer portal, where one registers with a TIWAG customer number.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ikb-e-laden",
+      "provider": "ikb",
+      "name": "IKB e-laden",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.54,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.06,
+                "after_minutes": 180,
+                "max": null,
+                "time": {
+                  "from": "09:00",
+                  "to": "19:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.12,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.ikb.at/energie/e-mobilitaet/e-ladekarte-e-lade-app-e-tarife",
+            "method": "scraped"
+          },
+          "notes": "At the stations of e-laden Tirol, with card or app. Energy customers of IKB get a discount of 10 %. No fee per minute where parking is charged.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "vkw-public",
+      "provider": "vkw",
+      "name": "PUBLIC",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.52,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 240,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.1,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.vkw.at/ladetarife",
+            "method": "scraped"
+          },
+          "notes": "At AC Destination stations the idle fee starts after 12 hours. Customers from Vorarlberg and the Allgäu supply area get a discount of 0,072 € / kWh until 2027-03-31.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "burgenland-energie-card",
+      "provider": "burgenland-energie",
+      "name": "Bessere Energie Ladekarte",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.38,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.53,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.15,
+                "after_minutes": 240,
+                "max": 48,
+                "time": {
+                  "from": "08:00",
+                  "to": "22:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.15,
+                "after_minutes": 60,
+                "max": 48
+              }
+            ]
+          },
+          "source": {
+            "url": "https://burgenlandenergie.at/de/privat/e-mobilitaetstarif/",
+            "method": "scraped"
+          },
+          "notes": "Older stations without calibrated meters are billed per minute instead. At AC Destination stations the idle fee starts later.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "oeamtc-direct",
+      "provider": "oeamtc",
+      "name": "Direct Payment",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.69,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.oeamtc.at/oeamtc-epower/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "oeamtc-epower",
+      "provider": "oeamtc",
+      "name": "ÖAMTC ePower",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.54,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.64,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 240,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.1,
+                "after_minutes": 120,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.oeamtc.at/oeamtc-epower/",
+            "method": "scraped"
+          },
+          "notes": "Also open to drivers who are not members of the ÖAMTC.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "da-emobil",
+      "provider": "da-emobil",
+      "name": "da emobil-Eigennetz",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.06,
+                "after_minutes": 720,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.12,
+                "after_minutes": 180,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.da-emobil.com/laden-tarife/tarife-roaming/",
+            "method": "scraped"
+          },
+          "notes": "With the card or app. The page gives 05/2025 as the date of its prices. A different fee per minute applies at the location Alte Hauptpost in Innsbruck.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "electra-adhoc",
+      "provider": "electra",
+      "name": "Bank card",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.69,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "electra-app",
+      "provider": "electra",
+      "name": "Electra app",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.54,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "electra-essential-monthly",
+      "provider": "electra",
+      "name": "Electra+ Essential (monthly)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 1.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "electra-essential-annual",
+      "provider": "electra",
+      "name": "Electra+ Essential (annual)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 19.99,
+            "per": "year"
+          },
+          "energy": [
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "electra-smart-monthly",
+      "provider": "electra",
+      "name": "Electra+ Smart (monthly)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 4.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.34,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "electra-smart-annual",
+      "provider": "electra",
+      "name": "Electra+ Smart (annual)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 49.99,
+            "per": "year"
+          },
+          "energy": [
+            {
+              "price": 0.34,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "allego-plus",
+      "provider": "allego",
+      "name": "Allego Plus",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.6,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.248,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "method": "scraped"
+          },
+          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "allego-smart",
+      "provider": "allego",
+      "name": "Allego Smart",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.69,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.6,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.248,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "method": "scraped"
+          },
+          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "allego-adhoc",
+      "provider": "allego",
+      "name": "Direkt laden & bezahlen",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.73,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.63,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.6,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.248,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "method": "scraped"
+          },
+          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null

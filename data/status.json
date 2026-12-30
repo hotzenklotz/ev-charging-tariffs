@@ -135,7 +135,71 @@
   "at": {
     "checked_on": "2026-12-30",
     "providers": {
-      "allego": {
+      "wien-energie": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "evn": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "smatrics": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "omv": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "ionity": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "shell": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "kelag": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "energie-ag": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "energie-steiermark": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "salzburg-ag": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "linz-ag": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "tiwag": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "ikb": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "vkw": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "burgenland-energie": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "oeamtc": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "da-emobil": {
         "status": "ok",
         "last_success": "2026-12-30"
       },
@@ -143,7 +207,7 @@
         "status": "ok",
         "last_success": "2026-12-30"
       },
-      "ionity": {
+      "allego": {
         "status": "ok",
         "last_success": "2026-12-30"
       }
