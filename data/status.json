@@ -91,8 +91,9 @@
         "last_success": "2026-12-30"
       },
       "tanke": {
-        "status": "ok",
-        "last_success": "2026-12-30"
+        "status": "error",
+        "last_success": "2026-12-30",
+        "message": "fetch failed (other side closed)"
       },
       "n-ergie": {
         "status": "ok",
@@ -182,8 +183,9 @@
         "message": "fetch failed (Connect Timeout Error (attempted address: www.linzag.at:443, timeout: 10000ms))"
       },
       "tiwag": {
-        "status": "ok",
-        "last_success": "2026-12-30"
+        "status": "error",
+        "last_success": "2026-12-30",
+        "message": "HTTP 406 for https://www.tiwag.at/privat/e-mobilitaet/produkt/tiwag-mobil/"
       },
       "ikb": {
         "status": "ok",
@@ -202,8 +204,9 @@
         "last_success": "2026-12-30"
       },
       "da-emobil": {
-        "status": "ok",
-        "last_success": "2026-12-30"
+        "status": "error",
+        "last_success": "2026-12-30",
+        "message": "HTTP 406 for https://www.da-emobil.com/laden-tarife/tarife-roaming/"
       },
       "electra": {
         "status": "ok",
@@ -223,8 +226,9 @@
         "last_success": "2026-12-30"
       },
       "energyvision": {
-        "status": "ok",
-        "last_success": "2026-12-30"
+        "status": "error",
+        "last_success": "2026-12-30",
+        "message": "fetch failed (other side closed)"
       },
       "antwerpen-laadt": {
         "status": "ok",
@@ -255,8 +259,9 @@
         "last_success": "2026-12-30"
       },
       "sparki": {
-        "status": "ok",
-        "last_success": "2026-12-30"
+        "status": "error",
+        "last_success": "2026-12-30",
+        "message": "Sparki: footnote not found"
       },
       "ionity": {
         "status": "ok",
@@ -491,8 +496,9 @@
         "last_success": "2026-12-30"
       },
       "mobive": {
-        "status": "ok",
-        "last_success": "2026-12-30"
+        "status": "error",
+        "last_success": "2026-12-30",
+        "message": "MObiVE: prices not found"
       },
       "metropolis": {
         "status": "ok",
@@ -508,8 +514,9 @@
     "checked_on": "2026-12-30",
     "providers": {
       "enodrive": {
-        "status": "ok",
-        "last_success": "2026-12-30"
+        "status": "error",
+        "last_success": "2026-12-30",
+        "message": "enodrive: table \"Unsere Tarife (Chargy und SuperChargy)\" not found"
       },
       "bestcharge": {
         "status": "ok",
@@ -590,8 +597,9 @@
         "last_success": "2026-12-30"
       },
       "lidl": {
-        "status": "ok",
-        "last_success": "2026-12-30"
+        "status": "error",
+        "last_success": "2026-12-30",
+        "message": "HTTP 429 for https://stacjeladowaniapojazdow.pl/cennik/lidl"
       },
       "orlen": {
         "status": "ok",
@@ -618,8 +626,9 @@
         "last_success": "2026-12-30"
       },
       "chargeeuropa": {
-        "status": "ok",
-        "last_success": "2026-12-30"
+        "status": "error",
+        "last_success": "2026-12-30",
+        "message": "HTTP 429 for https://stacjeladowaniapojazdow.pl/cennik/charge-polska"
       },
       "enefit": {
         "status": "ok",
