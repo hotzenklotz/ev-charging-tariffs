@@ -6,9 +6,19 @@
   "timezone": "Europe/Paris",
   "providers": [
     {
-      "id": "allego",
-      "name": "Allego",
-      "url": "https://www.allego.eu/de/preisgestaltung/"
+      "id": "engie-vianeo",
+      "name": "ENGIE Vianeo",
+      "url": "https://www.engie-vianeo.com/tarifs-recharge-voiture-electrique/"
+    },
+    {
+      "id": "lidl",
+      "name": "Lidl",
+      "url": "https://www.lidl.fr/c/tarifs-bornes/s10027299"
+    },
+    {
+      "id": "totalenergies",
+      "name": "TotalEnergies",
+      "url": "https://services.totalenergies.fr/particuliers/energies-vehicules/electrique-rechargeable/pourquoi-choisir-electrique-totalenergies"
     },
     {
       "id": "electra",
@@ -16,21 +26,129 @@
       "url": "https://www.go-electra.com/de/price/"
     },
     {
-      "id": "fastned",
-      "name": "Fastned",
-      "url": "https://www.fastnedcharging.com/de/laden/tarife"
+      "id": "izivia-fast",
+      "name": "IZIVIA Fast (McDonald's)",
+      "url": "https://izivia.com/installation-bornes-de-recharge/izivia-bornes-recharge-ultra-rapide-mcdonalds-france"
+    },
+    {
+      "id": "allego",
+      "name": "Allego",
+      "url": "https://www.allego.eu/de/preisgestaltung/"
     },
     {
       "id": "ionity",
       "name": "IONITY",
       "url": "https://www.ionity.eu/de/abonnements"
+    },
+    {
+      "id": "fastned",
+      "name": "Fastned",
+      "url": "https://www.fastnedcharging.com/de/laden/tarife"
+    },
+    {
+      "id": "le-plein",
+      "name": "Le Plein (Auchan, Decathlon, Leroy Merlin)",
+      "url": "https://leplein.fr/"
+    },
+    {
+      "id": "plug-inn",
+      "name": "Plug Inn fast charge (Renault)",
+      "url": "https://www.renault.fr/solutions-de-recharge/plug-inn-fast-charge.html"
+    },
+    {
+      "id": "izivia-express",
+      "name": "IZIVIA Express",
+      "url": "https://izivia.com/installation-bornes-de-recharge/izivia-express"
+    },
+    {
+      "id": "eborn",
+      "name": "eborn",
+      "url": "https://eborn.fr/tarifs/"
+    },
+    {
+      "id": "ouest-charge",
+      "name": "Ouest Charge",
+      "url": "https://ouestcharge.fr/tarifs-borne-ouest-charge/"
+    },
+    {
+      "id": "mobive",
+      "name": "MObiVE",
+      "url": "https://mobive.fr/nos-offres-et-tarifs/"
+    },
+    {
+      "id": "metropolis",
+      "name": "Métropolis (Grand Paris)",
+      "url": "https://www.metropolis-recharge.fr/"
+    },
+    {
+      "id": "izivia-grand-lyon",
+      "name": "IZIVIA Grand Lyon",
+      "url": "https://izivia.com/installation-bornes-de-recharge/lyon-borne-de-recharge"
     }
   ],
   "tariffs": [
     {
-      "id": "allego-plus",
-      "provider": "allego",
-      "name": "Allego Plus",
+      "id": "engie-vianeo-adhoc",
+      "provider": "engie-vianeo",
+      "name": "Carte bancaire",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.6,
+              "precision": "from"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.engie-vianeo.com/tarifs-recharge-voiture-electrique/",
+            "method": "scraped"
+          },
+          "notes": "The page states this price for motorways. Some stations also charge per minute.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "engie-vianeo-app",
+      "provider": "engie-vianeo",
+      "name": "Application ENGIE Vianeo",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.54,
+              "precision": "from"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.engie-vianeo.com/tarifs-recharge-voiture-electrique/",
+            "method": "scraped"
+          },
+          "notes": "The page states this price for motorways. Some stations also charge per minute.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "engie-vianeo-max",
+      "provider": "engie-vianeo",
+      "name": "ENGIE Vianeo Max",
       "kind": "subscription",
       "scope": "own_network",
       "versions": [
@@ -41,46 +159,18 @@
           },
           "energy": [
             {
-              "price": 0.39,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "over": 50
-              }
-            },
-            {
-              "price": 0.35,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "up_to": 50
-              }
-            },
-            {
-              "price": 0.39,
-              "precision": "exact",
-              "current": "AC",
-              "power_kw": {
-                "up_to": 22
-              }
+              "price": 0.33,
+              "precision": "exact"
             }
           ],
           "blocking_fee": {
-            "status": "possible",
-            "rules": [
-              {
-                "current": "DC",
-                "per_minute": 0.248,
-                "after_minutes": 45,
-                "max": null
-              }
-            ]
+            "status": "unknown"
           },
           "source": {
-            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "url": "https://www.engie-vianeo.com/abonnement-recharge-voiture-electrique/",
             "method": "scraped"
           },
-          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "notes": "Some stations also charge per minute.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -88,9 +178,9 @@
       ]
     },
     {
-      "id": "allego-smart",
-      "provider": "allego",
-      "name": "Allego Smart",
+      "id": "lidl-plus",
+      "provider": "lidl",
+      "name": "Lidl Plus",
       "kind": "registered",
       "scope": "own_network",
       "versions": [
@@ -98,46 +188,27 @@
           "base_fee": null,
           "energy": [
             {
-              "price": 0.56,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "over": 50
-              }
-            },
-            {
-              "price": 0.47,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "up_to": 50
-              }
-            },
-            {
-              "price": 0.39,
+              "price": 0.29,
               "precision": "exact",
               "current": "AC",
               "power_kw": {
                 "up_to": 22
               }
+            },
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "DC"
             }
           ],
           "blocking_fee": {
-            "status": "possible",
-            "rules": [
-              {
-                "current": "DC",
-                "per_minute": 0.248,
-                "after_minutes": 45,
-                "max": null
-              }
-            ]
+            "status": "unknown"
           },
           "source": {
-            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "url": "https://www.lidl.fr/c/e-mobilite/s10037236",
             "method": "scraped"
           },
-          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "notes": "Regular price. Currently reduced as an offer for a limited time without a stated end: AC 0.18 €, DC 0.29 € per kWh.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -145,9 +216,9 @@
       ]
     },
     {
-      "id": "allego-adhoc",
-      "provider": "allego",
-      "name": "Direkt laden & bezahlen",
+      "id": "lidl-adhoc",
+      "provider": "lidl",
+      "name": "Sans Lidl Plus",
       "kind": "adhoc",
       "scope": "own_network",
       "versions": [
@@ -155,46 +226,125 @@
           "base_fee": null,
           "energy": [
             {
-              "price": 0.59,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "over": 50
-              }
-            },
-            {
-              "price": 0.49,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "up_to": 50
-              }
-            },
-            {
-              "price": 0.39,
+              "price": 0.29,
               "precision": "exact",
               "current": "AC",
               "power_kw": {
                 "up_to": 22
               }
+            },
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "DC"
             }
           ],
           "blocking_fee": {
-            "status": "possible",
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.lidl.fr/c/tarifs-bornes/s10027299",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "totalenergies-adhoc",
+      "provider": "totalenergies",
+      "name": "Prix public",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.52,
+              "price_max": 0.55,
+              "precision": "range",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.62,
+              "price_max": 0.65,
+              "precision": "range",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
             "rules": [
               {
-                "current": "DC",
-                "per_minute": 0.248,
+                "per_minute": 0.5,
                 "after_minutes": 45,
                 "max": null
               }
             ]
           },
           "source": {
-            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "url": "https://services.totalenergies.fr/particuliers/energies-vehicules/electrique-rechargeable/pourquoi-choisir-electrique-totalenergies",
             "method": "scraped"
           },
-          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "notes": "Prices at TotalEnergies service stations, a few stations deviate.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "totalenergies-zen",
+      "provider": "totalenergies",
+      "name": "Charge+ option Zen",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 3.9,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.52,
+              "price_max": 0.55,
+              "precision": "range",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.53,
+              "price_max": 0.55,
+              "precision": "range",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.5,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://chargeplus.totalenergies.com/fr/optionzen/",
+            "method": "scraped"
+          },
+          "notes": "15 % off the public price at high power chargers, rounded. Also applies at exactly 50 kW. Not in Corsica.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -398,9 +548,9 @@
       ]
     },
     {
-      "id": "fastned-adhoc",
-      "provider": "fastned",
-      "name": "Standardpreis",
+      "id": "izivia-fast-adhoc",
+      "provider": "izivia-fast",
+      "name": "IZIVIA Fast",
       "kind": "adhoc",
       "scope": "own_network",
       "versions": [
@@ -408,8 +558,9 @@
           "base_fee": null,
           "energy": [
             {
-              "price": 0.61,
-              "precision": "exact",
+              "price": 0.3,
+              "price_max": 0.35,
+              "precision": "range",
               "current": "DC"
             }
           ],
@@ -417,9 +568,10 @@
             "status": "unknown"
           },
           "source": {
-            "url": "https://www.fastnedcharging.com/de/laden/tarife",
+            "url": "https://izivia.com/installation-bornes-de-recharge/izivia-bornes-recharge-ultra-rapide-mcdonalds-france",
             "method": "scraped"
           },
+          "notes": "At McDonald's restaurants. The lower price applies during happy hours, which the page does not specify.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -427,9 +579,69 @@
       ]
     },
     {
-      "id": "fastned-app",
-      "provider": "fastned",
-      "name": "Fastned app",
+      "id": "allego-plus",
+      "provider": "allego",
+      "name": "Allego Plus",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.35,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.248,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "method": "scraped"
+          },
+          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "allego-smart",
+      "provider": "allego",
+      "name": "Allego Smart",
       "kind": "registered",
       "scope": "own_network",
       "versions": [
@@ -437,19 +649,46 @@
           "base_fee": null,
           "energy": [
             {
-              "price": 0.55,
+              "price": 0.56,
               "precision": "exact",
-              "current": "DC"
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.47,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.248,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
           },
           "source": {
-            "url": "https://www.fastnedcharging.com/de/laden/tarife",
+            "url": "https://www.allego.eu/de/preisgestaltung/",
             "method": "scraped"
           },
-          "notes": "10 % off the standard price, rounded.",
+          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -457,32 +696,56 @@
       ]
     },
     {
-      "id": "fastned-gold",
-      "provider": "fastned",
-      "name": "Gold Member",
-      "kind": "subscription",
+      "id": "allego-adhoc",
+      "provider": "allego",
+      "name": "Direkt laden & bezahlen",
+      "kind": "adhoc",
       "scope": "own_network",
       "versions": [
         {
-          "base_fee": {
-            "amount": 5.99,
-            "per": "month"
-          },
+          "base_fee": null,
           "energy": [
             {
-              "price": 0.43,
+              "price": 0.59,
               "precision": "exact",
-              "current": "DC"
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.248,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
           },
           "source": {
-            "url": "https://www.fastnedcharging.com/de/laden/tarife",
+            "url": "https://www.allego.eu/de/preisgestaltung/",
             "method": "scraped"
           },
-          "notes": "The base fee is a promotion until 31. Januar 2027.",
+          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -735,6 +998,967 @@
             "url": "https://www.ionity.eu/de/abonnements",
             "method": "scraped"
           },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "fastned-adhoc",
+      "provider": "fastned",
+      "name": "Standardpreis",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.61,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.fastnedcharging.com/de/laden/tarife",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "fastned-app",
+      "provider": "fastned",
+      "name": "Fastned app",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.fastnedcharging.com/de/laden/tarife",
+            "method": "scraped"
+          },
+          "notes": "10 % off the standard price, rounded.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "fastned-gold",
+      "provider": "fastned",
+      "name": "Gold Member",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 5.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.43,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.fastnedcharging.com/de/laden/tarife",
+            "method": "scraped"
+          },
+          "notes": "The base fee is a promotion until 31. Januar 2027.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "le-plein-adhoc",
+      "provider": "le-plein",
+      "name": "Le Plein",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.32,
+              "precision": "from",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.42,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 100
+              }
+            },
+            {
+              "price": 0.58,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "over": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "none"
+          },
+          "source": {
+            "url": "https://leplein.fr/",
+            "method": "scraped"
+          },
+          "notes": "Same price with the app. Loyalty credit of the participating shops is not included.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "plug-inn-adhoc",
+      "provider": "plug-inn",
+      "name": "Carte bancaire",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.3,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.renault.fr/solutions-de-recharge/plug-inn-fast-charge.html",
+            "method": "scraped"
+          },
+          "notes": "Cheaper on weekdays at some stations as a temporary offer.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "plug-inn-basic",
+      "provider": "plug-inn",
+      "name": "Charge pass Basic",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "vehicle",
+        "description": "Renault, Dacia and Alpine"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.46,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.3,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.renault.fr/solutions-de-recharge/plug-inn-fast-charge.html",
+            "method": "scraped"
+          },
+          "notes": "New customers get this price for 1 year from the activation of the pass.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "plug-inn-intense",
+      "provider": "plug-inn",
+      "name": "Charge pass Intense",
+      "kind": "subscription",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "vehicle",
+        "description": "Renault, Dacia and Alpine"
+      },
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 5.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.3,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.renault.fr/solutions-de-recharge/charge-pass.html",
+            "method": "scraped"
+          },
+          "notes": "New customers get this price for 1 year from the activation of the pass.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "izivia-express-adhoc",
+      "provider": "izivia-express",
+      "name": "IZIVIA Express",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.4,
+              "price_max": 0.55,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://izivia.com/installation-bornes-de-recharge/izivia-express",
+            "method": "scraped"
+          },
+          "notes": "Depends on the power of the charger.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eborn-adhoc",
+      "provider": "eborn",
+      "name": "Non abonné",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.433,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 25
+              }
+            },
+            {
+              "price": 0.573,
+              "precision": "exact",
+              "power_kw": {
+                "over": 25,
+                "up_to": 60
+              }
+            },
+            {
+              "price": 0.65,
+              "precision": "exact",
+              "power_kw": {
+                "over": 60
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://eborn.fr/tarifs/",
+            "method": "scraped"
+          },
+          "notes": "Idle fee from 30 minutes after the end of charging: 0.075, 0.120, 0.120 € per minute up to 25 kW, up to 60 kW and above, up to 25 kW only from 8:00 to 20:00. Above 25 kW, the price also applies to slower charging with a type 2 plug.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eborn-a-la-carte",
+      "provider": "eborn",
+      "name": "Abonné à la carte",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 14,
+            "per": "year"
+          },
+          "energy": [
+            {
+              "price": 0.31,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 25
+              }
+            },
+            {
+              "price": 0.433,
+              "precision": "exact",
+              "power_kw": {
+                "over": 25,
+                "up_to": 60
+              }
+            },
+            {
+              "price": 0.588,
+              "precision": "exact",
+              "power_kw": {
+                "over": 60
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://eborn.fr/tarifs/",
+            "method": "scraped"
+          },
+          "notes": "Idle fee from 30 minutes after the end of charging: 0.050, 0.075, 0.075 € per minute up to 25 kW, up to 60 kW and above, up to 25 kW only from 8:00 to 20:00.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ouest-charge-adhoc",
+      "provider": "ouest-charge",
+      "name": "Non abonné",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.35,
+              "price_max": 0.4,
+              "precision": "range",
+              "current": "AC",
+              "session_fee": 1
+            },
+            {
+              "price": 0.45,
+              "price_max": 0.55,
+              "precision": "range",
+              "current": "DC",
+              "session_fee": 1
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://ouestcharge.fr/tarifs-borne-ouest-charge/",
+            "method": "scraped"
+          },
+          "notes": "Depends on the department and, for DC, on the power. Subscribers do not pay the fee per session. Most departments charge per minute after a certain time. The page has no prices for Vendée, Mayenne, Sarthe and Morbihan.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "mobive-adhoc",
+      "provider": "mobive",
+      "name": "Non abonnés",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.4,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 8
+              }
+            },
+            {
+              "price": 0.4,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "over": 8
+              }
+            },
+            {
+              "price": 0.5,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 22,
+                "up_to": 39
+              }
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 40,
+                "up_to": 60
+              }
+            },
+            {
+              "price": 0.68,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 60
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "power_kw": {
+                  "up_to": 8
+                },
+                "per_minute": 0.1,
+                "after_minutes": 600,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "22:00"
+                }
+              },
+              {
+                "current": "AC",
+                "power_kw": {
+                  "over": 8
+                },
+                "per_minute": 0.1,
+                "after_minutes": 150,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "22:00"
+                }
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "at_least": 22,
+                  "up_to": 39
+                },
+                "per_minute": 0.12,
+                "after_minutes": 90,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "at_least": 40,
+                  "up_to": 60
+                },
+                "per_minute": 0.12,
+                "after_minutes": 60,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "over": 60
+                },
+                "per_minute": 0.12,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://mobive.fr/nos-offres-et-tarifs/",
+            "method": "scraped"
+          },
+          "notes": "Other prices apply in the department Pyrénées-Atlantiques (64).",
+          "valid_from": "2025-05-05",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "mobive-subscriber",
+      "provider": "mobive",
+      "name": "Abonnés",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 18,
+            "per": "year"
+          },
+          "energy": [
+            {
+              "price": 0.35,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 8
+              }
+            },
+            {
+              "price": 0.35,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "over": 8
+              }
+            },
+            {
+              "price": 0.4,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 22,
+                "up_to": 39
+              }
+            },
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 40,
+                "up_to": 60
+              }
+            },
+            {
+              "price": 0.57,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 60
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "power_kw": {
+                  "up_to": 8
+                },
+                "per_minute": 0.08,
+                "after_minutes": 600,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "22:00"
+                }
+              },
+              {
+                "current": "AC",
+                "power_kw": {
+                  "over": 8
+                },
+                "per_minute": 0.08,
+                "after_minutes": 150,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "22:00"
+                }
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "at_least": 22,
+                  "up_to": 39
+                },
+                "per_minute": 0.1,
+                "after_minutes": 90,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "at_least": 40,
+                  "up_to": 60
+                },
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "over": 60
+                },
+                "per_minute": 0.1,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://mobive.fr/nos-offres-et-tarifs/",
+            "method": "scraped"
+          },
+          "notes": "Other prices apply in the department Pyrénées-Atlantiques (64).",
+          "valid_from": "2025-05-05",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "metropolis-adhoc",
+      "provider": "metropolis",
+      "name": "Sans abonnement",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 3.7
+              }
+            },
+            {
+              "price": 0.53,
+              "precision": "exact",
+              "power_kw": {
+                "over": 3.7,
+                "up_to": 25
+              }
+            },
+            {
+              "price": 0.63,
+              "precision": "exact",
+              "power_kw": {
+                "over": 25
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.metropolis-recharge.fr/",
+            "method": "scraped"
+          },
+          "notes": "Idle fee from 10 minutes after the end of charging: 0.10, 0.10, 0.20 € per minute up to 3.7 kW, up to 25 kW and Express, partly higher in Neuilly-sur-Seine and at Express stations.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "metropolis-mensuel",
+      "provider": "metropolis",
+      "name": "Mensuel",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.9,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 3.7
+              }
+            },
+            {
+              "price": 0.53,
+              "precision": "exact",
+              "power_kw": {
+                "over": 3.7,
+                "up_to": 25
+              }
+            },
+            {
+              "price": 0.53,
+              "precision": "exact",
+              "power_kw": {
+                "over": 25
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.metropolis-recharge.fr/",
+            "method": "scraped"
+          },
+          "notes": "Idle fee from 10 minutes after the end of charging: 0.10, 0.10, 0.20 € per minute up to 3.7 kW, up to 25 kW and Express, partly higher in Neuilly-sur-Seine and at Express stations.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "izivia-grand-lyon-adhoc",
+      "provider": "izivia-grand-lyon",
+      "name": "Visiteur",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "power_kw": {
+                "over": 24,
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "power_kw": {
+                "at_least": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "over": 24,
+                  "up_to": 50
+                },
+                "per_minute": 0.2,
+                "after_minutes": 45,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "at_least": 100
+                },
+                "per_minute": 0.2,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://izivia.com/installation-bornes-de-recharge/lyon-borne-de-recharge",
+            "method": "scraped"
+          },
+          "notes": "Stations up to 24 kW are missing: they are billed per hour during the day and with a flat fee at night.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "izivia-grand-lyon-standard",
+      "provider": "izivia-grand-lyon",
+      "name": "Pass Standard",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 5,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.4,
+              "precision": "exact",
+              "power_kw": {
+                "over": 24,
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.5,
+              "precision": "exact",
+              "power_kw": {
+                "at_least": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "over": 24,
+                  "up_to": 50
+                },
+                "per_minute": 0.2,
+                "after_minutes": 45,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "at_least": 100
+                },
+                "per_minute": 0.2,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://izivia.com/installation-bornes-de-recharge/lyon-borne-de-recharge",
+            "method": "scraped"
+          },
+          "notes": "Stations up to 24 kW are missing: they are billed per hour during the day and with a flat fee at night.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "izivia-grand-lyon-frequence",
+      "provider": "izivia-grand-lyon",
+      "name": "Pass Fréquence",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 20,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.3,
+              "precision": "exact",
+              "power_kw": {
+                "over": 24,
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.4,
+              "precision": "exact",
+              "power_kw": {
+                "at_least": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "over": 24,
+                  "up_to": 50
+                },
+                "per_minute": 0.2,
+                "after_minutes": 45,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "at_least": 100
+                },
+                "per_minute": 0.2,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://izivia.com/installation-bornes-de-recharge/lyon-borne-de-recharge",
+            "method": "scraped"
+          },
+          "notes": "Stations up to 24 kW are missing: they are billed per hour during the day and with a flat fee at night.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null

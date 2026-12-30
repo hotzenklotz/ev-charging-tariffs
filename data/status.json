@@ -380,7 +380,15 @@
   "fr": {
     "checked_on": "2026-12-30",
     "providers": {
-      "allego": {
+      "engie-vianeo": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "lidl": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "totalenergies": {
         "status": "ok",
         "last_success": "2026-12-30"
       },
@@ -388,11 +396,51 @@
         "status": "ok",
         "last_success": "2026-12-30"
       },
-      "fastned": {
+      "izivia-fast": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "allego": {
         "status": "ok",
         "last_success": "2026-12-30"
       },
       "ionity": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "fastned": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "le-plein": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "plug-inn": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "izivia-express": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "eborn": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "ouest-charge": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "mobive": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "metropolis": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "izivia-grand-lyon": {
         "status": "ok",
         "last_success": "2026-12-30"
       }
