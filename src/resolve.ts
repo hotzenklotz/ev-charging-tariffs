@@ -10,6 +10,7 @@ export interface ChargeContext {
   networkId?: string;
 }
 
+/** Uses the time of Berlin, which is the same in all countries covered. */
 export function inWindow(at: Date, w: TimeWindow): boolean {
   const time = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(at);
   const overnight = w.from > w.to;

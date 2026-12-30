@@ -1,9 +1,10 @@
 import { z } from "zod";
+import { COUNTRIES, countryCodes, CURRENCIES, currencyCodes, type Currency } from "./country.ts";
 
 export const isoDate = z.iso.date();
 const hhmm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 
-/** Local time in Europe/Berlin. `to` is exclusive; from > to means the window crosses midnight. */
+/** Local time in the `timezone` of the dataset. `to` is exclusive; from > to means the window crosses midnight. */
 export const TimeWindow = z.strictObject({
   from: hhmm,
   to: hhmm,
@@ -20,25 +21,26 @@ const PowerRange = z.strictObject({
 });
 const Network = z.strictObject({ id: z.string(), name: z.string() });
 
-/** A price rule. Any missing restriction field means "always applies". */
-const Price = z.number().min(0.05).max(1.5);
+// Amounts have no upper bound here because it depends on the currency, see assertPlausible.
+const Amount = z.number().positive();
 
+/** A price rule. Any missing restriction field means "always applies". */
 export const EnergyPrice = z.strictObject({
-  /** EUR/kWh incl. VAT. The bounds catch parser errors such as 54 instead of 0.54. */
-  price: Price,
+  /** Per kWh in the currency of the dataset, incl. VAT */
+  price: Amount,
   /** Upper end, only for precision "range" */
-  price_max: Price.optional(),
+  price_max: Amount.optional(),
   /**
    * exact = fixed price, from = "starting at" price, some locations may cost more,
-   * range = depends on the location, between price and price_max
+   * range = depends on the location or demand, between price and price_max
    */
   precision: z.enum(["exact", "from", "range"]),
   current: z.enum(["AC", "DC"]).optional(),
   power_kw: PowerRange.optional(),
   /** Only applies at the stations of this network, for roaming tariffs */
   network: Network.optional(),
-  /** EUR per charging session, on top of the energy price */
-  session_fee: z.number().positive().max(5).optional(),
+  /** Per charging session, on top of the energy price */
+  session_fee: Amount.optional(),
   location: z.strictObject({ id: z.string(), name: z.string() }).optional(),
   time: TimeWindow.optional(),
 }).refine(
@@ -50,11 +52,11 @@ export const FeeRule = z.strictObject({
   current: z.enum(["AC", "DC"]).optional(),
   power_kw: PowerRange.optional(),
   network: Network.optional(),
-  per_minute: z.number().positive().max(2),
+  per_minute: Amount,
   /** Free minutes since the start of the session */
   after_minutes: z.int().nonnegative(),
   /** Maximum per session, null = none stated */
-  max: z.number().positive().nullable(),
+  max: Amount.nullable(),
   /** Only minutes within this window are charged */
   time: TimeWindow.optional(),
   /** Only applies if the charging session starts within this window */
@@ -72,7 +74,12 @@ export const BlockingFee = z.discriminatedUnion("status", [
 ]);
 
 export const Terms = z.strictObject({
-  base_fee: z.strictObject({ amount: z.number().positive().max(300), per: z.enum(["month", "year"]) }).nullable(),
+  base_fee: z.strictObject({
+    amount: Amount,
+    per: z.enum(["month", "year"]),
+    /** Only if it differs from the currency of the dataset */
+    currency: z.enum(currencyCodes).optional(),
+  }).nullable(),
   /** Empty = price not publicly known, see notes */
   energy: z.array(EnergyPrice),
   blocking_fee: BlockingFee,
@@ -118,22 +125,41 @@ export const ParsedTariff = z.strictObject({
 
 export const Dataset = z.strictObject({
   schema_version: z.literal(1),
-  country: z.literal("DE"),
-  currency: z.literal("EUR"),
+  country: z.enum(countryCodes.map((c) => c.toUpperCase())),
+  currency: z.enum(currencyCodes),
   vat_included: z.literal(true),
-  timezone: z.literal("Europe/Berlin"),
+  timezone: z.enum(Object.values(COUNTRIES).map((c) => c.timezone)),
   providers: z.array(z.strictObject({ id: z.string(), name: z.string(), url: z.url() })),
   tariffs: z.array(Tariff),
 });
 
-export const Status = z.strictObject({
+/** Per country code */
+export const Status = z.partialRecord(z.enum(countryCodes), z.strictObject({
   checked_on: isoDate,
   providers: z.record(z.string(), z.strictObject({
     status: z.enum(["ok", "needs_review", "error"]),
     last_success: isoDate.nullable(),
     message: z.string().optional(),
   })),
-});
+}));
+
+/** Throws on amounts that hint at a parser error, such as 54 instead of 0.54. */
+export function assertPlausible(tariff: { id: string; versions: Terms[] }, currency: Currency): void {
+  const check = (what: string, value: number | undefined, min: number, max: number, unit: Currency = currency) => {
+    const { scale } = CURRENCIES[unit];
+    if (value !== undefined && (value < min * scale || value > max * scale))
+      throw new Error(`${tariff.id}: implausible ${what} ${value} ${unit}`);
+  };
+  for (const v of tariff.versions) {
+    check("base fee", v.base_fee?.amount, 0.1, 300, v.base_fee?.currency);
+    for (const e of v.energy) {
+      check("price", e.price, 0.05, 1.5);
+      check("price", e.price_max, 0.05, 1.5);
+      check("session fee", e.session_fee, 0, 5);
+    }
+    if ("rules" in v.blocking_fee) for (const r of v.blocking_fee.rules) check("blocking fee", r.per_minute, 0, 2);
+  }
+}
 
 export type TimeWindow = z.infer<typeof TimeWindow>;
 export type EnergyPrice = z.infer<typeof EnergyPrice>;

@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "country": "CZ",
+  "currency": "CZK",
+  "vat_included": true,
+  "timezone": "Europe/Prague",
+  "providers": [
+    {
+      "id": "electra",
+      "name": "Electra",
+      "url": "https://www.go-electra.com/de/price/"
+    },
+    {
+      "id": "ionity",
+      "name": "IONITY",
+      "url": "https://www.ionity.eu/de/abonnements"
+    }
+  ],
+  "tariffs": [
+    {
+      "id": "electra-adhoc",
+      "provider": "electra",
+      "name": "Bank card",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 16,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "electra-app",
+      "provider": "electra",
+      "name": "Electra app",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 16,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ionity-direct",
+      "provider": "ionity",
+      "name": "IONITY Direct",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 21,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "per_minute": 2.44,
+                "after_minutes": 60,
+                "max": 1219.5,
+                "session_start": {
+                  "from": "06:00",
+                  "to": "22:00"
+                }
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.ionity.eu/de/abonnements",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ionity-app",
+      "provider": "ionity",
+      "name": "IONITY App",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 19.95,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "per_minute": 2.44,
+                "after_minutes": 60,
+                "max": 1219.5,
+                "session_start": {
+                  "from": "06:00",
+                  "to": "22:00"
+                }
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.ionity.eu/de/abonnements",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ionity-motion-monthly",
+      "provider": "ionity",
+      "name": "IONITY Motion (monthly)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 142,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 15,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "per_minute": 2.44,
+                "after_minutes": 60,
+                "max": 1219.5,
+                "session_start": {
+                  "from": "06:00",
+                  "to": "22:00"
+                }
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.ionity.eu/de/abonnements",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ionity-motion-annual",
+      "provider": "ionity",
+      "name": "IONITY Motion 365 (annual)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 1420,
+            "per": "year"
+          },
+          "energy": [
+            {
+              "price": 15.58,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "per_minute": 2.44,
+                "after_minutes": 60,
+                "max": 1219.5,
+                "session_start": {
+                  "from": "06:00",
+                  "to": "22:00"
+                }
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.ionity.eu/de/abonnements",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ionity-power-monthly",
+      "provider": "ionity",
+      "name": "IONITY Power (monthly)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 305,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 12,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "per_minute": 2.44,
+                "after_minutes": 60,
+                "max": 1219.5,
+                "session_start": {
+                  "from": "06:00",
+                  "to": "22:00"
+                }
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.ionity.eu/de/abonnements",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ionity-power-annual",
+      "provider": "ionity",
+      "name": "IONITY Power 365 (annual)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 3050,
+            "per": "year"
+          },
+          "energy": [
+            {
+              "price": 12.46,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "per_minute": 2.44,
+                "after_minutes": 60,
+                "max": 1219.5,
+                "session_start": {
+                  "from": "06:00",
+                  "to": "22:00"
+                }
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.ionity.eu/de/abonnements",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    }
+  ]
+}

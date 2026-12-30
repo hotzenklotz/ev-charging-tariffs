@@ -1,17 +1,18 @@
-# EV charging tariffs Germany
+# EV charging tariffs
 
-Prices of German EV charging providers **at their own stations**, as JSON, plus the roaming tariffs of car makers.
+Prices of EV charging providers in Germany and its neighbouring countries **at their own stations**, as JSON.
+For Germany also the roaming tariffs of car makers. Updated daily without manual steps.
 
 | File | Content |
 |---|---|
-| `data/tariffs.json` | Tariffs with prices, time windows and history |
-| `data/status.json` | Last check per provider |
+| `data/<country>.json` | Tariffs of a country with prices, time windows and history: `de`, `at`, `be`, `ch`, `cz`, `dk`, `fr`, `lu`, `nl`, `pl` |
+| `data/status.json` | Last check per country and provider |
 | `data/schema.json` | JSON Schema, generated from `src/schema.ts` |
 
 ## Usage
 
 ```ts
-const url = "https://raw.githubusercontent.com/hotzenklotz/ev-charging-tariffs/main/data/tariffs.json";
+const url = "https://raw.githubusercontent.com/hotzenklotz/ev-charging-tariffs/main/data/de.json";
 const { tariffs } = await (await fetch(url)).json();
 ```
 
@@ -19,14 +20,15 @@ const { tariffs } = await (await fetch(url)).json();
 
 How to read the data:
 
-- Amounts are in EUR incl. VAT, times are in `Europe/Berlin`.
+- Amounts are in the `currency` of the file incl. VAT, times are in its `timezone`. Only `base_fee` can have a `currency` of its own.
+- Provider and tariff ids are unique within a country. The same operator has the same id everywhere, e.g. `ionity`.
 - `eligibility` says who may use a tariff (`energy_contract`, `membership`, `vehicle`). Missing means anyone.
 - `scope` is `own_network` for prices at the provider's own stations and `roaming` for the tariffs of car makers. Filter by it if you do not want roaming.
 - Rules with `network` only apply at stations of that operator. `<provider>-partner` stands for the partner network of the tariff, its members are not part of the data.
 - If a price rule lacks a field (`current`, `power_kw`, `network`, `location`, `time`), it applies regardless of it.
 - `time.from > time.to` crosses midnight, `to` is exclusive.
 - `precision: "from"` is a "starting at" price, some locations may cost more.
-- `precision: "range"` depends on the station and lies between `price` and `price_max`.
+- `precision: "range"` depends on the station or on demand and lies between `price` and `price_max`.
 - `power_kw`: `over` and `below` are exclusive, `at_least` and `up_to` are inclusive.
 - `blocking_fee.rules`: after `after_minutes`, `per_minute` is charged up to `max` (null = no limit stated), if `time` is set only within that window.
 - `session_fee` of a price rule is charged per session on top of the energy price.
@@ -37,16 +39,19 @@ How to read the data:
 
 ## Sources
 
+Sources and gaps of the other countries: `docs/<country>.md`. Allego, Electra, Fastned and IONITY publish the prices of all
+countries on one page, their parsers are in `src/operators`. The following applies to Germany.
+
 | Provider | Method |
 |---|---|
 | Allego, Aral pulse, Citywatt, EWE Go, Fastned, IONITY, Kaufland, Lidl, Pfalzwerke, TEAG Mobil, Vattenfall InCharge, Berliner Stadtwerke, enercity, Hamburger Energiewerke, LadeVerbundPlus, N-ERGIE, Stadtwerke München, TankE, CUPRA, Elli (Volkswagen) | Provider's website, from HTML |
 | ALDI SÜD, Electra, Shell Recharge | Provider's website, from the data or script file behind the page |
-| EnBW | Prices are only shown as images. As long as the images are unchanged, the values in `manual/enbw-tiles.json` apply, afterwards those of ADAC |
+| EnBW | Prices are only shown as images. As long as the images are unchanged, the values in `src/providers/de/manual/enbw-tiles.json` apply, afterwards those of ADAC |
 | E.ON Drive | Website rejects bots: ADAC, ad hoc prices from einfacheauto.de |
 | BMW, Mercedes-Benz | Own website loads the prices later: ADAC |
 | Audi, MINI | No readable prices of their own: charge card comparison of einfacheauto.de, which is sometimes out of date |
 | Mer, TotalEnergies | No prices on the website: ad hoc range from einfacheauto.de |
-| Tesla | Website rejects bots: membership fee from ADAC. Energy prices differ per location, `manual/tesla.json` only holds one example |
+| Tesla | Website rejects bots: membership fee from ADAC. Energy prices differ per location, `src/providers/de/manual/tesla.json` only holds one example |
 
 Values from ADAC and einfacheauto.de have `source.method: "third_party"`. Both are updated about once a month, so changes
 arrive later than from the provider itself. If a source is not updated for about two months, the status becomes `needs_review`.
@@ -63,12 +68,13 @@ arrive later than from the provider itself. If a source is not updated for about
 
 ## Operation
 
-`npm ci && npm run update` (Node 24 or later), tests with `npm test`.
+`npm ci && npm run update` (Node 24 or later), only some countries with `npm run update -- at ch`, tests with `npm test`.
 
-The workflow runs daily. Price changes arrive as a pull request, problems as an issue. Required once:
-*Settings → Actions → General → Allow GitHub Actions to create and approve pull requests*.
+The workflow runs daily and commits changes straight to `main`, there is nothing to approve. Parsers fail rather than guess, and
+amounts outside a plausible range are rejected. In both cases the last known price stays and an issue lists the problem.
+The git history of `data/` shows every change.
 
-The workflow updates its own price PR every day. Once you push a commit to it, it leaves the PR alone until you merge or close it.
+To add a provider, put it in `src/providers/<country>/` and list it in the `index.ts` there.
 To correct a wrong price retroactively, keep its `valid_from` and change the value.
 
 No guarantee of accuracy. The price shown in the app or at the station is authoritative.

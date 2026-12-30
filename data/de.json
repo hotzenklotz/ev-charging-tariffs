@@ -1,0 +1,3764 @@
+{
+  "schema_version": 1,
+  "country": "DE",
+  "currency": "EUR",
+  "vat_included": true,
+  "timezone": "Europe/Berlin",
+  "providers": [
+    {
+      "id": "enbw",
+      "name": "EnBW mobility+",
+      "url": "https://www.enbw.com/elektromobilitaet/produkte/ladetarife"
+    },
+    {
+      "id": "tesla",
+      "name": "Tesla Supercharger",
+      "url": "https://www.tesla.com/de_de/supercharger"
+    },
+    {
+      "id": "aral",
+      "name": "Aral pulse",
+      "url": "https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html"
+    },
+    {
+      "id": "shell",
+      "name": "Shell Recharge",
+      "url": "https://www.shell.de/laden/ladetarife-fuer-ihr-elektroauto.html"
+    },
+    {
+      "id": "ewe-go",
+      "name": "EWE Go",
+      "url": "https://www.ewe-go.de/ladetarif"
+    },
+    {
+      "id": "allego",
+      "name": "Allego",
+      "url": "https://www.allego.eu/de/preisgestaltung/"
+    },
+    {
+      "id": "pfalzwerke",
+      "name": "Pfalzwerke",
+      "url": "https://www.pfalzwerke.de/privatkunden/emobilitaet/unterwegs-laden"
+    },
+    {
+      "id": "lidl",
+      "name": "Lidl",
+      "url": "https://www.lidl.de/c/e-ladesaeulen/s10007751"
+    },
+    {
+      "id": "eon",
+      "name": "E.ON Drive",
+      "url": "https://www.eon-drive.de/de/unterwegs-laden.html"
+    },
+    {
+      "id": "ionity",
+      "name": "IONITY",
+      "url": "https://www.ionity.eu/de/abonnements"
+    },
+    {
+      "id": "vattenfall",
+      "name": "Vattenfall InCharge",
+      "url": "https://incharge.vattenfall.de/unser-netzwerk/ladepreis"
+    },
+    {
+      "id": "kaufland",
+      "name": "Kaufland",
+      "url": "https://filiale.kaufland.de/service/e-ladestationen.html"
+    },
+    {
+      "id": "aldi-sued",
+      "name": "ALDI SÜD",
+      "url": "https://www.e-ladestation.aldi-sued.de/"
+    },
+    {
+      "id": "mer",
+      "name": "Mer",
+      "url": "https://de.mer.eco/"
+    },
+    {
+      "id": "teag",
+      "name": "TEAG Mobil",
+      "url": "https://www.teag-mobil.de/"
+    },
+    {
+      "id": "totalenergies",
+      "name": "TotalEnergies",
+      "url": "https://totalenergies.de/elektromobilitaet/faq"
+    },
+    {
+      "id": "citywatt",
+      "name": "Citywatt",
+      "url": "https://www.citywatt.de/ladenetz/"
+    },
+    {
+      "id": "electra",
+      "name": "Electra",
+      "url": "https://www.go-electra.com/de/price/"
+    },
+    {
+      "id": "fastned",
+      "name": "Fastned",
+      "url": "https://www.fastnedcharging.com/de/laden/tarife"
+    },
+    {
+      "id": "swm",
+      "name": "Stadtwerke München",
+      "url": "https://www.swm.de/elektromobilitaet/oeffentliche-ladestationen/ladekarte-e-auto"
+    },
+    {
+      "id": "henw",
+      "name": "Hamburger Energiewerke",
+      "url": "https://www.henw-mobil.de/de/laden/oeffentliches_laden"
+    },
+    {
+      "id": "enercity",
+      "name": "enercity",
+      "url": "https://www.enercity.de/privatkunden/produkte/elektromobilitaet/easygo"
+    },
+    {
+      "id": "tanke",
+      "name": "TankE",
+      "url": "https://www.tanke.io/oeffentliche-ladestationen/"
+    },
+    {
+      "id": "n-ergie",
+      "name": "N-ERGIE",
+      "url": "https://www.n-ergie.de/privatkunden/produkte/elektromobilitaet/unterwegs_laden"
+    },
+    {
+      "id": "ladeverbundplus",
+      "name": "LadeVerbundPlus",
+      "url": "https://ladeverbundplus.de/laden/"
+    },
+    {
+      "id": "berliner-stadtwerke",
+      "name": "Berliner Stadtwerke",
+      "url": "https://berlinerstadtwerke.de/oeffentliche-ladeinfrastruktur/"
+    },
+    {
+      "id": "audi",
+      "name": "Audi charging",
+      "url": "https://www.audi.de/"
+    },
+    {
+      "id": "bmw",
+      "name": "BMW Charging",
+      "url": "https://bmw-public-charging.com/web/de/bmw-de/tariffs"
+    },
+    {
+      "id": "cupra",
+      "name": "CUPRA Charging",
+      "url": "https://www.cupra.com/de-de/e-mobility/elektromobilitaet/ev-ladetarife"
+    },
+    {
+      "id": "elli",
+      "name": "Elli (Volkswagen)",
+      "url": "https://www.elli.eco/de/mobilitaet/oeffentliches-laden"
+    },
+    {
+      "id": "mercedes",
+      "name": "Mercedes-Benz MB.CHARGE",
+      "url": "https://eu.charge.mercedes-benz.com/web/de/mb-de/tariffs"
+    },
+    {
+      "id": "mini",
+      "name": "MINI Charging",
+      "url": "https://www.mini.de/"
+    }
+  ],
+  "tariffs": [
+    {
+      "id": "enbw-s",
+      "provider": "enbw",
+      "name": "EnBW mobility+ Ladetarif S",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.54,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.1,
+                "after_minutes": 240,
+                "max": 12
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.enbw.com/elektromobilitaet/produkte/ladetarife",
+            "method": "reviewed"
+          },
+          "valid_from": "2026-12-15",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "enbw-m",
+      "provider": "enbw",
+      "name": "EnBW mobility+ Ladetarif M",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 5.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.44,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.1,
+                "after_minutes": 240,
+                "max": 12
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.enbw.com/elektromobilitaet/produkte/ladetarife",
+            "method": "reviewed"
+          },
+          "valid_from": "2026-12-15",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "enbw-l",
+      "provider": "enbw",
+      "name": "EnBW mobility+ Ladetarif L",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 11.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.37,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.1,
+                "after_minutes": 240,
+                "max": 12
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.enbw.com/elektromobilitaet/produkte/ladetarife",
+            "method": "reviewed"
+          },
+          "valid_from": "2026-12-15",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "enbw-customer-s",
+      "provider": "enbw",
+      "name": "EnBW mobility+ Vorteils-Tarif S",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "energy_contract",
+        "description": "EnBW electricity, gas or heating electricity customers"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.48,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.1,
+                "after_minutes": 240,
+                "max": 12
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.enbw.com/elektromobilitaet/produkte/ladetarife",
+            "method": "reviewed"
+          },
+          "valid_from": "2026-12-15",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "enbw-customer-m",
+      "provider": "enbw",
+      "name": "EnBW mobility+ Vorteils-Tarif M",
+      "kind": "subscription",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "energy_contract",
+        "description": "EnBW electricity, gas or heating electricity customers"
+      },
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 5.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.1,
+                "after_minutes": 240,
+                "max": 12
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.enbw.com/elektromobilitaet/produkte/ladetarife",
+            "method": "reviewed"
+          },
+          "valid_from": "2026-12-15",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "enbw-customer-l",
+      "provider": "enbw",
+      "name": "EnBW mobility+ Vorteils-Tarif L",
+      "kind": "subscription",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "energy_contract",
+        "description": "EnBW electricity, gas or heating electricity customers"
+      },
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 11.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.33,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.1,
+                "after_minutes": 240,
+                "max": 12
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.enbw.com/elektromobilitaet/produkte/ladetarife",
+            "method": "reviewed"
+          },
+          "valid_from": "2026-12-15",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "tesla-driver",
+      "provider": "tesla",
+      "name": "Supercharger for Tesla vehicles",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "vehicle",
+        "description": "Tesla vehicles"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.2,
+              "precision": "exact",
+              "current": "DC",
+              "location": {
+                "id": "magdeburg-rothensee",
+                "name": "Supercharger Magdeburg-Rothensee"
+              },
+              "time": {
+                "from": "23:00",
+                "to": "09:00"
+              }
+            },
+            {
+              "price": 0.36,
+              "precision": "exact",
+              "current": "DC",
+              "location": {
+                "id": "magdeburg-rothensee",
+                "name": "Supercharger Magdeburg-Rothensee"
+              },
+              "time": {
+                "from": "09:00",
+                "to": "23:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.auto-motor-und-sport.de/verkehr/tesla-senkt-supercharger-preise-ladekosten-auf-wallbox-niveau-aber-nicht-ueberall/",
+            "method": "manual"
+          },
+          "notes": "Example location, press report of 2026-09-14. The Tesla app is authoritative.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "tesla-membership",
+      "provider": "tesla",
+      "name": "Supercharging membership",
+      "kind": "subscription",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "vehicle",
+        "description": "Vehicles of other brands"
+      },
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 11.99,
+            "per": "month"
+          },
+          "energy": [],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/",
+            "method": "third_party"
+          },
+          "notes": "At locations open to other brands, the price for Tesla vehicles applies (tesla-driver).",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "aral-adhoc",
+      "provider": "aral",
+      "name": "Ladesäulentarif",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.79,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.69,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "none"
+          },
+          "source": {
+            "url": "https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.76,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.66,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.56,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "none"
+          },
+          "source": {
+            "url": "https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html",
+            "method": "scraped"
+          },
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "aral-klassik",
+      "provider": "aral",
+      "name": "Klassik-Tarif",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.62,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.52,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.47,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "none"
+          },
+          "source": {
+            "url": "https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "none"
+          },
+          "source": {
+            "url": "https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html",
+            "method": "scraped"
+          },
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "aral-extra",
+      "provider": "aral",
+      "name": "Extra-Tarif",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 2.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.54,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.46,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.41,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "none"
+          },
+          "source": {
+            "url": "https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": {
+            "amount": 2.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.51,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.43,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.38,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "none"
+          },
+          "source": {
+            "url": "https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html",
+            "method": "scraped"
+          },
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "aral-adac",
+      "provider": "aral",
+      "name": "ADAC e-Charge Tarif",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "membership",
+        "description": "ADAC members"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "none"
+          },
+          "source": {
+            "url": "https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.52,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.52,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.52,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "none"
+          },
+          "source": {
+            "url": "https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html",
+            "method": "scraped"
+          },
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "shell-basic",
+      "provider": "shell",
+      "name": "Basic",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.52,
+              "precision": "exact",
+              "current": "AC",
+              "session_fee": 0.35
+            },
+            {
+              "price": 0.52,
+              "price_max": 0.62,
+              "precision": "range",
+              "current": "DC",
+              "session_fee": 0.35
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.15,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.shell.de/laden/ladetarife-fuer-ihr-elektroauto.html",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "shell-e-deal",
+      "provider": "shell",
+      "name": "e-Deal",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 5.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.39,
+              "price_max": 0.47,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.15,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.shell.de/laden/ladetarife-fuer-ihr-elektroauto.html",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "shell-adhoc",
+      "provider": "shell",
+      "name": "Ad hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.shell.de/laden/ladetarife-fuer-ihr-elektroauto.html",
+            "method": "scraped"
+          },
+          "notes": "Dynamic prices that can change hourly, shown in the app and at the station.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ewe-go",
+      "provider": "ewe-go",
+      "name": "EWE Go Ladetarif",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.52,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "none"
+          },
+          "source": {
+            "url": "https://www.ewe-go.de/ladetarif",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "allego-plus",
+      "provider": "allego",
+      "name": "Allego Plus",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.48,
+              "price_max": 0.6,
+              "precision": "range",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.246,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "method": "scraped"
+          },
+          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "allego-smart",
+      "provider": "allego",
+      "name": "Allego Smart",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.48,
+              "price_max": 0.6,
+              "precision": "range",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.246,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "method": "scraped"
+          },
+          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "allego-adhoc",
+      "provider": "allego",
+      "name": "Direkt laden & bezahlen",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.76,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.66,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.48,
+              "price_max": 0.6,
+              "precision": "range",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.246,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "method": "scraped"
+          },
+          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "pfalzwerke-adhoc",
+      "provider": "pfalzwerke",
+      "name": "Ad-hoc-Laden",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.58,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.79,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.pfalzwerke.de/privatkunden/emobilitaet/unterwegs-laden",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "lidl-plus",
+      "provider": "lidl",
+      "name": "Lidl Plus",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.29,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.47,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.lidl.de/c/e-ladesaeulen/s10007751",
+            "method": "scraped"
+          },
+          "notes": "The page does not define HPC. 150 kW is assumed, as at Kaufland. Temporary promotions are not included.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eon-more",
+      "provider": "eon",
+      "name": "Drive More",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 4.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.5,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/",
+            "method": "third_party"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eon-light",
+      "provider": "eon",
+      "name": "Drive Light",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/",
+            "method": "third_party"
+          },
+          "notes": "Variable prices according to ADAC, shown in the app.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eon-adhoc",
+      "provider": "eon",
+      "name": "Ad hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.58,
+              "price_max": 0.65,
+              "precision": "range"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://einfacheauto.de/blog",
+            "method": "third_party"
+          },
+          "notes": "Monthly press overview. Prices differ per station.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ionity-direct",
+      "provider": "ionity",
+      "name": "IONITY Direct",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.72,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": 50,
+                "session_start": {
+                  "from": "06:00",
+                  "to": "22:00"
+                }
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.ionity.eu/de/abonnements",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ionity-app",
+      "provider": "ionity",
+      "name": "IONITY App",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.68,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": 50,
+                "session_start": {
+                  "from": "06:00",
+                  "to": "22:00"
+                }
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.ionity.eu/de/abonnements",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ionity-motion-monthly",
+      "provider": "ionity",
+      "name": "IONITY Motion (monthly)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 5.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.51,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": 50,
+                "session_start": {
+                  "from": "06:00",
+                  "to": "22:00"
+                }
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.ionity.eu/de/abonnements",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ionity-motion-annual",
+      "provider": "ionity",
+      "name": "IONITY Motion 365 (annual)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 59.99,
+            "per": "year"
+          },
+          "energy": [
+            {
+              "price": 0.53,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": 50,
+                "session_start": {
+                  "from": "06:00",
+                  "to": "22:00"
+                }
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.ionity.eu/de/abonnements",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ionity-power-monthly",
+      "provider": "ionity",
+      "name": "IONITY Power (monthly)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 11.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.41,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": 50,
+                "session_start": {
+                  "from": "06:00",
+                  "to": "22:00"
+                }
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.ionity.eu/de/abonnements",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ionity-power-annual",
+      "provider": "ionity",
+      "name": "IONITY Power 365 (annual)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 119.99,
+            "per": "year"
+          },
+          "energy": [
+            {
+              "price": 0.42,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": 50,
+                "session_start": {
+                  "from": "06:00",
+                  "to": "22:00"
+                }
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.ionity.eu/de/abonnements",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "vattenfall-incharge",
+      "provider": "vattenfall",
+      "name": "Vattenfall InCharge",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.47,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.44,
+              "price_max": 0.49,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://incharge.vattenfall.de/unser-netzwerk/ladepreis",
+            "method": "scraped"
+          },
+          "notes": "Temporary promotions are not included.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "kaufland-app",
+      "provider": "kaufland",
+      "name": "Kaufland-App",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.29,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.47,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://filiale.kaufland.de/service/e-ladestationen.html",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.27,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.42,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://filiale.kaufland.de/service/e-ladestationen.html",
+            "method": "scraped"
+          },
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "kaufland-adhoc",
+      "provider": "kaufland",
+      "name": "Laden ohne App",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.48,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.78,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://filiale.kaufland.de/service/e-ladestationen.html",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "aldi-sued",
+      "provider": "aldi-sued",
+      "name": "ALDI SÜD",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.29,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.47,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.e-ladestation.aldi-sued.de/",
+            "method": "scraped"
+          },
+          "notes": "The price depends on the station: AC at a station with 150 kW or more costs as much as DC there.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "mer-adhoc",
+      "provider": "mer",
+      "name": "Ad hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.49,
+              "price_max": 0.66,
+              "precision": "range"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://einfacheauto.de/blog",
+            "method": "third_party"
+          },
+          "notes": "Monthly press overview. Prices differ per station.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "teag",
+      "provider": "teag",
+      "name": "TEAG Mobil",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.49,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.teag-mobil.de/",
+            "method": "scraped"
+          },
+          "notes": "Same price with the app and by bank card at all TEAG Mobil stations.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "totalenergies-adhoc",
+      "provider": "totalenergies",
+      "name": "Ad hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.33,
+              "price_max": 1.01,
+              "precision": "range"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://einfacheauto.de/blog",
+            "method": "third_party"
+          },
+          "notes": "Monthly press overview. Prices differ per station.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "citywatt-app",
+      "provider": "citywatt",
+      "name": "CHARGE@CITYWATT",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.citywatt.de/ladenetz/",
+            "method": "scraped"
+          },
+          "notes": "Promotional prices at selected locations are not included.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "electra-adhoc",
+      "provider": "electra",
+      "name": "Bank card",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.69,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "electra-app",
+      "provider": "electra",
+      "name": "Electra app",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.54,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "electra-essential-monthly",
+      "provider": "electra",
+      "name": "Electra+ Essential (monthly)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 1.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "electra-essential-annual",
+      "provider": "electra",
+      "name": "Electra+ Essential (annual)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 19.99,
+            "per": "year"
+          },
+          "energy": [
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "electra-smart-monthly",
+      "provider": "electra",
+      "name": "Electra+ Smart (monthly)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 4.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.34,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "electra-smart-annual",
+      "provider": "electra",
+      "name": "Electra+ Smart (annual)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 49.99,
+            "per": "year"
+          },
+          "energy": [
+            {
+              "price": 0.34,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "fastned-adhoc",
+      "provider": "fastned",
+      "name": "Standardpreis",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.69,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.fastnedcharging.com/de/laden/tarife",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "fastned-gold",
+      "provider": "fastned",
+      "name": "Gold Member",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 5.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.fastnedcharging.com/de/laden/tarife",
+            "method": "scraped"
+          },
+          "notes": "The base fee is a promotion until 31. Januar 2027.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "swm-flex",
+      "provider": "swm",
+      "name": "Flex-Tarif",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.69,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "none"
+          },
+          "source": {
+            "url": "https://www.swm.de/elektromobilitaet/oeffentliche-ladestationen/ladekarte-e-auto",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "swm-komfort",
+      "provider": "swm",
+      "name": "Komfort-Tarif",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 4.95,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.64,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "none"
+          },
+          "source": {
+            "url": "https://www.swm.de/elektromobilitaet/oeffentliche-ladestationen/ladekarte-e-auto",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "swm-pro",
+      "provider": "swm",
+      "name": "Pro-Tarif",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 14.95,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.42,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.54,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "none"
+          },
+          "source": {
+            "url": "https://www.swm.de/elektromobilitaet/oeffentliche-ladestationen/ladekarte-e-auto",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "swm-adhoc",
+      "provider": "swm",
+      "name": "Ad hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.69,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "none"
+          },
+          "source": {
+            "url": "https://www.swm.de/elektromobilitaet/oeffentliche-ladestationen",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "henw-adhoc",
+      "provider": "henw",
+      "name": "Spontanladen",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.5,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "session_fee": 1.99
+            },
+            {
+              "price": 0.5,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              },
+              "session_fee": 1.99
+            },
+            {
+              "price": 0.72,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.henw-mobil.de/de/laden/oeffentliches_laden",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "enercity-fix",
+      "provider": "enercity",
+      "name": "easyGo FixLaden",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.47,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.57,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.05,
+                "after_minutes": 240,
+                "max": 24,
+                "time": {
+                  "from": "08:00",
+                  "to": "22:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.05,
+                "after_minutes": 60,
+                "max": 24
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.enercity.de/privatkunden/produkte/elektromobilitaet/easygo",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 240,
+                "max": 24,
+                "time": {
+                  "from": "08:00",
+                  "to": "22:00"
+                }
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "up_to": 50
+                },
+                "per_minute": 0.1,
+                "after_minutes": 120,
+                "max": 24
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "over": 50
+                },
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": 24
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.enercity.de/privatkunden/produkte/elektromobilitaet/easygo",
+            "method": "scraped"
+          },
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "enercity-smart",
+      "provider": "enercity",
+      "name": "easyGo SmartLaden",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 5.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.42,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.52,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.05,
+                "after_minutes": 240,
+                "max": 24,
+                "time": {
+                  "from": "08:00",
+                  "to": "22:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.05,
+                "after_minutes": 60,
+                "max": 24
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.enercity.de/privatkunden/produkte/elektromobilitaet/easygo",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": {
+            "amount": 5.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.54,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 240,
+                "max": 24,
+                "time": {
+                  "from": "08:00",
+                  "to": "22:00"
+                }
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "up_to": 50
+                },
+                "per_minute": 0.1,
+                "after_minutes": 120,
+                "max": 24
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "over": 50
+                },
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": 24
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.enercity.de/privatkunden/produkte/elektromobilitaet/easygo",
+            "method": "scraped"
+          },
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "tanke-adhoc",
+      "provider": "tanke",
+      "name": "Ad hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 240,
+                "max": null,
+                "time": {
+                  "from": "09:00",
+                  "to": "21:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.tanke.io/oeffentliche-ladestationen/",
+            "method": "scraped"
+          },
+          "notes": "According to TankE an overview only, the price at the station is authoritative.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "n-ergie-customer",
+      "provider": "n-ergie",
+      "name": "N-ERGIE Kunden",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "energy_contract",
+        "description": "N-ERGIE customers"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.42,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.42,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.52,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 240,
+                "max": null,
+                "time": {
+                  "from": "08:00",
+                  "to": "20:00"
+                }
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "up_to": 50
+                },
+                "per_minute": 0.1,
+                "after_minutes": 240,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "over": 50
+                },
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.n-ergie.de/privatkunden/produkte/elektromobilitaet/unterwegs_laden",
+            "method": "scraped"
+          },
+          "valid_from": "2026-09-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "n-ergie-adhoc",
+      "provider": "n-ergie",
+      "name": "Ad hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.52,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.62,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 240,
+                "max": null,
+                "time": {
+                  "from": "08:00",
+                  "to": "20:00"
+                }
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "up_to": 50
+                },
+                "per_minute": 0.1,
+                "after_minutes": 240,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "over": 50
+                },
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.n-ergie.de/privatkunden/produkte/elektromobilitaet/unterwegs_laden",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ladeverbundplus-app",
+      "provider": "ladeverbundplus",
+      "name": "LadeVerbundPlus-Tarif",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.68,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 240,
+                "max": null,
+                "time": {
+                  "from": "08:00",
+                  "to": "20:00"
+                }
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "up_to": 50
+                },
+                "per_minute": 0.1,
+                "after_minutes": 240,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "over": 50
+                },
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://ladeverbundplus.de/laden/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ladeverbundplus-partner",
+      "provider": "ladeverbundplus",
+      "name": "Partner-Tarif",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "energy_contract",
+        "description": "Customers of participating municipal utilities"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.52,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 240,
+                "max": null,
+                "time": {
+                  "from": "08:00",
+                  "to": "20:00"
+                }
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "up_to": 50
+                },
+                "per_minute": 0.1,
+                "after_minutes": 240,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "over": 50
+                },
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://ladeverbundplus.de/laden/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "berliner-stadtwerke-adhoc",
+      "provider": "berliner-stadtwerke",
+      "name": "Ad-hoc-Tarif",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.65,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.02,
+                "after_minutes": 240,
+                "max": null,
+                "time": {
+                  "from": "06:00",
+                  "to": "22:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.02,
+                "after_minutes": 120,
+                "max": 20
+              }
+            ]
+          },
+          "source": {
+            "url": "https://berlinerstadtwerke.de/oeffentliche-ladeinfrastruktur/",
+            "method": "scraped"
+          },
+          "valid_from": "2025-07-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "audi-pro",
+      "provider": "audi",
+      "name": "Audi Pro",
+      "kind": "subscription",
+      "scope": "roaming",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 17.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.52,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.69,
+              "precision": "exact",
+              "current": "DC"
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "AC",
+              "network": {
+                "id": "audi-partner",
+                "name": "Selected partners of this tariff"
+              }
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC",
+              "network": {
+                "id": "audi-partner",
+                "name": "Selected partners of this tariff"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://einfacheauto.de/ladekarten",
+            "method": "third_party"
+          },
+          "notes": "From a comparison portal that is sometimes out of date.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "bmw-flex",
+      "provider": "bmw",
+      "name": "BMW Charging Flex",
+      "kind": "registered",
+      "scope": "roaming",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/",
+            "method": "third_party"
+          },
+          "notes": "Prices vary by station and are only shown in the app.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "bmw-active",
+      "provider": "bmw",
+      "name": "BMW Charging Active",
+      "kind": "subscription",
+      "scope": "roaming",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 4.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "AC",
+              "network": {
+                "id": "bmw-partner",
+                "name": "Selected partners of this tariff"
+              }
+            },
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "DC",
+              "network": {
+                "id": "bmw-partner",
+                "name": "Selected partners of this tariff"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "network": {
+                  "id": "bmw-partner",
+                  "name": "Selected partners of this tariff"
+                },
+                "per_minute": 0.2,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/",
+            "method": "third_party"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "bmw-flex-ionity",
+      "provider": "bmw",
+      "name": "BMW Charging Flex + IONITY Plus",
+      "kind": "subscription",
+      "scope": "roaming",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 5.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "DC",
+              "network": {
+                "id": "ionity",
+                "name": "IONITY"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/",
+            "method": "third_party"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "bmw-active-ionity",
+      "provider": "bmw",
+      "name": "BMW Charging Active + IONITY Plus",
+      "kind": "subscription",
+      "scope": "roaming",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 10.98,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "AC",
+              "network": {
+                "id": "bmw-partner",
+                "name": "Selected partners of this tariff"
+              }
+            },
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "DC",
+              "network": {
+                "id": "ionity",
+                "name": "IONITY"
+              }
+            },
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "DC",
+              "network": {
+                "id": "bmw-partner",
+                "name": "Selected partners of this tariff"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "network": {
+                  "id": "bmw-partner",
+                  "name": "Selected partners of this tariff"
+                },
+                "per_minute": 0.2,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/",
+            "method": "third_party"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "cupra-free",
+      "provider": "cupra",
+      "name": "Free",
+      "kind": "registered",
+      "scope": "roaming",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.cupra.com/de-de/e-mobility/elektromobilitaet/ev-ladetarife",
+            "method": "scraped"
+          },
+          "notes": "Prices vary by station and are only shown in the app.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "cupra-ionity-pro",
+      "provider": "cupra",
+      "name": "IONITY Pro",
+      "kind": "subscription",
+      "scope": "roaming",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 11.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.42,
+              "precision": "exact",
+              "current": "DC",
+              "network": {
+                "id": "ionity",
+                "name": "IONITY"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.cupra.com/de-de/e-mobility/elektromobilitaet/ev-ladetarife",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "cupra-premium",
+      "provider": "cupra",
+      "name": "Premium",
+      "kind": "subscription",
+      "scope": "roaming",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 17.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.52,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.69,
+              "precision": "exact",
+              "current": "DC"
+            },
+            {
+              "price": 0.42,
+              "precision": "exact",
+              "current": "DC",
+              "network": {
+                "id": "ionity",
+                "name": "IONITY"
+              }
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "network": {
+                "id": "cupra-partner",
+                "name": "Selected partners of this tariff"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.cupra.com/de-de/e-mobility/elektromobilitaet/ev-ladetarife",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "elli-base",
+      "provider": "elli",
+      "name": "Base",
+      "kind": "registered",
+      "scope": "roaming",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.elli.eco/de/mobilitaet/oeffentliches-laden",
+            "method": "scraped"
+          },
+          "notes": "Prices vary by station and are only shown in the app.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "elli-enbw-boost",
+      "provider": "elli",
+      "name": "EnBW Boost",
+      "kind": "subscription",
+      "scope": "roaming",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 3.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.54,
+              "precision": "exact",
+              "network": {
+                "id": "enbw",
+                "name": "EnBW"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.elli.eco/de/mobilitaet/oeffentliches-laden",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "elli-ionity-ultra",
+      "provider": "elli",
+      "name": "IONITY Ultra",
+      "kind": "subscription",
+      "scope": "roaming",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 11.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.42,
+              "precision": "exact",
+              "current": "DC",
+              "network": {
+                "id": "ionity",
+                "name": "IONITY"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.elli.eco/de/mobilitaet/oeffentliches-laden",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "elli-premium",
+      "provider": "elli",
+      "name": "Premium",
+      "kind": "subscription",
+      "scope": "roaming",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 17.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.48,
+              "precision": "exact",
+              "current": "DC",
+              "network": {
+                "id": "ionity",
+                "name": "IONITY"
+              }
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "network": {
+                "id": "elli-partner",
+                "name": "Selected partners of this tariff"
+              }
+            },
+            {
+              "price": 0.52,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.69,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.elli.eco/de/mobilitaet/oeffentliches-laden",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "mercedes-s",
+      "provider": "mercedes",
+      "name": "MB.CHARGE Public S",
+      "kind": "registered",
+      "scope": "roaming",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/",
+            "method": "third_party"
+          },
+          "notes": "Prices vary by station and are only shown in the app.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "mercedes-m",
+      "provider": "mercedes",
+      "name": "MB.CHARGE Public M",
+      "kind": "subscription",
+      "scope": "roaming",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 4.9,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "AC",
+              "network": {
+                "id": "mercedes-partner",
+                "name": "Selected partners of this tariff"
+              }
+            },
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "DC",
+              "network": {
+                "id": "mercedes-charging-network",
+                "name": "Mercedes-Benz Charging Network"
+              }
+            },
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "DC",
+              "network": {
+                "id": "ionity",
+                "name": "IONITY"
+              }
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC",
+              "network": {
+                "id": "mercedes-partner",
+                "name": "Selected partners of this tariff"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "network": {
+                  "id": "mercedes-partner",
+                  "name": "Selected partners of this tariff"
+                },
+                "per_minute": 0.05,
+                "after_minutes": 90,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/",
+            "method": "third_party"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "mercedes-l",
+      "provider": "mercedes",
+      "name": "MB.CHARGE Public L",
+      "kind": "subscription",
+      "scope": "roaming",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.9,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "AC",
+              "network": {
+                "id": "mercedes-partner",
+                "name": "Selected partners of this tariff"
+              }
+            },
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "DC",
+              "network": {
+                "id": "mercedes-charging-network",
+                "name": "Mercedes-Benz Charging Network"
+              }
+            },
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "current": "DC",
+              "network": {
+                "id": "ionity",
+                "name": "IONITY"
+              }
+            },
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "DC",
+              "network": {
+                "id": "mercedes-partner",
+                "name": "Selected partners of this tariff"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "network": {
+                  "id": "mercedes-partner",
+                  "name": "Selected partners of this tariff"
+                },
+                "per_minute": 0.05,
+                "after_minutes": 90,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/",
+            "method": "third_party"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "mini-active",
+      "provider": "mini",
+      "name": "MINI Active",
+      "kind": "subscription",
+      "scope": "roaming",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 4.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "AC",
+              "network": {
+                "id": "mini-partner",
+                "name": "Selected partners of this tariff"
+              }
+            },
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "DC",
+              "network": {
+                "id": "mini-partner",
+                "name": "Selected partners of this tariff"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://einfacheauto.de/ladekarten",
+            "method": "third_party"
+          },
+          "notes": "From a comparison portal that is sometimes out of date.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    }
+  ]
+}

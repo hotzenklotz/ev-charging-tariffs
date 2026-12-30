@@ -8,11 +8,28 @@
     },
     "country": {
       "type": "string",
-      "const": "DE"
+      "enum": [
+        "DE",
+        "AT",
+        "BE",
+        "CH",
+        "CZ",
+        "DK",
+        "FR",
+        "LU",
+        "NL",
+        "PL"
+      ]
     },
     "currency": {
       "type": "string",
-      "const": "EUR"
+      "enum": [
+        "EUR",
+        "CHF",
+        "DKK",
+        "PLN",
+        "CZK"
+      ]
     },
     "vat_included": {
       "type": "boolean",
@@ -20,7 +37,18 @@
     },
     "timezone": {
       "type": "string",
-      "const": "Europe/Berlin"
+      "enum": [
+        "Europe/Berlin",
+        "Europe/Vienna",
+        "Europe/Brussels",
+        "Europe/Zurich",
+        "Europe/Prague",
+        "Europe/Copenhagen",
+        "Europe/Paris",
+        "Europe/Luxembourg",
+        "Europe/Amsterdam",
+        "Europe/Warsaw"
+      ]
     },
     "providers": {
       "type": "array",
@@ -110,14 +138,23 @@
                       "properties": {
                         "amount": {
                           "type": "number",
-                          "exclusiveMinimum": 0,
-                          "maximum": 300
+                          "exclusiveMinimum": 0
                         },
                         "per": {
                           "type": "string",
                           "enum": [
                             "month",
                             "year"
+                          ]
+                        },
+                        "currency": {
+                          "type": "string",
+                          "enum": [
+                            "EUR",
+                            "CHF",
+                            "DKK",
+                            "PLN",
+                            "CZK"
                           ]
                         }
                       },
@@ -139,13 +176,11 @@
                     "properties": {
                       "price": {
                         "type": "number",
-                        "minimum": 0.05,
-                        "maximum": 1.5
+                        "exclusiveMinimum": 0
                       },
                       "price_max": {
                         "type": "number",
-                        "minimum": 0.05,
-                        "maximum": 1.5
+                        "exclusiveMinimum": 0
                       },
                       "precision": {
                         "type": "string",
@@ -198,8 +233,7 @@
                       },
                       "session_fee": {
                         "type": "number",
-                        "exclusiveMinimum": 0,
-                        "maximum": 5
+                        "exclusiveMinimum": 0
                       },
                       "location": {
                         "type": "object",
@@ -339,8 +373,7 @@
                               },
                               "per_minute": {
                                 "type": "number",
-                                "exclusiveMinimum": 0,
-                                "maximum": 2
+                                "exclusiveMinimum": 0
                               },
                               "after_minutes": {
                                 "type": "integer",

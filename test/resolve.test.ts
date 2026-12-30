@@ -3,9 +3,9 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { inWindow, priceAt } from "../src/resolve.ts";
 import { Dataset, EnergyPrice, isoDate, type ParsedTariff, type Tariff } from "../src/schema.ts";
-import { parseAral } from "../src/providers/aral.ts";
-import { parseBmw, parseElli } from "../src/providers/car-brands.ts";
-import { parseKaufland } from "../src/providers/kaufland.ts";
+import { parseAral } from "../src/providers/de/aral.ts";
+import { parseBmw, parseElli } from "../src/providers/de/car-brands.ts";
+import { parseKaufland } from "../src/providers/de/kaufland.ts";
 import { mergeTariff } from "../src/merge.ts";
 
 test("location and overnight time windows in Berlin time", () => {
@@ -31,7 +31,7 @@ test("location and overnight time windows in Berlin time", () => {
 });
 
 test("Aral: power and effective date", () => {
-  const html = readFileSync(new URL("./fixtures/aral.html", import.meta.url), "utf8");
+  const html = readFileSync(new URL("./fixtures/de/aral.html", import.meta.url), "utf8");
   const t = mergeTariff(undefined, parseAral(html).find((p) => p.id === "aral-klassik")!, "2026-12-30");
   const price = (at: string, current: "AC" | "DC", kw: number) => priceAt(t, { at: new Date(at), current, kw })?.price;
   assert.equal(price("2026-12-31T23:59:00+01:00", "DC", 50), 0.52);
@@ -41,7 +41,7 @@ test("Aral: power and effective date", () => {
 });
 
 test("roaming: a price for the network beats the general one, unknown networks have none", () => {
-  const html = (name: string) => readFileSync(new URL(`./fixtures/${name}.html`, import.meta.url), "utf8");
+  const html = (name: string) => readFileSync(new URL(`./fixtures/de/${name}.html`, import.meta.url), "utf8");
   const price = (t: ParsedTariff, networkId?: string) =>
     priceAt(mergeTariff(undefined, t, "2026-12-30"), { at: new Date("2026-12-30T12:00:00+01:00"), current: "DC", kw: 150, ...(networkId ? { networkId } : {}) })?.price;
   const premium = parseElli(html("elli"))[3]!;
@@ -51,7 +51,7 @@ test("roaming: a price for the network beats the general one, unknown networks h
 });
 
 test("Kaufland: 150 kW belongs to the upper tier", () => {
-  const html = readFileSync(new URL("./fixtures/kaufland.html", import.meta.url), "utf8");
+  const html = readFileSync(new URL("./fixtures/de/kaufland.html", import.meta.url), "utf8");
   const t = mergeTariff(undefined, parseKaufland(html)[1]!, "2026-12-30");
   const price = (kw: number) => priceAt(t, { at: new Date("2026-12-30T12:00:00+01:00"), current: "DC", kw })?.price;
   assert.deepEqual([50, 149, 150, 300].map(price), [0.55, 0.55, 0.78, 0.78]);
@@ -75,5 +75,5 @@ test("weekday refers to the start of the window", () => {
 });
 
 test("committed data matches the schema", () => {
-  Dataset.parse(JSON.parse(readFileSync(new URL("../data/tariffs.json", import.meta.url), "utf8")));
+  Dataset.parse(JSON.parse(readFileSync(new URL("../data/de.json", import.meta.url), "utf8")));
 });

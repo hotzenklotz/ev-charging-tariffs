@@ -1,0 +1,1202 @@
+{
+ "result": {
+  "pageContext": {
+   "components": [
+    {
+     "countryItems": [
+      {
+       "countryCode": "FR",
+       "items": [
+        {
+         "helmet": "Electra+ Essential",
+         "yearly": [
+          {
+           "_uid": "a964dd59-7147-4d6b-903c-e3b01136940c",
+           "price": "0.10€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "Spare 16 % mit dem Jahrestarif",
+           "priceDetailTitle": "Also 1.66€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "19.99€ / Jahr",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ],
+         "monthly": [
+          {
+           "_uid": "ce485c4e-b161-4e2d-be46-bb603214d4ce",
+           "price": "0.10€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "",
+           "priceDetailTitle": "1.99€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "Keine Bindung",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "helmet": "Electra+ Smart",
+         "yearly": [
+          {
+           "_uid": "e0d5e093-8498-4f35-a05f-b25fc416f155",
+           "price": "0.20€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "Spare 16% mit dem Jahrestarif",
+           "priceDetailTitle": "Also 4.16€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "49.99€ / Jahr",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ],
+         "monthly": [
+          {
+           "_uid": "7a3c63b7-cf01-40ae-96ea-d9188b425b4f",
+           "price": "0.20€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "",
+           "priceDetailTitle": "4.99€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "Keine Bindung",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "helmet": "Standard-App-Preis",
+         "yearly": [
+          {
+           "_uid": "db4bb102-6e85-4f92-8a86-1f96eff11fe1",
+           "price": "0.39-0.64€",
+           "subPrice": " / kWh inkl. MwSt",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Aufladen für",
+           "priceDetailPill": "",
+           "priceDetailTitle": "Laden direkt in der App",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              }
+             }
+            ]
+           }
+          }
+         ],
+         "monthly": [
+          {
+           "_uid": "c67b295d-1939-4d95-be99-e08b7d903786",
+           "price": "0.39-0.64€",
+           "subPrice": " / kWh inkl. MwSt",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Aufladen für",
+           "priceDetailPill": "",
+           "priceDetailTitle": "Laden direkt in der App",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "countryCode": "BE",
+       "items": [
+        {
+         "helmet": "Electra+ Essential",
+         "yearly": [
+          {
+           "_uid": "2c1016d7-5fd7-4242-93e3-fd1b00936a12",
+           "price": "0.10€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "Spare 16 % mit dem Jahrestarif",
+           "priceDetailTitle": "Also 1.66€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "19.99€ / Jahr",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ],
+         "monthly": [
+          {
+           "_uid": "d13cc68b-4da8-43f9-aa2a-1dd08f60365a",
+           "price": "0.10€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "",
+           "priceDetailTitle": "1.99€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "Keine Bindung",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "helmet": "Electra+ Smart",
+         "yearly": [
+          {
+           "_uid": "909e11f0-9d94-460b-b1b1-96828af415e7",
+           "price": "0.20€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "Spare 16% mit dem Jahrestarif",
+           "priceDetailTitle": "Also 4.16€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "49.99€ / Jahr",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ],
+         "monthly": [
+          {
+           "_uid": "9bd86496-b1c3-4728-a8ca-b80ef4ff92d6",
+           "price": "0.20€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "",
+           "priceDetailTitle": "4.99€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "Keine Bindung",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "helmet": "Standard-App-Preis",
+         "yearly": [
+          {
+           "_uid": "4318bb38-3ec0-424a-ae09-2a7df87f3778",
+           "price": "0.54-0.75€",
+           "subPrice": " / kWh inkl. MwSt",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Aufladen für",
+           "priceDetailPill": "",
+           "priceDetailTitle": "Laden direkt in der App",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              }
+             }
+            ]
+           }
+          }
+         ],
+         "monthly": [
+          {
+           "_uid": "05bcd5ac-ad50-4ebf-b034-17694b1c95b3",
+           "price": "0.54-0.75€",
+           "subPrice": " / kWh inkl. MwSt",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Aufladen für",
+           "priceDetailPill": "",
+           "priceDetailTitle": "Laden direkt in der App",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "countryCode": "NL",
+       "items": [
+        {
+         "helmet": "Electra+ Essential",
+         "yearly": [
+          {
+           "_uid": "bd87d5b6-742e-4146-b145-937d76de49cd",
+           "price": "0.10€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "Spare 16 % mit dem Jahrestarif",
+           "priceDetailTitle": "Also 1.66€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "19.99€ / Jahr",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ],
+         "monthly": [
+          {
+           "_uid": "83ee7cc7-8e25-4811-850c-dedb06b2c85b",
+           "price": "0.10€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "",
+           "priceDetailTitle": "1.99€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "Keine Bindung",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "helmet": "Electra+ Smart",
+         "yearly": [
+          {
+           "_uid": "2f66898b-d1a2-439f-8930-37ea2ffb3e20",
+           "price": "0.20€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "Spare 16% mit dem Jahrestarif",
+           "priceDetailTitle": "Also 4.16€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "49.99€ / Jahr",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ],
+         "monthly": [
+          {
+           "_uid": "a90f9a45-f255-4a53-a8bb-23ba1908ccea",
+           "price": "0.20€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "",
+           "priceDetailTitle": "4.99€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "Keine Bindung",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "helmet": "Standard-App-Preis",
+         "yearly": [
+          {
+           "_uid": "78e08d5c-b54e-4130-aee9-e0a01602b249",
+           "price": "0.54-0.64€",
+           "subPrice": " / kWh inkl. MwSt",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Aufladen für",
+           "priceDetailPill": "",
+           "priceDetailTitle": "Laden direkt in der App",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              }
+             }
+            ]
+           }
+          }
+         ],
+         "monthly": [
+          {
+           "_uid": "dd38fc1c-35fc-4f07-936b-bf396e9317db",
+           "price": "0.54-0.64€",
+           "subPrice": " / kWh inkl. MwSt",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Aufladen für",
+           "priceDetailPill": "",
+           "priceDetailTitle": "Laden direkt in der App",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "countryCode": "LU",
+       "items": [
+        {
+         "helmet": "Electra+ Essential",
+         "yearly": [
+          {
+           "_uid": "380e68dd-41b7-4e50-834f-6abbd20bf9f0",
+           "price": "0.10€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "Spare 16 % mit dem Jahrestarif",
+           "priceDetailTitle": "Also 1.66€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "19.99€ / Jahr",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ],
+         "monthly": [
+          {
+           "_uid": "ad596308-0033-41c5-aaf5-b7c45bed7925",
+           "price": "0.10€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "",
+           "priceDetailTitle": "1.99€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "Keine Bindung",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "helmet": "Electra+ Smart",
+         "yearly": [
+          {
+           "_uid": "9c3cb8d9-938c-475c-b36a-3437536c7030",
+           "price": "0.20€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "Spare 16% mit dem Jahrestarif",
+           "priceDetailTitle": "Also 4.16€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "49.99€ / Jahr",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ],
+         "monthly": [
+          {
+           "_uid": "8131c510-bf1e-4e02-a5eb-35d4f7a03c8e",
+           "price": "0.20€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "",
+           "priceDetailTitle": "4.99€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "Keine Bindung",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "helmet": "Standard-App-Preis",
+         "yearly": [
+          {
+           "_uid": "77fdd48c-5fab-4581-ba72-bcbe65754744",
+           "price": "0.59€",
+           "subPrice": " / kWh inkl. MwSt",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Aufladen für",
+           "priceDetailPill": "",
+           "priceDetailTitle": "Laden direkt in der App",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              }
+             }
+            ]
+           }
+          }
+         ],
+         "monthly": [
+          {
+           "_uid": "a3443737-4f7e-4ca3-80c7-37f8b68e51c2",
+           "price": "0.59€",
+           "subPrice": " / kWh inkl. MwSt",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Aufladen für",
+           "priceDetailPill": "",
+           "priceDetailTitle": "Laden direkt in der App",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "countryCode": "CH",
+       "items": [
+        {
+         "helmet": "Electra+ Essential",
+         "yearly": [
+          {
+           "_uid": "38b6930c-2b99-427f-8956-9f320e8ea8ef",
+           "price": "0.10 CHF",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "Spare 16 % mit dem Jahrestarif",
+           "priceDetailTitle": "Also 1.66 CHF / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "19.99 CHF / Jahr",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ],
+         "monthly": [
+          {
+           "_uid": "bde139b3-b7bc-4222-913c-c7e1851924e6",
+           "price": "0.10 CHF",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "",
+           "priceDetailTitle": "1.99 CHF / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "Keine Bindung",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "helmet": "Electra+ Smart",
+         "yearly": [
+          {
+           "_uid": "751b08e3-d634-4e98-85b8-d60681ece0b5",
+           "price": "0.20 CHF",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "Spare 16% mit dem Jahrestarif",
+           "priceDetailTitle": "Also 4.16 CHF / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "49.99 CHF / Jahr",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ],
+         "monthly": [
+          {
+           "_uid": "a8242d4c-2420-4418-b781-c807a3c24ed0",
+           "price": "0.20 CHF",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "",
+           "priceDetailTitle": "4.99 CHF / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "Keine Bindung",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "helmet": "Ohne App",
+         "yearly": [
+          {
+           "_uid": "a99a3936-6e59-450c-89c1-784ca7fdbe14",
+           "price": "0.56-0.69 CHF",
+           "subPrice": " / kWh inkl. MwSt",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Ab",
+           "priceDetailPill": "",
+           "priceDetailTitle": "EC-Karte oder Ladekarte",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              }
+             }
+            ]
+           }
+          }
+         ],
+         "monthly": [
+          {
+           "_uid": "0a203f9e-9bce-453b-95d0-d4be66667fe6",
+           "price": "0.56-0.69 CHF",
+           "subPrice": " / kWh inkl. MwSt",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Ab",
+           "priceDetailPill": "",
+           "priceDetailTitle": "EC-Karte oder Ladekarte",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "countryCode": "AT",
+       "items": [
+        {
+         "helmet": "Electra+ Essential",
+         "yearly": [
+          {
+           "_uid": "0ae4c491-4031-4ce9-8af8-763e740e7044",
+           "price": "0.10€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "Spare 16 % mit dem Jahrestarif",
+           "priceDetailTitle": "Also 1.66€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "19.99€ / Jahr",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ],
+         "monthly": [
+          {
+           "_uid": "18403877-3187-45ee-a5e6-fb41ac549f7d",
+           "price": "0.10€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "",
+           "priceDetailTitle": "1.99€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "Keine Bindung",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "helmet": "Electra+ Smart",
+         "yearly": [
+          {
+           "_uid": "f7f1eb97-df36-499f-816e-63e7106cc1ef",
+           "price": "0.20€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "Spare 16% mit dem Jahrestarif",
+           "priceDetailTitle": "Also 4.16€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "49.99€ / Jahr",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ],
+         "monthly": [
+          {
+           "_uid": "2fe17657-726f-46a7-b885-18ffbfea61c4",
+           "price": "0.20€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "",
+           "priceDetailTitle": "4.99€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "Keine Bindung",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "helmet": "Standard-App-Preis",
+         "yearly": [
+          {
+           "_uid": "6dd8cba6-68fb-45de-abb8-c751edf48e10",
+           "price": "0.54€",
+           "subPrice": " / kWh inkl. MwSt",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Aufladen für",
+           "priceDetailPill": "",
+           "priceDetailTitle": "Laden direkt in der App",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              }
+             }
+            ]
+           }
+          }
+         ],
+         "monthly": [
+          {
+           "_uid": "62e0b55e-c7f6-4ef7-8d8e-0f81a03fd46b",
+           "price": "0.54€",
+           "subPrice": " / kWh inkl. MwSt",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Aufladen für",
+           "priceDetailPill": "",
+           "priceDetailTitle": "Laden direkt in der App",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "countryCode": "DE",
+       "items": [
+        {
+         "helmet": "Electra+ Essential",
+         "yearly": [
+          {
+           "_uid": "0656501f-8dcd-43c0-8756-92ca09a4eefb",
+           "price": "0.10€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "Spare 16 % mit dem Jahrestarif",
+           "priceDetailTitle": "Also 1.66€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "19.99€ / Jahr",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ],
+         "monthly": [
+          {
+           "_uid": "879b4eef-df0e-4ea9-9010-88af5cb40401",
+           "price": "0.10€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie ",
+           "priceDetailPill": "",
+           "priceDetailTitle": "1.99€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "Keine Bindung",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "helmet": "Electra+ Smart",
+         "yearly": [
+          {
+           "_uid": "cbcd6610-f9ee-4051-bf20-0f6629b0f511",
+           "price": "0.20€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie",
+           "priceDetailPill": "Spare 16% mit dem Jahrestarif",
+           "priceDetailTitle": "Also 4.16€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "49.99€ / Jahr",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ],
+         "monthly": [
+          {
+           "_uid": "49b73bf5-e629-4d6b-87c1-b1a903b040a3",
+           "price": "0.20€",
+           "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Sparen Sie ",
+           "priceDetailPill": "",
+           "priceDetailTitle": "4.99€ / Monat",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              },
+              "content": [
+               {
+                "text": "Keine Bindung",
+                "type": "text"
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "helmet": "Standard-App-Preis",
+         "yearly": [
+          {
+           "_uid": "68c4cb10-b87e-4f41-a1ed-19a28395f8f9",
+           "price": "0.54€",
+           "subPrice": " / kWh inkl. MwSt",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Aufladen für",
+           "priceDetailPill": "",
+           "priceDetailTitle": "Laden direkt in der App",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              }
+             }
+            ]
+           }
+          }
+         ],
+         "monthly": [
+          {
+           "_uid": "3944f689-e7f9-458b-a7c9-b1b0f6d2c498",
+           "price": "0.54€",
+           "subPrice": " / kWh inkl. MwSt",
+           "component": "pricing-v3-item-monthlyyearly",
+           "pricePrefix": "Aufladen für",
+           "priceDetailPill": "",
+           "priceDetailTitle": "Laden direkt in der App",
+           "priceDetailSubtitle": {
+            "type": "doc",
+            "content": [
+             {
+              "type": "paragraph",
+              "attrs": {
+               "textAlign": null
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

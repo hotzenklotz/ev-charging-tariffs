@@ -1,7 +1,7 @@
 {
-  "name": "ev-charging-tariffs-de",
+  "name": "ev-charging-tariffs",
   "version": "0.1.0",
-  "description": "Prices of German EV charging providers at their own stations, as JSON",
+  "description": "Prices of EV charging providers in Germany and its neighbouring countries, as JSON",
   "private": true,
   "type": "module",
   "engines": {
