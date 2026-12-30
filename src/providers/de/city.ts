@@ -1,5 +1,5 @@
 import type { FeeRule, ParsedTariff } from "../../schema.ts";
-import { AC, germanDate, pageText, parseAmount, type Provider } from "../../util.ts";
+import { AC, find, germanDate, pageText, parseAmount, type Provider } from "../../util.ts";
 
 /** Municipal utilities: mostly AC, prices as plain text on their own website */
 
@@ -12,12 +12,6 @@ const exact = (price: string, rule: Rule) => ({ price: parseAmount(price), preci
 const hour = (h: string) => `${h.padStart(2, "0")}:00`;
 /** "ab der 241. Minute" means that 240 minutes are free */
 const free = (minute: string) => Math.floor(Number(minute) / 10) * 10;
-
-function find(text: string, pattern: RegExp, what: string): string[] {
-  const m = text.match(pattern);
-  if (!m) throw new Error(`${what} not found`);
-  return m.slice(1);
-}
 
 type Terms = Omit<ParsedTariff["versions"][number], "source" | "valid_from"> & { valid_from?: string | null };
 const tariff = (

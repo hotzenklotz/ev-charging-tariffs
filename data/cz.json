@@ -127,6 +127,12 @@
                 "per_minute": 2,
                 "after_minutes": 45,
                 "max": null
+              },
+              {
+                "per_minute": 2,
+                "after_minutes": 10,
+                "after_charging": true,
+                "max": null
               }
             ]
           },
@@ -134,7 +140,7 @@
             "url": "https://futurego.cz/cs/verejne-dobijeni/cenik",
             "method": "scraped"
           },
-          "notes": "Own and partner stations. The blocking fee also applies from the 11th minute after charging has ended.",
+          "notes": "Own and partner stations.",
           "valid_from": "2026-11-01",
           "valid_from_basis": "published",
           "valid_until": null
@@ -204,6 +210,12 @@
                 "per_minute": 2,
                 "after_minutes": 45,
                 "max": null
+              },
+              {
+                "per_minute": 2,
+                "after_minutes": 10,
+                "after_charging": true,
+                "max": null
               }
             ]
           },
@@ -211,7 +223,7 @@
             "url": "https://futurego.cz/cs/verejne-dobijeni/cenik",
             "method": "scraped"
           },
-          "notes": "Own and partner stations. The blocking fee also applies from the 11th minute after charging has ended.",
+          "notes": "Own and partner stations.",
           "valid_from": "2026-11-01",
           "valid_from_basis": "published",
           "valid_until": null
@@ -281,6 +293,12 @@
                 "per_minute": 2,
                 "after_minutes": 45,
                 "max": null
+              },
+              {
+                "per_minute": 2,
+                "after_minutes": 10,
+                "after_charging": true,
+                "max": null
               }
             ]
           },
@@ -288,7 +306,7 @@
             "url": "https://futurego.cz/cs/verejne-dobijeni/cenik",
             "method": "scraped"
           },
-          "notes": "Own and partner stations. The blocking fee also applies from the 11th minute after charging has ended.",
+          "notes": "Own and partner stations.",
           "valid_from": "2026-11-01",
           "valid_from_basis": "published",
           "valid_until": null
@@ -355,6 +373,12 @@
                 "per_minute": 2,
                 "after_minutes": 45,
                 "max": null
+              },
+              {
+                "per_minute": 2,
+                "after_minutes": 10,
+                "after_charging": true,
+                "max": null
               }
             ]
           },
@@ -362,7 +386,7 @@
             "url": "https://futurego.cz/cs/verejne-dobijeni/cenik",
             "method": "scraped"
           },
-          "notes": "Own and partner stations. The blocking fee also applies from the 11th minute after charging has ended.",
+          "notes": "Own and partner stations.",
           "valid_from": "2026-11-03",
           "valid_from_basis": "published",
           "valid_until": null

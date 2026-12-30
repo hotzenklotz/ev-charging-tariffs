@@ -13,16 +13,16 @@ export function parseEborn(html: string): ParsedTariff[] {
   const rows = ["Charge accélérée Jusqu’à 25kW", "Charge rapide Entre 25 et 60kW", "Charge ultra-rapide Supérieure à 60kW"].map((label) =>
     find(text, new RegExp(`${label} Abonné à la carte ${kwh} Abonné au forfait .{0,110}? Non abonné ${kwh}`), `eborn: ${label}`));
   const [year] = find(text, /Tarif de l’abonnement Abonné à la carte (\d+ €) Abonnement annuel/, "eborn: base fee");
-  const [free] = find(text, /La pénalité post-charge s’applique à partir de (\d+) minutes après la détection de fin de la recharge/, "eborn: fee after charging");
+  const [free] = find(text, /La pénalité post-charge s’applique à partir de (\d+) minutes après la détection de fin de la recharge\. .{0,70}\(inférieure à 25 kWh\), cette pénalité s’applique uniquement entre 8h00 et 20h00\./, "eborn: fee after charging");
 
   const bands = [{ up_to: 25 }, { over: 25, up_to: 60 }, { over: 60 }];
   const terms = (column: number) => ({
     energy: rows.map((r, i) => exact(r[column]!, { power_kw: bands[i]! })),
-    // The schema counts free minutes from the start of the session, here they start when charging ends.
-    blocking_fee: { status: "unknown" as const },
-    notes: `Idle fee from ${free} minutes after the end of charging: ${rows.map((r) => parseAmount(r[column + 1]!).toFixed(3)).join(", ")} € per minute `
-      + "up to 25 kW, up to 60 kW and above, up to 25 kW only from 8:00 to 20:00."
-      + (column === 2 ? " Above 25 kW, the price also applies to slower charging with a type 2 plug." : ""),
+    blocking_fee: { status: "applies" as const, rules: rows.map((r, i): FeeRule => ({
+      power_kw: bands[i]!, per_minute: parseAmount(r[column + 1]!), after_minutes: Number(free), after_charging: true, max: null,
+      ...(i === 0 ? { time: { from: "08:00", to: "20:00" } } : {}),
+    })) },
+    ...(column === 2 ? { notes: "Above 25 kW, the price also applies to slower charging with a type 2 plug." } : {}),
   });
   return [
     tariff({ id: "eborn-adhoc", provider: "eborn", name: "Non abonné", kind: "adhoc" }, ebornUrl, { base_fee: null, ...terms(2) }),
@@ -43,13 +43,13 @@ export function parseMetropolis(html: string): ParsedTariff[] {
     "Métropolis: public prices");
   if (parseAmount(instead!) !== parseAmount(fast!)) throw new Error("Métropolis: contradictory Express prices");
 
+  const bands = [{ up_to: 3.7 }, { over: 3.7, up_to: 25 }, { over: 25 }];
   const energy = (expressPrice: string) => [
-    exact(slow!, { power_kw: { up_to: 3.7 } }), exact(normal!, { power_kw: { over: 3.7, up_to: 25 } }), exact(expressPrice, { power_kw: { over: 25 } }),
+    exact(slow!, { power_kw: bands[0]! }), exact(normal!, { power_kw: bands[1]! }), exact(expressPrice, { power_kw: bands[2]! }),
   ];
-  const [a, b, c] = [slowFee, normalFee, fastFee].map((f) => parseAmount(f!).toFixed(2));
-  // As at eborn, the free minutes start when charging ends.
-  const blocking_fee = { status: "unknown" as const };
-  const notes = `Idle fee from ${minutes} minutes after the end of charging: ${a}, ${b}, ${c} € per minute up to 3.7 kW, up to 25 kW and Express, partly higher in Neuilly-sur-Seine and at Express stations.`;
+  const blocking_fee = { status: "applies" as const, rules: [slowFee, normalFee, fastFee].map((fee, i): FeeRule => (
+    { power_kw: bands[i]!, per_minute: parseAmount(fee!), after_minutes: Number(minutes), after_charging: true, max: null })) };
+  const notes = "The idle fee is partly higher in Neuilly-sur-Seine and at Express stations.";
   return [
     tariff({ id: "metropolis-adhoc", provider: "metropolis", name: "Sans abonnement", kind: "adhoc" }, metropolisUrl,
       { base_fee: null, energy: energy(fast!), blocking_fee, notes }),

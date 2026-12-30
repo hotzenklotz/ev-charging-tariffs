@@ -1332,13 +1332,47 @@
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 25
+                },
+                "per_minute": 0.075,
+                "after_minutes": 30,
+                "after_charging": true,
+                "max": null,
+                "time": {
+                  "from": "08:00",
+                  "to": "20:00"
+                }
+              },
+              {
+                "power_kw": {
+                  "over": 25,
+                  "up_to": 60
+                },
+                "per_minute": 0.12,
+                "after_minutes": 30,
+                "after_charging": true,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 60
+                },
+                "per_minute": 0.12,
+                "after_minutes": 30,
+                "after_charging": true,
+                "max": null
+              }
+            ]
           },
           "source": {
             "url": "https://eborn.fr/tarifs/",
             "method": "scraped"
           },
-          "notes": "Idle fee from 30 minutes after the end of charging: 0.075, 0.120, 0.120 € per minute up to 25 kW, up to 60 kW and above, up to 25 kW only from 8:00 to 20:00. Above 25 kW, the price also applies to slower charging with a type 2 plug.",
+          "notes": "Above 25 kW, the price also applies to slower charging with a type 2 plug.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -1382,13 +1416,46 @@
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 25
+                },
+                "per_minute": 0.05,
+                "after_minutes": 30,
+                "after_charging": true,
+                "max": null,
+                "time": {
+                  "from": "08:00",
+                  "to": "20:00"
+                }
+              },
+              {
+                "power_kw": {
+                  "over": 25,
+                  "up_to": 60
+                },
+                "per_minute": 0.075,
+                "after_minutes": 30,
+                "after_charging": true,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 60
+                },
+                "per_minute": 0.075,
+                "after_minutes": 30,
+                "after_charging": true,
+                "max": null
+              }
+            ]
           },
           "source": {
             "url": "https://eborn.fr/tarifs/",
             "method": "scraped"
           },
-          "notes": "Idle fee from 30 minutes after the end of charging: 0.050, 0.075, 0.075 € per minute up to 25 kW, up to 60 kW and above, up to 25 kW only from 8:00 to 20:00.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -1719,13 +1786,43 @@
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 3.7
+                },
+                "per_minute": 0.1,
+                "after_minutes": 10,
+                "after_charging": true,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 3.7,
+                  "up_to": 25
+                },
+                "per_minute": 0.1,
+                "after_minutes": 10,
+                "after_charging": true,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 25
+                },
+                "per_minute": 0.2,
+                "after_minutes": 10,
+                "after_charging": true,
+                "max": null
+              }
+            ]
           },
           "source": {
             "url": "https://www.metropolis-recharge.fr/",
             "method": "scraped"
           },
-          "notes": "Idle fee from 10 minutes after the end of charging: 0.10, 0.10, 0.20 € per minute up to 3.7 kW, up to 25 kW and Express, partly higher in Neuilly-sur-Seine and at Express stations.",
+          "notes": "The idle fee is partly higher in Neuilly-sur-Seine and at Express stations.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -1769,13 +1866,43 @@
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 3.7
+                },
+                "per_minute": 0.1,
+                "after_minutes": 10,
+                "after_charging": true,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 3.7,
+                  "up_to": 25
+                },
+                "per_minute": 0.1,
+                "after_minutes": 10,
+                "after_charging": true,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 25
+                },
+                "per_minute": 0.2,
+                "after_minutes": 10,
+                "after_charging": true,
+                "max": null
+              }
+            ]
           },
           "source": {
             "url": "https://www.metropolis-recharge.fr/",
             "method": "scraped"
           },
-          "notes": "Idle fee from 10 minutes after the end of charging: 0.10, 0.10, 0.20 € per minute up to 3.7 kW, up to 25 kW and Express, partly higher in Neuilly-sur-Seine and at Express stations.",
+          "notes": "The idle fee is partly higher in Neuilly-sur-Seine and at Express stations.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null

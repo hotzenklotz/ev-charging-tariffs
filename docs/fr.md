@@ -22,8 +22,6 @@ All prices come from the operators' own websites (`scraped`), in EUR incl. VAT, 
 - **ENGIE Vianeo:** The page only states "starting at" prices for motorways. The night offer at selected stations is missing.
 - **TotalEnergies:** The two pages on Zen name different limits for high power (from 50 kW and over 100 kW). The limit of the option Zen page (from 50 kW) is used.
   According to the press, some motorway stations cost more than the published range.
-- **eborn, Métropolis:** The idle fee starts some minutes after charging ends. The schema only knows minutes since the start of the
-  session, so the fee is in the notes and `blocking_fee` is `unknown`.
 - **eborn "Abonné au forfait"**, a monthly fee including 250 kWh, does not fit the schema.
 - **Métropolis "Liberté"** has an annual fee but the same prices as without a subscription.
 - **IZIVIA Grand Lyon:** Stations up to 24 kW are billed per hour, which does not fit the schema.

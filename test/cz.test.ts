@@ -28,7 +28,7 @@ test("ČEZ: prices per power class, outdated once a newer price list applies", (
   });
   assert.deepEqual(t.map((x) => x.versions[0]!.base_fee?.amount), [undefined, 100, 300, undefined]);
   assert.deepEqual(t.map((x) => x.versions[0]!.valid_from), ["2026-11-01", "2026-11-01", "2026-11-01", "2026-11-03"]);
-  assert.deepEqual(fees(t[0]!), [[2, 480], [2, 90], [2, 45]]);
+  assert.deepEqual(fees(t[0]!), [[2, 480], [2, 90], [2, 45], [2, 10]]); // the last one after charging
   assert.throws(() => parseCez(html, "2027-01-01"), NeedsReview);
   assert.throws(() => parseCez(html.replaceAll("včetně DPH", "bez DPH"), "2026-12-30"), /header/);
   assert.throws(() => parseCez(html.replaceAll("≥ 150 kW", "≥ 200 kW"), "2026-12-30"), /150 kW/);

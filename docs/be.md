@@ -18,7 +18,6 @@ All pages state prices incl. VAT, except Interparking, which does not mention VA
 ## Remarks
 
 - **Antwerpen laadt** is the network of TotalEnergies in the city of Antwerp only. The AC price depends on the concession, so it is a range.
-  The blocking fee counts from the end of charging. The schema only knows minutes since the start of the session, so the fee is in `notes`.
 - **EnergyVision:** the page only states the price of fast chargers with card or app, not AC or ad hoc prices.
 - **Interparking:** the connection fee without Pcard+ is stored as a blocking fee from the first minute.
 - **Q8:** the page rules out any costs besides the kWh price, hence `blocking_fee: none`.

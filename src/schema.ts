@@ -53,8 +53,10 @@ export const FeeRule = z.strictObject({
   power_kw: PowerRange.optional(),
   network: Network.optional(),
   per_minute: Amount,
-  /** Free minutes since the start of the session */
+  /** Free minutes since the start of the session, unless after_charging is set */
   after_minutes: z.int().nonnegative(),
+  /** The free minutes start when charging ends, not when the session starts */
+  after_charging: z.literal(true).optional(),
   /** Maximum per session, null = none stated */
   max: Amount.nullable(),
   /** Only minutes within this window are charged */

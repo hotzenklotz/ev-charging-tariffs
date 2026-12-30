@@ -88,6 +88,13 @@ export function pageText(html: string): string {
   return squash(text.replace(/\u00ad/g, "").replace(/\u2011/g, "-"));
 }
 
+/** Returns the groups of the pattern, which must match. `what` names the missing part in the error. */
+export function find(text: string, pattern: RegExp, what: string): string[] {
+  const m = text.match(pattern);
+  if (!m) throw new Error(`${what} not found`);
+  return m.slice(1);
+}
+
 export const squash = (text: string) => text.replace(/\s+/g, " ").trim();
 
 export const localDate = (at: Date, timeZone: string) =>

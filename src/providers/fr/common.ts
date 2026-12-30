@@ -1,18 +1,14 @@
 import type { ParsedTariff } from "../../schema.ts";
 import { pageText, parseAmount, type FetchText, type Provider } from "../../util.ts";
 
+export { find } from "../../util.ts";
+
 type Version = ParsedTariff["versions"][number];
 type Terms = Omit<Version, "source" | "valid_from"> & { valid_from?: string };
 type Rule = Omit<Version["energy"][number], "price" | "price_max" | "precision">;
 
 /** Page text without "TTC" (incl. VAT), which some pages put between amount and unit */
 export const frenchText = (html: string) => pageText(html).replace(/ ?\bTTC\b/g, "");
-
-export function find(text: string, pattern: RegExp, what: string): string[] {
-  const m = text.match(pattern);
-  if (!m) throw new Error(`${what} not found`);
-  return m.slice(1);
-}
 
 export const exact = (price: string, rule: Rule) => ({ price: parseAmount(price), precision: "exact" as const, ...rule });
 

@@ -1,14 +1,10 @@
 import type { ParsedTariff } from "../../schema.ts";
-import { parseAmount } from "../../util.ts";
+import { find, parseAmount } from "../../util.ts";
+
+export { find };
 
 /** The pages often state the unit in a heading or in an unusual spelling, so only the number is passed. */
 export const czk = (number: string) => parseAmount(`${number} Kč`, "CZK");
-
-export function find(text: string, pattern: RegExp, what: string): string[] {
-  const m = text.match(pattern);
-  if (!m) throw new Error(`${what} not found`);
-  return m.slice(1);
-}
 
 /** "1. 11. 2026" as ISO date */
 export function czechDate(text: string): string {

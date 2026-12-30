@@ -31,6 +31,7 @@ How to read the data:
 - `precision: "range"` depends on the station or on demand and lies between `price` and `price_max`.
 - `power_kw`: `over` and `below` are exclusive, `at_least` and `up_to` are inclusive.
 - `blocking_fee.rules`: after `after_minutes`, `per_minute` is charged up to `max` (null = no limit stated), if `time` is set only within that window.
+  The free minutes count from the start of the session, with `after_charging` from the end of charging. If several rules match, only one is charged.
 - `session_fee` of a price rule is charged per session on top of the energy price.
 - `source.method` is `scraped` (from the provider), `third_party` (automatic, from ADAC or the press), `reviewed` (checked by a human against the page) or `manual`. `source.url` shows where the value comes from.
 - A `valid_until` on the last version means the tariff has been discontinued.

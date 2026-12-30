@@ -96,13 +96,13 @@ test("Izivia Grand Lyon: fast charging by plan", () => {
   assert.throws(() => parseIziviaGrandLyon(page.replace("0,55€", "0,60€")), /day and night/);
 });
 
-test("eborn: prices by power, fee after charging as a note", () => {
+test("eborn: prices by power, fee after charging", () => {
   const page = html("eborn");
   const t = parseEborn(page);
   assert.deepEqual(prices(t), { "eborn-adhoc": [0.433, 0.573, 0.65], "eborn-a-la-carte": [0.31, 0.433, 0.588] });
   assert.deepEqual(first(t, 1).base_fee, { amount: 14, per: "year" });
-  assert.deepEqual(first(t).blocking_fee, { status: "unknown" });
-  assert.match(first(t).notes!, /30 minutes after the end of charging: 0\.075, 0\.120, 0\.120 €/);
+  const fee = first(t).blocking_fee;
+  assert.deepEqual("rules" in fee && fee.rules.map((r) => [r.per_minute, r.after_minutes, r.after_charging]), [[0.075, 30, true], [0.12, 30, true], [0.12, 30, true]]);
   assert.throws(() => parseEborn(swap(page, "Entre 25 et 60kW", "Entre 25 et 50kW")), /rapide/);
 });
 
@@ -111,6 +111,8 @@ test("Métropolis: public prices and Express discount", () => {
   const t = parseMetropolis(page);
   assert.deepEqual(prices(t), { "metropolis-adhoc": [0.44, 0.53, 0.63], "metropolis-mensuel": [0.44, 0.53, 0.53] });
   assert.deepEqual(first(t, 1).base_fee, { amount: 9.9, per: "month" });
+  const fee = first(t).blocking_fee;
+  assert.ok("rules" in fee && fee.rules.length === 3 && fee.rules.every((r) => r.after_charging));
   assert.throws(() => parseMetropolis(swap(page, "au lieu de 0,63", "au lieu de 0,65")), /contradictory/);
 });
 

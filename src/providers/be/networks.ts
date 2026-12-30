@@ -95,10 +95,11 @@ export function parseAntwerp(html: string): ParsedTariff[] {
       { ...both(one, night!), ...AC, time: { from: "22:00", to: "07:00" } },
       { price: parseAmount(dc!), precision: "exact", ...DC },
     ],
-    // Counts from the end of charging, which the rules cannot express: after_minutes counts from the start of the session.
-    blocking_fee: { status: "unknown" },
-    notes: `The AC price depends on the concession. Blocking fee: AC ${acFee} €/min from 30 minutes after charging has ended, 08:00-20:00 only; ` +
-      `DC ${dcFee} €/min from 10 minutes after charging has ended. The provider of the charge card may add costs of their own.`,
+    blocking_fee: { status: "applies", rules: [
+      { ...AC, per_minute: acFee!, after_minutes: 30, after_charging: true, max: null, time: { from: "08:00", to: "20:00" } },
+      { ...DC, per_minute: dcFee!, after_minutes: 10, after_charging: true, max: null },
+    ] },
+    notes: "The AC price depends on the concession. The provider of the charge card may add costs of their own.",
   })];
 }
 

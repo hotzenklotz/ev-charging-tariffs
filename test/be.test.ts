@@ -98,7 +98,10 @@ test("Antwerpen laadt: AC range over both concessions by time of day", () => {
     { price_max: 0.4, precision: "range", time: { from: "22:00", to: "07:00" } },
     { current: "DC", precision: "exact" },
   ]);
-  assert.match(t[0]!.versions[0]!.notes!, /AC 0\.06 €\/min from 30 minutes .* DC 0\.25 €\/min from 10 minutes/);
+  assert.partialDeepStrictEqual(t[0]!.versions[0]!.blocking_fee, { rules: [
+    { current: "AC", per_minute: 0.06, after_minutes: 30, after_charging: true, time: { from: "08:00", to: "20:00" } },
+    { current: "DC", per_minute: 0.25, after_minutes: 10, after_charging: true },
+  ] });
   assert.throws(() => parseAntwerp(change(html, "concessie 2", "concessie 4")), /concession 2/);
   assert.throws(() => parseAntwerp(html.replace("</body>", "concessie 3</body>")), /unknown concession/);
   assert.throws(() => parseAntwerp(change(html, "08:00 - 20:00", "08:00 - 22:00")), /blocking fee/);

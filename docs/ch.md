@@ -24,7 +24,7 @@ Their old price pages are partly still online but no longer used.
 - JOYA states maximum prices, some locations are cheaper. Blocking fees are only shown per location.
 - M-Charge writes "< 22 kW", "< 64 kW", "< 200 kW". This is read as "up to", because the network consists of 22 kW and faster stations.
 - SOCAR: the lower price applies off the motorway, the higher one on it. Only the price with the SOCAR Card is published.
-- Tesla: approximate range over all locations and times of day. The idle fee depends on the end of charging, which the schema cannot express.
+- Tesla: approximate range over all locations and times of day. The idle fee is not stated as an amount.
 - AGROLA: 0.65 CHF at most locations, the lower end of the range is the cheapest of the exceptions listed.
 
 ## Missing

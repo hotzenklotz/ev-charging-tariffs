@@ -1,12 +1,7 @@
 import type { ParsedTariff } from "../../schema.ts";
 import type { Provider } from "../../util.ts";
 
-/** Returns the groups of the pattern, all of which must be present. */
-export function find(text: string, pattern: RegExp, what: string): string[] {
-  const m = text.match(pattern);
-  if (!m) throw new Error(`${what} not found`);
-  return m.slice(1);
-}
+export { find } from "../../util.ts";
 
 type Terms = Omit<ParsedTariff["versions"][number], "source" | "valid_from">;
 

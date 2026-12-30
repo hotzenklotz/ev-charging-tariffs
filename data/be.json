@@ -333,13 +333,36 @@
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "power_kw": {
+                  "up_to": 22
+                },
+                "per_minute": 0.06,
+                "after_minutes": 30,
+                "after_charging": true,
+                "max": null,
+                "time": {
+                  "from": "08:00",
+                  "to": "20:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.25,
+                "after_minutes": 10,
+                "after_charging": true,
+                "max": null
+              }
+            ]
           },
           "source": {
             "url": "https://www.antwerpenlaadt.be/tarieven",
             "method": "scraped"
           },
-          "notes": "The AC price depends on the concession. Blocking fee: AC 0.06 €/min from 30 minutes after charging has ended, 08:00-20:00 only; DC 0.25 €/min from 10 minutes after charging has ended. The provider of the charge card may add costs of their own.",
+          "notes": "The AC price depends on the concession. The provider of the charge card may add costs of their own.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null

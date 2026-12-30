@@ -48,9 +48,12 @@ export function parseCez(html: string, today: string): ParsedTariff[] {
       energy: Object.entries(POWER).map(([label, power_kw]) => ({ price: czk(price(label)), precision: "exact", power_kw })),
       blocking_fee: {
         status: "applies",
-        rules: Object.values(POWER).map((power_kw, i) => ({ power_kw, per_minute: czk(per!), after_minutes: Number(minutes[i]) - 1, max: null })),
+        rules: [
+          ...Object.values(POWER).map((power_kw, i) => ({ power_kw, per_minute: czk(per!), after_minutes: Number(minutes[i]) - 1, max: null })),
+          { per_minute: czk(per!), after_minutes: 10, after_charging: true, max: null },
+        ],
       },
-      notes: "Own and partner stations. The blocking fee also applies from the 11th minute after charging has ended.",
+      notes: "Own and partner stations.",
     });
   });
 }
