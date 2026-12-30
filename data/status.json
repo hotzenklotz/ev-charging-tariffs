@@ -505,11 +505,55 @@
   "pl": {
     "checked_on": "2026-12-30",
     "providers": {
-      "allego": {
+      "greenway": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "lidl": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "orlen": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "kaufland": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "moya": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "budimex": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "tauron": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "eleport": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "chargeeuropa": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "enefit": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "polenergia": {
         "status": "ok",
         "last_success": "2026-12-30"
       },
       "ionity": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "allego": {
         "status": "ok",
         "last_success": "2026-12-30"
       }

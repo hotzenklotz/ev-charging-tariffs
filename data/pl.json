@@ -6,66 +6,76 @@
   "timezone": "Europe/Warsaw",
   "providers": [
     {
-      "id": "allego",
-      "name": "Allego",
-      "url": "https://www.allego.eu/de/preisgestaltung/"
+      "id": "greenway",
+      "name": "GreenWay",
+      "url": "https://greenwaynetwork.com/pl/cennik/"
+    },
+    {
+      "id": "lidl",
+      "name": "Lidl",
+      "url": "https://stacjeladowaniapojazdow.pl/cennik/lidl"
+    },
+    {
+      "id": "orlen",
+      "name": "ORLEN Charge",
+      "url": "https://orlencharge.pl/cennik/"
+    },
+    {
+      "id": "kaufland",
+      "name": "Kaufland",
+      "url": "https://sklep.kaufland.pl/uslugi/stacje-ladowania.html"
+    },
+    {
+      "id": "moya",
+      "name": "MOYA energia",
+      "url": "https://moya-energia.pl/dla-ciebie/"
+    },
+    {
+      "id": "budimex",
+      "name": "Budimex Mobility",
+      "url": "https://budimexmobility.pl/stacje-ladowania/"
+    },
+    {
+      "id": "tauron",
+      "name": "TAURON",
+      "url": "https://www.tauron.pl/dla-domu/elektromobilnosc/tanie-ladowanie"
+    },
+    {
+      "id": "eleport",
+      "name": "Eleport",
+      "url": "https://eleport.com/pl/ladowanie/"
+    },
+    {
+      "id": "chargeeuropa",
+      "name": "ChargeEuropa",
+      "url": "https://stacjeladowaniapojazdow.pl/cennik/charge-polska"
+    },
+    {
+      "id": "enefit",
+      "name": "Enefit",
+      "url": "https://www.enefit.pl/pl/ladowanie-samochodow-elektrycznych/laduj-sie-z-enefit"
+    },
+    {
+      "id": "polenergia",
+      "name": "Polenergia eMobility",
+      "url": "https://polenergia-emobility.pl/siec-ogolnodostepnych-stacji-ladowania/"
     },
     {
       "id": "ionity",
       "name": "IONITY",
       "url": "https://www.ionity.eu/de/abonnements"
+    },
+    {
+      "id": "allego",
+      "name": "Allego",
+      "url": "https://www.allego.eu/de/preisgestaltung/"
     }
   ],
   "tariffs": [
     {
-      "id": "allego-plus",
-      "provider": "allego",
-      "name": "Allego Plus",
-      "kind": "subscription",
-      "scope": "own_network",
-      "versions": [
-        {
-          "base_fee": {
-            "amount": 9.99,
-            "per": "month",
-            "currency": "EUR"
-          },
-          "energy": [
-            {
-              "price": 2.4,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "over": 50
-              }
-            }
-          ],
-          "blocking_fee": {
-            "status": "possible",
-            "rules": [
-              {
-                "current": "DC",
-                "per_minute": 1.095,
-                "after_minutes": 45,
-                "max": null
-              }
-            ]
-          },
-          "source": {
-            "url": "https://www.allego.eu/de/preisgestaltung/",
-            "method": "scraped"
-          },
-          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
-          "valid_from": "2026-12-30",
-          "valid_from_basis": "observed",
-          "valid_until": null
-        }
-      ]
-    },
-    {
-      "id": "allego-smart",
-      "provider": "allego",
-      "name": "Allego Smart",
+      "id": "greenway-standard",
+      "provider": "greenway",
+      "name": "Energia STANDARD",
       "kind": "registered",
       "scope": "own_network",
       "versions": [
@@ -73,30 +83,42 @@
           "base_fee": null,
           "energy": [
             {
-              "price": 3.2,
+              "price": 1.89,
               "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "over": 50
-              }
+              "current": "AC"
+            },
+            {
+              "price": 2.99,
+              "precision": "exact",
+              "current": "DC"
             }
           ],
           "blocking_fee": {
-            "status": "possible",
+            "status": "applies",
             "rules": [
               {
+                "current": "AC",
+                "per_minute": 0.4,
+                "after_minutes": 600,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "21:00"
+                }
+              },
+              {
                 "current": "DC",
-                "per_minute": 1.095,
-                "after_minutes": 45,
+                "per_minute": 0.4,
+                "after_minutes": 60,
                 "max": null
               }
             ]
           },
           "source": {
-            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "url": "https://greenwaynetwork.com/pl/cennik/",
             "method": "scraped"
           },
-          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "notes": "Own stations only, partner stations have other prices. Regular price, the page currently also shows a reduced one.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -104,9 +126,121 @@
       ]
     },
     {
-      "id": "allego-adhoc",
-      "provider": "allego",
-      "name": "Direkt laden & bezahlen",
+      "id": "greenway-plus",
+      "provider": "greenway",
+      "name": "Energia PLUS",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 29.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 1.75,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 2.4,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.4,
+                "after_minutes": 600,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "21:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.4,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://greenwaynetwork.com/pl/cennik/",
+            "method": "scraped"
+          },
+          "notes": "Own stations only, partner stations have other prices. Regular price, the page currently also shows a reduced one.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "greenway-max",
+      "provider": "greenway",
+      "name": "Energia MAX",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 79.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 1.6,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 2.1,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.4,
+                "after_minutes": 600,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "21:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.4,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://greenwaynetwork.com/pl/cennik/",
+            "method": "scraped"
+          },
+          "notes": "Own stations only, partner stations have other prices. Regular price, the page currently also shows a reduced one.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "lidl-adhoc",
+      "provider": "lidl",
+      "name": "Bez abonamentu",
       "kind": "adhoc",
       "scope": "own_network",
       "versions": [
@@ -114,30 +248,1087 @@
           "base_fee": null,
           "energy": [
             {
-              "price": 3.39,
+              "price": 1.85,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 2.4,
               "precision": "exact",
               "current": "DC",
               "power_kw": {
-                "over": 50
+                "at_least": 50,
+                "below": 150
               }
             }
           ],
           "blocking_fee": {
-            "status": "possible",
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://stacjeladowaniapojazdow.pl/cennik/lidl",
+            "method": "third_party"
+          },
+          "notes": "Median of the prices without subscription that the operator reported to the public register EIPA. A few stations differ.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "orlen-standard",
+      "provider": "orlen",
+      "name": "Cennik ORLEN Charge",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 1.95,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 2.69,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
             "rules": [
               {
+                "current": "AC",
+                "per_minute": 0.4,
+                "after_minutes": 720,
+                "max": null
+              },
+              {
                 "current": "DC",
-                "per_minute": 1.095,
-                "after_minutes": 45,
+                "per_minute": 0.4,
+                "after_minutes": 60,
                 "max": null
               }
             ]
           },
           "source": {
-            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "url": "https://orlencharge.pl/cennik/",
             "method": "scraped"
           },
-          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "notes": "Regular price in the ORLEN VITAY app, without temporary promotions.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "kaufland-adhoc",
+      "provider": "kaufland",
+      "name": "Stawki cenowe",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 1.85,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 2.4,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://sklep.kaufland.pl/uslugi/stacje-ladowania.html",
+            "method": "scraped"
+          },
+          "notes": "The page states one price and does not distinguish between app and card.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "moya-app",
+      "provider": "moya",
+      "name": "Super MOYA",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 1.99,
+              "price_max": 2.49,
+              "precision": "range",
+              "current": "AC",
+              "time": {
+                "from": "08:00",
+                "to": "22:00"
+              }
+            },
+            {
+              "price": 1.79,
+              "price_max": 1.99,
+              "precision": "range",
+              "current": "AC",
+              "time": {
+                "from": "22:00",
+                "to": "08:00"
+              }
+            },
+            {
+              "price": 1.99,
+              "price_max": 2.09,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 60
+              }
+            },
+            {
+              "price": 2.29,
+              "price_max": 2.49,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "over": 60,
+                "up_to": 120
+              }
+            },
+            {
+              "price": 2.49,
+              "price_max": 2.69,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "over": 120,
+                "up_to": 180
+              }
+            },
+            {
+              "price": 2.49,
+              "price_max": 2.69,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "over": 180,
+                "up_to": 400
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://moya-energia.pl/dla-ciebie/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "moya-adhoc",
+      "provider": "moya",
+      "name": "Terminal płatniczy",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 2.29,
+              "price_max": 2.79,
+              "precision": "range",
+              "current": "AC",
+              "time": {
+                "from": "08:00",
+                "to": "22:00"
+              }
+            },
+            {
+              "price": 2.09,
+              "price_max": 2.29,
+              "precision": "range",
+              "current": "AC",
+              "time": {
+                "from": "22:00",
+                "to": "08:00"
+              }
+            },
+            {
+              "price": 2.29,
+              "price_max": 2.39,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 60
+              }
+            },
+            {
+              "price": 2.59,
+              "price_max": 2.79,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "over": 60,
+                "up_to": 120
+              }
+            },
+            {
+              "price": 2.79,
+              "price_max": 2.99,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "over": 120,
+                "up_to": 180
+              }
+            },
+            {
+              "price": 2.79,
+              "price_max": 2.99,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "over": 180,
+                "up_to": 400
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://moya-energia.pl/dla-ciebie/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "moya-start",
+      "provider": "moya",
+      "name": "Pakiet Start",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 19.9,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 1.74,
+              "price_max": 2.24,
+              "precision": "range",
+              "current": "AC",
+              "time": {
+                "from": "08:00",
+                "to": "22:00"
+              }
+            },
+            {
+              "price": 1.54,
+              "price_max": 1.74,
+              "precision": "range",
+              "current": "AC",
+              "time": {
+                "from": "22:00",
+                "to": "08:00"
+              }
+            },
+            {
+              "price": 1.74,
+              "price_max": 1.84,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 60
+              }
+            },
+            {
+              "price": 2.04,
+              "price_max": 2.24,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "over": 60,
+                "up_to": 120
+              }
+            },
+            {
+              "price": 2.24,
+              "price_max": 2.44,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "over": 120,
+                "up_to": 180
+              }
+            },
+            {
+              "price": 2.24,
+              "price_max": 2.44,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "over": 180,
+                "up_to": 400
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://pakietyev.moya-energia.pl/",
+            "method": "scraped"
+          },
+          "notes": "The base fee is due every 30 days. 25 gr/kWh off the price in the app.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "moya-turbo",
+      "provider": "moya",
+      "name": "Pakiet Turbo",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 59.9,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 1.49,
+              "price_max": 1.99,
+              "precision": "range",
+              "current": "AC",
+              "time": {
+                "from": "08:00",
+                "to": "22:00"
+              }
+            },
+            {
+              "price": 1.29,
+              "price_max": 1.49,
+              "precision": "range",
+              "current": "AC",
+              "time": {
+                "from": "22:00",
+                "to": "08:00"
+              }
+            },
+            {
+              "price": 1.49,
+              "price_max": 1.59,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 60
+              }
+            },
+            {
+              "price": 1.79,
+              "price_max": 1.99,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "over": 60,
+                "up_to": 120
+              }
+            },
+            {
+              "price": 1.99,
+              "price_max": 2.19,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "over": 120,
+                "up_to": 180
+              }
+            },
+            {
+              "price": 1.99,
+              "price_max": 2.19,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "over": 180,
+                "up_to": 400
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://pakietyev.moya-energia.pl/",
+            "method": "scraped"
+          },
+          "notes": "The base fee is due every 30 days. 50 gr/kWh off the price in the app.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "budimex-standard",
+      "provider": "budimex",
+      "name": "Bez abonamentu",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 1.96,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 1.69,
+              "precision": "exact",
+              "current": "AC",
+              "time": {
+                "from": "22:00",
+                "to": "07:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "price": 2.35,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 60
+              }
+            },
+            {
+              "price": 2.08,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 60
+              },
+              "time": {
+                "from": "22:00",
+                "to": "07:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "price": 2.45,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 60,
+                "up_to": 150
+              }
+            },
+            {
+              "price": 2.18,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 60,
+                "up_to": 150
+              },
+              "time": {
+                "from": "22:00",
+                "to": "07:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "price": 2.66,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 150
+              }
+            },
+            {
+              "price": 2.39,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 150
+              },
+              "time": {
+                "from": "22:00",
+                "to": "07:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.2583,
+                "after_minutes": 60,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "22:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.2583,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://budimexmobility.pl/noca-ladujesz-taniej/",
+            "method": "scraped"
+          },
+          "notes": "Some stations are cheaper, from 1,56 zł/kWh (AC) and 1,80 zł/kWh (DC). Blocking fee stated as 15,50 zł per hour.",
+          "valid_from": "2026-11-16",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "tauron-tanie-ladowanie",
+      "provider": "tauron",
+      "name": "Tanie Ładowanie",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 79.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 1.89,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 2.19,
+              "precision": "exact",
+              "current": "DC"
+            },
+            {
+              "price": 0.79,
+              "precision": "exact",
+              "current": "AC",
+              "time": {
+                "from": "12:00",
+                "to": "14:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "price": 0.99,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "12:00",
+                "to": "14:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "AC",
+              "time": {
+                "from": "12:00",
+                "to": "14:00",
+                "days": [
+                  6,
+                  7
+                ]
+              }
+            },
+            {
+              "price": 0.79,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "12:00",
+                "to": "14:00",
+                "days": [
+                  6,
+                  7
+                ]
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.tauron.pl/dla-domu/elektromobilnosc/tanie-ladowanie",
+            "method": "scraped"
+          },
+          "notes": "Requires a written contract. The weekend prices also apply on public holidays. Without this subscription, prices are dynamic and only shown in the app.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": "2027-03-31"
+        },
+        {
+          "base_fee": {
+            "amount": 79.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 1.71,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 2.11,
+              "precision": "exact",
+              "current": "DC"
+            },
+            {
+              "price": 0.79,
+              "precision": "exact",
+              "current": "AC",
+              "time": {
+                "from": "10:00",
+                "to": "16:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "price": 0.99,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "10:00",
+                "to": "16:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "AC",
+              "time": {
+                "from": "10:00",
+                "to": "16:00",
+                "days": [
+                  6,
+                  7
+                ]
+              }
+            },
+            {
+              "price": 0.79,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "10:00",
+                "to": "16:00",
+                "days": [
+                  6,
+                  7
+                ]
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.tauron.pl/dla-domu/elektromobilnosc/tanie-ladowanie",
+            "method": "scraped"
+          },
+          "notes": "Requires a written contract. The weekend prices also apply on public holidays. Without this subscription, prices are dynamic and only shown in the app.",
+          "valid_from": "2027-04-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eleport-app",
+      "provider": "eleport",
+      "name": "Eleport App",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 2.29,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 2.79,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://eleport.com/pl/ladowanie/",
+            "method": "scraped"
+          },
+          "notes": "The page does not state a price without registration. DC is cheaper at 3 locations.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "chargeeuropa-adhoc",
+      "provider": "chargeeuropa",
+      "name": "Bez abonamentu",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 1.75,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 2.3,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 50,
+                "below": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://stacjeladowaniapojazdow.pl/cennik/charge-polska",
+            "method": "third_party"
+          },
+          "notes": "Median of the prices without subscription that the operator reported to the public register EIPA. A few stations differ.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "enefit-app",
+      "provider": "enefit",
+      "name": "Enefit Charge Polska",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 1.98,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 2.37,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 100
+              }
+            },
+            {
+              "price": 2.69,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1667,
+                "after_minutes": 300,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "up_to": 100
+                },
+                "per_minute": 0.3333,
+                "after_minutes": 30,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "over": 100
+                },
+                "per_minute": 0.3333,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.enefit.pl/pl/ladowanie-samochodow-elektrycznych/laduj-sie-z-enefit",
+            "method": "scraped"
+          },
+          "notes": "Some stations are cheaper. The free minutes of the blocking fee start when charging ends, the fee is stated per hour.",
+          "valid_from": "2026-11-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "enefit-adhoc",
+      "provider": "enefit",
+      "name": "Ad hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 2.38,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 2.84,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 100
+              }
+            },
+            {
+              "price": 3.23,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1667,
+                "after_minutes": 300,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "up_to": 100
+                },
+                "per_minute": 0.3333,
+                "after_minutes": 30,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "over": 100
+                },
+                "per_minute": 0.3333,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.enefit.pl/pl/ladowanie-samochodow-elektrycznych/laduj-sie-z-enefit",
+            "method": "scraped"
+          },
+          "notes": "20 % on top of the price in the app, rounded. Some stations are cheaper. The free minutes of the blocking fee start when charging ends, the fee is stated per hour.",
+          "valid_from": "2026-11-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "polenergia-app",
+      "provider": "polenergia",
+      "name": "Zarejestrowany użytkownik",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 1.92,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 2.62,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 90,
+                "up_to": 400
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://polenergia-emobility.pl/siec-ogolnodostepnych-stacji-ladowania/",
+            "method": "scraped"
+          },
+          "notes": "DC costs 2,82 zł/kWh along the A2 motorway (Autostrada Wielkopolska).",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "polenergia-adhoc",
+      "provider": "polenergia",
+      "name": "Ładowanie bez rejestracji",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 2.25,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 3.09,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 90,
+                "up_to": 400
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://polenergia-emobility.pl/siec-ogolnodostepnych-stacji-ladowania/",
+            "method": "scraped"
+          },
+          "notes": "The page does not say whether the separate price along the A2 motorway also applies without registration.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -390,6 +1581,133 @@
             "url": "https://www.ionity.eu/de/abonnements",
             "method": "scraped"
           },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "allego-plus",
+      "provider": "allego",
+      "name": "Allego Plus",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.99,
+            "per": "month",
+            "currency": "EUR"
+          },
+          "energy": [
+            {
+              "price": 2.4,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 1.095,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "method": "scraped"
+          },
+          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "allego-smart",
+      "provider": "allego",
+      "name": "Allego Smart",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 3.2,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 1.095,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "method": "scraped"
+          },
+          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "allego-adhoc",
+      "provider": "allego",
+      "name": "Direkt laden & bezahlen",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 3.39,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 1.095,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "method": "scraped"
+          },
+          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
