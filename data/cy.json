@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "country": "CY",
+  "currency": "EUR",
+  "vat_included": true,
+  "timezone": "Asia/Nicosia",
+  "providers": [
+    {
+      "id": "eac",
+      "name": "EAC e-charge",
+      "url": "https://www.eac.com.cy/en/non-regulated-activities/e-charge/"
+    }
+  ],
+  "tariffs": [
+    {
+      "id": "eac-registered",
+      "provider": "eac",
+      "name": "e-charge",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.42,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.eac.com.cy/en/non-regulated-activities/e-charge/",
+            "method": "scraped"
+          },
+          "notes": "According to the page, the prices apply since November 2022. Charging is started and paid in the e-charge app, with or without an account.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eac-adhoc",
+      "provider": "eac",
+      "name": "e-charge without enrolment",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.42,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.eac.com.cy/en/non-regulated-activities/e-charge/",
+            "method": "scraped"
+          },
+          "notes": "According to the page, the prices apply since November 2022. Charging is started and paid in the e-charge app, with or without an account.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    }
+  ]
+}

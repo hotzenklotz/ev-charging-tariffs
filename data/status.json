@@ -1184,5 +1184,14 @@
         "last_success": "2026-12-30"
       }
     }
+  },
+  "cy": {
+    "checked_on": "2026-12-30",
+    "providers": {
+      "eac": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      }
+    }
   }
 }
