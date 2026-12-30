@@ -1,0 +1,14 @@
+{
+ "children": [
+  {
+   "model": {
+    "title": "Cenník nabíjania Shell Recharge"
+   }
+  },
+  {
+   "model": {
+    "text": "<table border=\"1\" cellspacing=\"0\" cellpadding=\"0\">\n<tbody><tr><th><p>Lokalita Shell Recharge</p>\n</th>\n<th><p>Výkon nabíjacích stojanov v kW až</p>\n</th>\n<th><p>Cena za kWh vrátane DPH</p>\n</th>\n</tr><tr><td>Čerpacia stanica Shell - Poprad</td>\n<td>320</td>\n<td>0,63 €</td>\n</tr><tr><td>Čerpacia stanica Shell - Bidovce</td>\n<td>320</td>\n<td>0,63 €</td>\n</tr><tr><td><p>Čerpacia stanica Shell – Beladice (R1)</p>\n</td>\n<td><p>180</p>\n</td>\n<td><p>0,63 €</p>\n</td>\n</tr><tr><td>Čerpacia stanica - Ružomberok Bystrická cesta</td>\n<td>320</td>\n<td>0,63 €</td>\n</tr></tbody></table>\n"
+   }
+  }
+ ]
+}
