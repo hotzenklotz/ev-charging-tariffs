@@ -1126,5 +1126,63 @@
         "last_success": "2026-12-30"
       }
     }
+  },
+  "ee": {
+    "checked_on": "2026-12-30",
+    "providers": {
+      "ionity": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "allego": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      }
+    }
+  },
+  "hr": {
+    "checked_on": "2026-12-30",
+    "providers": {
+      "ionity": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      }
+    }
+  },
+  "ie": {
+    "checked_on": "2026-12-30",
+    "providers": {
+      "ionity": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      }
+    }
+  },
+  "lt": {
+    "checked_on": "2026-12-30",
+    "providers": {
+      "ionity": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      }
+    }
+  },
+  "lv": {
+    "checked_on": "2026-12-30",
+    "providers": {
+      "ionity": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      }
+    }
+  },
+  "si": {
+    "checked_on": "2026-12-30",
+    "providers": {
+      "ionity": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      }
+    }
   }
 }

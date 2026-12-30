@@ -29,7 +29,17 @@
         "NO",
         "PT",
         "SE",
-        "SK"
+        "SK",
+        "BG",
+        "CY",
+        "EE",
+        "HR",
+        "IE",
+        "LT",
+        "LV",
+        "MT",
+        "RO",
+        "SI"
       ]
     },
     "currency": {
@@ -44,6 +54,7 @@
         "HUF",
         "ISK",
         "NOK",
+        "RON",
         "SEK"
       ]
     },
@@ -74,7 +85,17 @@
         "Europe/Oslo",
         "Europe/Lisbon",
         "Europe/Stockholm",
-        "Europe/Bratislava"
+        "Europe/Bratislava",
+        "Europe/Sofia",
+        "Asia/Nicosia",
+        "Europe/Tallinn",
+        "Europe/Zagreb",
+        "Europe/Dublin",
+        "Europe/Vilnius",
+        "Europe/Riga",
+        "Europe/Malta",
+        "Europe/Bucharest",
+        "Europe/Ljubljana"
       ]
     },
     "providers": {
@@ -186,6 +207,7 @@
                             "HUF",
                             "ISK",
                             "NOK",
+                            "RON",
                             "SEK"
                           ]
                         }

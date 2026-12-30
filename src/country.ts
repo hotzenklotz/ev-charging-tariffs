@@ -24,6 +24,16 @@ export const COUNTRIES = {
   pt: { german_name: "Portugal", currency: "EUR", timezone: "Europe/Lisbon" },
   se: { german_name: "Schweden", currency: "SEK", timezone: "Europe/Stockholm" },
   sk: { german_name: "Slowakei", currency: "EUR", timezone: "Europe/Bratislava" },
+  bg: { german_name: "Bulgarien", currency: "EUR", timezone: "Europe/Sofia" },
+  cy: { german_name: "Zypern", currency: "EUR", timezone: "Asia/Nicosia" },
+  ee: { german_name: "Estland", currency: "EUR", timezone: "Europe/Tallinn" },
+  hr: { german_name: "Kroatien", currency: "EUR", timezone: "Europe/Zagreb" },
+  ie: { german_name: "Irland", currency: "EUR", timezone: "Europe/Dublin" },
+  lt: { german_name: "Litauen", currency: "EUR", timezone: "Europe/Vilnius" },
+  lv: { german_name: "Lettland", currency: "EUR", timezone: "Europe/Riga" },
+  mt: { german_name: "Malta", currency: "EUR", timezone: "Europe/Malta" },
+  ro: { german_name: "Rumänien", currency: "RON", timezone: "Europe/Bucharest" },
+  si: { german_name: "Slowenien", currency: "EUR", timezone: "Europe/Ljubljana" },
 } as const;
 
 export type Country = keyof typeof COUNTRIES;
@@ -40,6 +50,7 @@ export const CURRENCIES = {
   HUF: { scale: 390, major: ["HUF", "Ft"], minor: [] },
   ISK: { scale: 145, major: ["ISK", "kr.", "kr"], minor: [] },
   NOK: { scale: 11.5, major: ["NOK", "kr.", "kr"], minor: ["øre"] },
+  RON: { scale: 5.1, major: ["RON", "lei", "Lei"], minor: ["bani"] },
   SEK: { scale: 11, major: ["SEK", "kr.", "kr"], minor: ["öre"] },
 } as const;
 

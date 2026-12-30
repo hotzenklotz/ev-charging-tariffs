@@ -128,6 +128,7 @@ test("parseAmount rejects ambiguous input", () => {
   assert.equal(parseAmount("1 219,50 CZK", "CZK"), 1219.5);
   assert.equal(parseAmount("DKK44,99", "DKK"), 44.99);
   assert.equal(parseAmount("83p/kWh", "GBP"), 0.83);
+  assert.equal(parseAmount("2,79 lei/kWh", "RON"), 2.79);
   assert.equal(parseAmount("1.190 kr.", "ISK"), 1190);
   assert.equal(parseAmount("265.00 HUF/kWh", "HUF"), 265);
   assert.equal(parseAmount("1.095 PLN", "PLN"), 1.095);
