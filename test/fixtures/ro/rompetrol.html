@@ -1,0 +1,228 @@
+<body>
+Prețuri simple și transparente
+</p>
+<p>
+Tarife competitive fără taxe ascunse. Plătești doar pentru ceea ce folosești.
+</p>
+</div>
+<div>
+<button id="toggle-neinregistrat">Neînregistrat</button>
+<button id="toggle-inregistrat">Înregistrat</button>
+</div>
+<div id="prices-wrapper">
+</div>
+<div>
+</div>
+<div>
+</div>
+</div>
+</div>
+<div>
+<p>
+Întrebări frecvente
+</p>
+<p>
+Obține răspunsuri la întrebările comune despre serviciul nostru de încărcare vehicule electrice.
+</p>
+<div id="expanderList">
+<p data-toggle="collapse" href="#expander1" role="button">
+<span>1. Trebuie să fiu înregistrat în aplicație pentru a folosi serviciul? </span>
+</p>
+<div id="expander1" data-parent="#expanderList">
+<div>
+Nu neapărat. Serviciul poate fi folosit și ca utilizator neinregistrat, prin portalul de
+plată (cod QR afisat la statia de incarcare) sau direct prin POS. Totuși, utilizatorii
+înregistrați au acces la funcționalități suplimentare, cum ar fi istoricul tranzacțiilor,
+opțiunea de plată automată si multe altele.
+</div>
+</div>
+<p data-toggle="collapse" href="#expander2" role="button">
+<span>2. Cum se calculează prețul încărcării? </span>
+</p>
+<div id="expander2" data-parent="#expanderList">
+<div>
+Prețul se calculează pe baza energiei incarcate si raportat la tipul incarcare (curent
+continuu rapid sau ultra-rapid – DC sau curent alternativ- AC). Tarifele actualizate
+sunt afișate în aplicația mobilă și pe site-ul www.rompetrol.ro/ev-charge.
+</div>
+</div>
+<p data-toggle="collapse" href="#expander3" role="button">
+<span>3. Ce metode de plată sunt acceptate?</span>
+</p>
+<div id="expander3" data-parent="#expanderList">
+<div>
+Plata se poate face prin card bancar înregistrat în aplicație, prin portalul de plată
+(cod QR) sau direct la stație prin terminal POS in funtie de dotarile statiei de
+incarcare.
+</div>
+</div>
+<p data-toggle="collapse" href="#expander4" role="button">
+<span>4. Pot solicita
+<script>
+const data = {
+ neinregistrat: [{
+   label:"Autostradă",
+   label_color:"#D83040",
+   title: "Încărcare standard",
+   info: "22kW AC",
+   price: "2.19",
+   bullets: [{
+     icon: "https://www.rompetrol.ro/upload/photos/vector_12_6405.png",
+     text: "Perfect pentru încărcarea zilnică"
+    },
+    {
+     icon: "https://www.rompetrol.ro/upload/photos/vector_12_6405.png",
+     text: "Disponibil 24/7"
+    },
+    {
+     icon: "https://www.rompetrol.ro/upload/photos/vector_12_6405.png",
+     text: "Conector Type 2"
+    },
+   ]
+  },
+  {
+   label:"Autostradă",
+   label_color:"#D83040",
+   title: "Încărcare rapidă",
+   info: "Până la 300kW DC",
+   price: "2.99",
+   bullets: [{
+     icon: "https://www.rompetrol.ro/upload/photos/frame_17_6429.png",
+     text: "Perfect pentru încărcarea zilnică"
+    },
+    {
+     icon: "https://www.rompetrol.ro/upload/photos/frame_17_6429.png",
+     text: "Disponibil 24/7"
+    },
+    {
+     icon: "https://www.rompetrol.ro/upload/photos/frame_17_6429.png",
+     text: "Conector CCS2 și CHAdeMo"
+    },
+   ]
+  },
+  {
+   label:"În afara autostrăzii",
+   label_color:"#FF9901",
+   title: "Încărcare standard",
+   info: "22kW DC",
+   price: "2.19",
+   bullets: [{
+     icon: "https://www.rompetrol.ro/upload/photos/vector_12_6405.png",
+     text: "Perfect pentru încărcarea zilnică"
+    },
+    {
+     icon: "https://www.rompetrol.ro/upload/photos/vector_12_6405.png",
+     text: "Disponibil 24/7"
+    },
+    {
+     icon: "https://www.rompetrol.ro/upload/photos/vector_12_6405.png",
+     text: "Conector Type 2"
+    },
+   ]
+  },
+  {
+   label:"În afara autostrăzii",
+   label_color:"#FF9901",
+   title: "Încărcare rapidă",
+   info: "Până la 150kW DC",
+   price: "2.69",
+   bullets: [{
+     icon: "https://www.rompetrol.ro/upload/photos/frame_17_6429.png",
+     text: "Perfect pentru încărcarea zilnică"
+    },
+    {
+     icon:"https://www.rompetrol.ro/upload/photos/frame_17_6429.png",
+     text: "Disponibil 24/7"
+    },
+    {
+     icon: "https://www.rompetrol.ro/upload/photos/frame_17_6429.png",
+     text: "Conector CCS2 și CHAdeMo"
+    },
+   ]
+  }
+ ],
+ inregistrat: [{
+   label:"Autostradă",
+   label_color:"#D83040",
+   title: "Încărcare standard",
+   info: "22kW AC",
+   price: "1.99",
+   bullets: [{
+     icon: "https://www.rompetrol.ro/upload/photos/vector_12_6405.png",
+     text: "Perfect pentru încărcarea zilnică"
+    },
+    {
+     icon: "https://www.rompetrol.ro/upload/photos/vector_12_6405.png",
+     text: "Disponibil 24/7"
+    },
+    {
+     icon: "https://www.rompetrol.ro/upload/photos/vector_12_6405.png",
+     text: "Conector Type 2"
+    },
+   ]
+  },
+  {
+   label:"Autostradă",
+   label_color:"#D83040",
+   title: "Încărcare rapidă",
+   info: "Până la 300kW DC",
+   price: "2.79",
+   bullets: [{
+     icon: "https://www.rompetrol.ro/upload/photos/frame_17_6429.png",
+     text: "Perfect pentru încărcarea zilnică"
+    },
+    {
+     icon: "https://www.rompetrol.ro/upload/photos/frame_17_6429.png",
+     text: "Disponibil 24/7"
+    },
+    {
+     icon: "https://www.rompetrol.ro/upload/photos/frame_17_6429.png",
+     text: "Conector CCS2 și CHAdeMo"
+    },
+   ]
+  },
+  {
+   label:"În afara autostrăzii",
+   label_color:"#FF9901",
+   title: "Încărcare standard",
+   info: "22kW DC",
+   price: "1.99",
+   bullets: [{
+     icon: "https://www.rompetrol.ro/upload/photos/vector_12_6405.png",
+     text: "Perfect pentru încărcarea zilnică"
+    },
+    {
+     icon: "https://www.rompetrol.ro/upload/photos/vector_12_6405.png",
+     text: "Disponibil 24/7"
+    },
+    {
+     icon: "https://www.rompetrol.ro/upload/photos/vector_12_6405.png",
+     text: "Conector Type 2"
+    },
+   ]
+  },
+  {
+   label:"În afara autostrăzii",
+   label_color:"#FF9901",
+   title: "Încărcare rapidă",
+   info: "Până la 150kW DC",
+   price: "2.49",
+   bullets: [{
+     icon: "https://www.rompetrol.ro/upload/photos/frame_17_6429.png",
+     text: "Perfect pentru încărcarea zilnică"
+    },
+    {
+     icon: "https://www.rompetrol.ro/upload/photos/frame_17_6429.png",
+     text: "Disponibil 24/7"
+    },
+    {
+     icon: "https://www.rompetrol.ro/upload/photos/frame_17_6429.png",
+     text: "Conector CCS2 și CHAdeMo"
+    },
+   ]
+  }
+ ]
+};
+div.innerHTML = `<p class="main">${card.price} RON<span>/kWh</span></p>`;
+</script>
+</body>
