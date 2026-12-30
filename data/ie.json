@@ -6,12 +6,546 @@
   "timezone": "Europe/Dublin",
   "providers": [
     {
+      "id": "esb",
+      "name": "ESB ecars",
+      "url": "https://esb.ie/what-we-do/ecars/price-plans"
+    },
+    {
+      "id": "ezo",
+      "name": "EZO",
+      "url": "https://ezo.ie/for-drivers/subscriptions/"
+    },
+    {
+      "id": "lidl",
+      "name": "Lidl",
+      "url": "https://www.lidl.ie/c/electric-vehicle-charging-points/s10020571"
+    },
+    {
       "id": "ionity",
       "name": "IONITY",
       "url": "https://www.ionity.eu/de/abonnements"
+    },
+    {
+      "id": "weev",
+      "name": "Weev",
+      "url": "https://weev.ie/our-network/driver-resources/our-tariffs"
+    },
+    {
+      "id": "source",
+      "name": "Source",
+      "url": "https://source-ev.com/ev-drivers/pricing-subscriptions"
+    },
+    {
+      "id": "brite",
+      "name": "Brite",
+      "url": "https://brite.ie/pricing"
     }
   ],
   "tariffs": [
+    {
+      "id": "esb-payg",
+      "provider": "esb",
+      "name": "Pay As You Go",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.7,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 48
+              }
+            },
+            {
+              "price": 0.83,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 49
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 48
+                },
+                "per_minute": 0.5,
+                "after_minutes": 600,
+                "max": 22.5
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "at_least": 49
+                },
+                "per_minute": 0.5,
+                "after_minutes": 45,
+                "max": 22.5
+              }
+            ]
+          },
+          "source": {
+            "url": "https://esb.ie/what-we-do/ecars/price-plans",
+            "method": "scraped"
+          },
+          "valid_from": "2026-11-02",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "esb-charge-lite",
+      "provider": "esb",
+      "name": "Charge Lite",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 4.79,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.65,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 48
+              }
+            },
+            {
+              "price": 0.78,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 49
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 48
+                },
+                "per_minute": 0.5,
+                "after_minutes": 600,
+                "max": 22.5
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "at_least": 49
+                },
+                "per_minute": 0.5,
+                "after_minutes": 45,
+                "max": 22.5
+              }
+            ]
+          },
+          "source": {
+            "url": "https://esb.ie/what-we-do/ecars/price-plans",
+            "method": "scraped"
+          },
+          "valid_from": "2026-11-02",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "esb-charge-smart",
+      "provider": "esb",
+      "name": "Charge Smart",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 6.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.65,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 48
+              },
+              "time": {
+                "from": "07:00",
+                "to": "21:00"
+              }
+            },
+            {
+              "price": 0.52,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 48
+              },
+              "time": {
+                "from": "21:00",
+                "to": "07:00"
+              }
+            },
+            {
+              "price": 0.78,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 49
+              },
+              "time": {
+                "from": "07:00",
+                "to": "21:00"
+              }
+            },
+            {
+              "price": 0.66,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 49
+              },
+              "time": {
+                "from": "21:00",
+                "to": "07:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 48
+                },
+                "per_minute": 0.5,
+                "after_minutes": 600,
+                "max": 22.5
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "at_least": 49
+                },
+                "per_minute": 0.5,
+                "after_minutes": 45,
+                "max": 22.5
+              }
+            ]
+          },
+          "source": {
+            "url": "https://esb.ie/what-we-do/ecars/price-plans",
+            "method": "scraped"
+          },
+          "valid_from": "2026-11-02",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "esb-adhoc",
+      "provider": "esb",
+      "name": "Contactless",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.72,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 48
+              }
+            },
+            {
+              "price": 0.85,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 49
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 48
+                },
+                "per_minute": 0.5,
+                "after_minutes": 600,
+                "max": 22.5
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "at_least": 49
+                },
+                "per_minute": 0.5,
+                "after_minutes": 45,
+                "max": 22.5
+              }
+            ]
+          },
+          "source": {
+            "url": "https://esb.ie/what-we-do/ecars/price-plans",
+            "method": "scraped"
+          },
+          "valid_from": "2026-11-02",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ezo-payg",
+      "provider": "ezo",
+      "name": "PAYG",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.67,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.79,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://ezo.ie/for-drivers/subscriptions/",
+            "method": "scraped"
+          },
+          "notes": "Standard rate, EZO says that costs can vary by location. Connection, access and overstay fees may be added depending on the location, the amounts are not stated.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ezo-everyday",
+      "provider": "ezo",
+      "name": "EZO Everyday",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 4.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.61,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.73,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://ezo.ie/for-drivers/subscriptions/",
+            "method": "scraped"
+          },
+          "notes": "Only at chargers owned by EZO. Connection, access and overstay fees may be added depending on the location, the amounts are not stated.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ezo-miles",
+      "provider": "ezo",
+      "name": "EZO Miles",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.58,
+              "precision": "exact",
+              "current": "AC",
+              "time": {
+                "from": "07:00",
+                "to": "22:00"
+              }
+            },
+            {
+              "price": 0.52,
+              "precision": "exact",
+              "current": "AC",
+              "time": {
+                "from": "22:00",
+                "to": "07:00"
+              }
+            },
+            {
+              "price": 0.7,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "07:00",
+                "to": "22:00"
+              }
+            },
+            {
+              "price": 0.65,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "22:00",
+                "to": "07:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://ezo.ie/for-drivers/subscriptions/",
+            "method": "scraped"
+          },
+          "notes": "Only at chargers owned by EZO. Connection, access and overstay fees may be added depending on the location, the amounts are not stated.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ezo-pro",
+      "provider": "ezo",
+      "name": "EZO Pro",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 19.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "AC",
+              "time": {
+                "from": "07:00",
+                "to": "22:00"
+              }
+            },
+            {
+              "price": 0.5,
+              "precision": "exact",
+              "current": "AC",
+              "time": {
+                "from": "22:00",
+                "to": "07:00"
+              }
+            },
+            {
+              "price": 0.67,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "07:00",
+                "to": "22:00"
+              }
+            },
+            {
+              "price": 0.62,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "22:00",
+                "to": "07:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://ezo.ie/for-drivers/subscriptions/",
+            "method": "scraped"
+          },
+          "notes": "Only at chargers owned by EZO. Connection, access and overstay fees may be added depending on the location, the amounts are not stated.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "lidl-adhoc",
+      "provider": "lidl",
+      "name": "Website / contactless",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.61,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.63,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.lidl.ie/c/electric-vehicle-charging-points/s10020571",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
     {
       "id": "ionity-direct",
       "provider": "ionity",
@@ -260,6 +794,489 @@
           },
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "weev-app",
+      "provider": "weev",
+      "name": "My Weev App",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.71,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "07:00",
+                "to": "22:00"
+              }
+            },
+            {
+              "price": 0.5,
+              "price_max": 0.71,
+              "precision": "range",
+              "current": "DC",
+              "time": {
+                "from": "22:00",
+                "to": "07:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.5,
+                "after_minutes": 65,
+                "max": null,
+                "session_start": {
+                  "from": "07:00",
+                  "to": "22:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.5,
+                "after_minutes": 240,
+                "max": null,
+                "session_start": {
+                  "from": "22:00",
+                  "to": "07:00"
+                }
+              }
+            ]
+          },
+          "source": {
+            "url": "https://weev.ie/our-network/driver-resources/our-tariffs",
+            "method": "scraped"
+          },
+          "notes": "The night rate is only available at participating locations shown in the app, elsewhere the day price applies.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "weev-member",
+      "provider": "weev",
+      "name": "My Weev Member",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 4.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.54,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.65,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "07:00",
+                "to": "22:00"
+              }
+            },
+            {
+              "price": 0.5,
+              "price_max": 0.65,
+              "precision": "range",
+              "current": "DC",
+              "time": {
+                "from": "22:00",
+                "to": "07:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.5,
+                "after_minutes": 65,
+                "max": null,
+                "session_start": {
+                  "from": "07:00",
+                  "to": "22:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.5,
+                "after_minutes": 240,
+                "max": null,
+                "session_start": {
+                  "from": "22:00",
+                  "to": "07:00"
+                }
+              }
+            ]
+          },
+          "source": {
+            "url": "https://weev.ie/our-network/driver-resources/our-tariffs",
+            "method": "scraped"
+          },
+          "notes": "The night rate is only available at participating locations shown in the app, elsewhere the day price applies.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "weev-adhoc",
+      "provider": "weev",
+      "name": "Contactless",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.62,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.74,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.5,
+                "after_minutes": 65,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://weev.ie/our-network/driver-resources/our-tariffs",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "source-adhoc",
+      "provider": "source",
+      "name": "PAYG Contactless",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.73,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://source-ev.com/ev-drivers/pricing-subscriptions",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "source-entry",
+      "provider": "source",
+      "name": "Entry",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.66,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://source-ev.com/ev-drivers/pricing-subscriptions",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "source-premium",
+      "provider": "source",
+      "name": "Premium",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 6.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.61,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "05:00",
+                "to": "00:00"
+              }
+            },
+            {
+              "price": 0.51,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "00:00",
+                "to": "05:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://source-ev.com/ev-drivers/pricing-subscriptions",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "source-taxi",
+      "provider": "source",
+      "name": "Taxi & Private Hire Plan",
+      "kind": "subscription",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "membership",
+        "description": "Licensed taxi and private hire drivers"
+      },
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 4.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.61,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "05:00",
+                "to": "00:00"
+              }
+            },
+            {
+              "price": 0.51,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "00:00",
+                "to": "05:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://source-ev.com/ev-drivers/pricing-subscriptions",
+            "method": "scraped"
+          },
+          "notes": "Promotion: first 3 months free.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "brite-adhoc",
+      "provider": "brite",
+      "name": "Pay as you go",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.72,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "07:00",
+                "to": "00:00"
+              }
+            },
+            {
+              "price": 0.6,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "00:00",
+                "to": "07:00"
+              }
+            },
+            {
+              "price": 0.58,
+              "precision": "exact",
+              "current": "AC",
+              "location": {
+                "id": "brite-ultra-sandy-road",
+                "name": "Brite Ultra Sandy Road"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.33,
+                "after_minutes": 50,
+                "max": null
+              },
+              {
+                "current": "AC",
+                "per_minute": 0.055,
+                "after_minutes": 180,
+                "max": null,
+                "time": {
+                  "from": "10:00",
+                  "to": "18:00"
+                }
+              }
+            ]
+          },
+          "source": {
+            "url": "https://brite.ie/pricing",
+            "method": "scraped"
+          },
+          "notes": "All sites are in Galway. The AC bays only start with the Charge Assist app. The blocking fee for AC is a parking fee.",
+          "valid_from": "2026-12-07",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "brite-member",
+      "provider": "brite",
+      "name": "Brite Membership",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 3.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.66,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "07:00",
+                "to": "00:00"
+              }
+            },
+            {
+              "price": 0.6,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "00:00",
+                "to": "07:00"
+              }
+            },
+            {
+              "price": 0.58,
+              "precision": "exact",
+              "current": "AC",
+              "location": {
+                "id": "brite-ultra-sandy-road",
+                "name": "Brite Ultra Sandy Road"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.33,
+                "after_minutes": 50,
+                "max": null
+              },
+              {
+                "current": "AC",
+                "per_minute": 0.055,
+                "after_minutes": 180,
+                "max": null,
+                "time": {
+                  "from": "10:00",
+                  "to": "18:00"
+                }
+              }
+            ]
+          },
+          "source": {
+            "url": "https://brite.ie/pricing",
+            "method": "scraped"
+          },
+          "notes": "All sites are in Galway. Members pay the normal price and get 6c per kWh back the following month for DC charging by day. The AC bays only start with the Charge Assist app. The blocking fee for AC is a parking fee.",
+          "valid_from": "2026-12-07",
+          "valid_from_basis": "published",
           "valid_until": null
         }
       ]
