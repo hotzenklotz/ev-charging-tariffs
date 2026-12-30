@@ -1,0 +1,25 @@
+{
+  "checked_on": "2026-12-30",
+  "providers": {
+    "enbw": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "tesla": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "ionity": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "aral": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "ewe-go": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    }
+  }
+}

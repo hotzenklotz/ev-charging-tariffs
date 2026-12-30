@@ -1,0 +1,66 @@
+name: Update prices
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency: update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: auto/prices
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck && npm test
+
+      # Build on an open price PR, otherwise the "first observed" date would move every day.
+      - name: Reuse open price PR
+        run: |
+          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            git fetch --depth=1 origin "$BRANCH"
+            git show FETCH_HEAD:data/tariffs.json > data/tariffs.json
+          fi
+
+      - run: npm run update
+
+      - name: Commit status, open PR for prices
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp data/tariffs.json "$RUNNER_TEMP/tariffs.json"
+          git restore data/tariffs.json
+          git add data
+          git diff --cached --quiet || { git commit -m "Status $(date -u +%F)"; git push; }
+
+          cp "$RUNNER_TEMP/tariffs.json" data/tariffs.json
+          if git diff --quiet; then echo "No price change"; exit 0; fi
+          git switch -C "$BRANCH"
+          git commit -am "Price change $(date -u +%F)"
+          git push --force origin "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --head "$BRANCH" --title "Review price change" \
+              --body "Detected automatically. Please compare the diff of data/tariffs.json with the respective source.url."
+          fi
+
+      - name: Open issue on problems
+        run: |
+          problems=$(jq -r '.providers | to_entries[] | select(.value.status != "ok") | "- **\(.key)** (\(.value.status)): \(.value.message)"' data/status.json)
+          [ -n "$problems" ] || exit 0
+          title="Check price source"
+          open=$(gh issue list --state open --limit 200 --json title --jq "map(select(.title == \"$title\")) | length")
+          [ "$open" != 0 ] || gh issue create --title "$title" --body "$problems"

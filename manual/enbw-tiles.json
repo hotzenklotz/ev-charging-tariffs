@@ -1,0 +1,24 @@
+{
+  "valid_from": "2026-12-15",
+  "customer_tile_src": "https://images.ctfassets.net/upmoejz03x66/6HpqmDkrJbrwom83hyd0A7/ab13316d73359a6a79dd5e3b442ef62d/EnBW-Vorteils-Tarif-M-342x600b-202612.svg",
+  "tiles": {
+    "S": {
+      "src": "https://images.ctfassets.net/upmoejz03x66/WeAJqnzkFYLQuCKH6sMki/545fdb607f8cd1c522fd58a7ebe737e5/Ladetarif_S.svg",
+      "price": 0.54,
+      "customer_price": 0.48,
+      "monthly_fee": 0
+    },
+    "M": {
+      "src": "https://images.ctfassets.net/upmoejz03x66/5Sqfiy27jLmzFDkdhB8CTM/0060110550c534889b3c96e15e0a95fe/Ladetarif_M.svg",
+      "price": 0.44,
+      "customer_price": 0.39,
+      "monthly_fee": 5.99
+    },
+    "L": {
+      "src": "https://images.ctfassets.net/upmoejz03x66/7uo8cYf2pXdV8h95O6J1qZ/8670e8f5942aa93a1a83e89a270eb308/Ladetarif_L__3_.svg",
+      "price": 0.37,
+      "customer_price": 0.33,
+      "monthly_fee": 11.99
+    }
+  }
+}

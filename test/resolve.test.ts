@@ -1,0 +1,49 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { inWindow, priceAt } from "../src/resolve.ts";
+import { Dataset, type EnergyPrice, type Tariff } from "../src/schema.ts";
+import { parseAral } from "../src/providers/aral.ts";
+import { mergeTariff } from "../src/merge.ts";
+
+test("location and overnight time windows in Berlin time", () => {
+  const md = "magdeburg-rothensee";
+  const rule = (price: number, from: string, to: string): EnergyPrice =>
+    ({ price, precision: "exact", location: { id: md, name: "Magdeburg" }, time: { from, to } });
+  const t: Tariff = {
+    id: "x", provider: "x", name: "X", kind: "registered",
+    versions: [{
+      valid_from: "2026-12-30", valid_from_basis: "observed", valid_until: null, base_fee: null,
+      energy: [rule(0.2, "23:00", "09:00"), rule(0.36, "09:00", "23:00")],
+      blocking_fee: { status: "unknown" }, source: { url: "https://example.com", method: "manual" },
+    }],
+  };
+  const price = (at: string, locationId?: string) =>
+    priceAt(t, { at: new Date(at), current: "DC", kw: 150, ...(locationId ? { locationId } : {}) })?.price;
+  assert.equal(price("2027-01-10T22:59:00+01:00", md), 0.36);
+  assert.equal(price("2027-01-10T23:00:00+01:00", md), 0.2);
+  assert.equal(price("2027-01-11T08:59:00+01:00", md), 0.2);
+  assert.equal(price("2027-01-11T09:00:00+01:00", md), 0.36);
+  assert.equal(price("2027-07-10T21:00:00Z", md), 0.2); // daylight saving time: 23:00 in Berlin
+  assert.equal(price("2027-01-10T12:00:00+01:00"), undefined); // no location: no price instead of a guess
+});
+
+test("Aral: power and effective date", () => {
+  const html = readFileSync(new URL("./fixtures/aral.html", import.meta.url), "utf8");
+  const t = mergeTariff(undefined, parseAral(html).find((p) => p.id === "aral-klassik")!, "2026-12-30");
+  const price = (at: string, current: "AC" | "DC", kw: number) => priceAt(t, { at: new Date(at), current, kw })?.price;
+  assert.equal(price("2026-12-31T23:59:00+01:00", "DC", 50), 0.52);
+  assert.equal(price("2026-12-31T23:59:00+01:00", "DC", 150), 0.62);
+  assert.equal(price("2027-01-01T00:00:00+01:00", "DC", 150), 0.59);
+  assert.equal(price("2027-01-01T00:00:00+01:00", "AC", 11), 0.44);
+});
+
+test("weekday refers to the start of the window", () => {
+  const friday = { from: "22:00", to: "06:00", days: [5] };
+  assert.equal(inWindow(new Date("2027-01-02T05:00:00+01:00"), friday), true); // early Saturday
+  assert.equal(inWindow(new Date("2027-01-01T05:00:00+01:00"), friday), false); // early Friday
+});
+
+test("committed data matches the schema", () => {
+  Dataset.parse(JSON.parse(readFileSync(new URL("../data/tariffs.json", import.meta.url), "utf8")));
+});
