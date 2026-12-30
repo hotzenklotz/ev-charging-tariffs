@@ -30,9 +30,8 @@
       "last_success": "2026-12-30"
     },
     "lidl": {
-      "status": "error",
-      "last_success": "2026-12-30",
-      "message": "fetch failed (Headers Overflow Error)"
+      "status": "ok",
+      "last_success": "2026-12-30"
     },
     "eon": {
       "status": "ok",
