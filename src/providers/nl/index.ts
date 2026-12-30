@@ -3,8 +3,14 @@ import { electra } from "../../operators/electra.ts";
 import { fastned } from "../../operators/fastned.ts";
 import { ionity } from "../../operators/ionity.ts";
 import type { Provider } from "../../util.ts";
+import { lidl } from "./lidl.ts";
+import { qwello } from "./qwello.ts";
+import { shell } from "./shell.ts";
+import { totalenergies } from "./totalenergies.ts";
+import { vattenfall } from "./vattenfall.ts";
+import { velian } from "./velian.ts";
 
 /** Large operators first */
 export const providers: Provider[] = [
-  allego("nl"), electra("nl"), fastned("nl"), ionity("nl"),
+  vattenfall, totalenergies, allego("nl"), fastned("nl"), shell, qwello, velian, ionity("nl"), lidl, electra("nl"),
 ];
