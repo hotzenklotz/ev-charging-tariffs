@@ -16,19 +16,9 @@
       "url": "https://www.shell.ch/de_ch/laden/ladetarife-fuer-ihr-elektroauto.html"
     },
     {
-      "id": "tesla",
-      "name": "Tesla Supercharger",
-      "url": "https://pv-strom.ch/e-auto-laden-schweiz"
-    },
-    {
       "id": "migrol",
       "name": "M-Charge (Migros, Migrol)",
       "url": "https://www.migrol.ch/de/rund-ums-fahrzeug/e-ladestationen/oeffentliche-ladestationen/"
-    },
-    {
-      "id": "agrola",
-      "name": "AGROLA",
-      "url": "https://pv-strom.ch/e-auto-laden-schweiz"
     },
     {
       "id": "ionity",
@@ -416,71 +406,6 @@
       ]
     },
     {
-      "id": "tesla-app",
-      "provider": "tesla",
-      "name": "Supercharger without membership",
-      "kind": "registered",
-      "scope": "own_network",
-      "versions": [
-        {
-          "base_fee": null,
-          "energy": [
-            {
-              "price": 0.4,
-              "price_max": 1.05,
-              "precision": "range",
-              "current": "DC"
-            }
-          ],
-          "blocking_fee": {
-            "status": "unknown"
-          },
-          "source": {
-            "url": "https://pv-strom.ch/e-auto-laden-schweiz",
-            "method": "third_party"
-          },
-          "notes": "Approximate range over all locations and times of day, the Tesla app is authoritative. An idle fee may be charged after the end of the charging session.",
-          "valid_from": "2026-12-30",
-          "valid_from_basis": "observed",
-          "valid_until": null
-        }
-      ]
-    },
-    {
-      "id": "tesla-membership",
-      "provider": "tesla",
-      "name": "Supercharging membership",
-      "kind": "subscription",
-      "scope": "own_network",
-      "versions": [
-        {
-          "base_fee": {
-            "amount": 13.99,
-            "per": "month"
-          },
-          "energy": [
-            {
-              "price": 0.29,
-              "price_max": 0.69,
-              "precision": "range",
-              "current": "DC"
-            }
-          ],
-          "blocking_fee": {
-            "status": "unknown"
-          },
-          "source": {
-            "url": "https://pv-strom.ch/e-auto-laden-schweiz",
-            "method": "third_party"
-          },
-          "notes": "Approximate range over all locations and times of day, the Tesla app is authoritative. An idle fee may be charged after the end of the charging session.",
-          "valid_from": "2026-12-30",
-          "valid_from_basis": "observed",
-          "valid_until": null
-        }
-      ]
-    },
-    {
       "id": "migrol-adhoc",
       "provider": "migrol",
       "name": "M-Charge ohne Konto",
@@ -586,45 +511,6 @@
             "method": "scraped"
           },
           "notes": "Migros and Migrol locations. The page writes \"< 22 kW\" etc., read as \"up to\". The rated power of the station counts.",
-          "valid_from": "2026-12-30",
-          "valid_from_basis": "observed",
-          "valid_until": null
-        }
-      ]
-    },
-    {
-      "id": "agrola-app",
-      "provider": "agrola",
-      "name": "AGROLA app",
-      "kind": "registered",
-      "scope": "own_network",
-      "versions": [
-        {
-          "base_fee": null,
-          "energy": [
-            {
-              "price": 0.5,
-              "price_max": 0.65,
-              "precision": "range",
-              "current": "DC"
-            }
-          ],
-          "blocking_fee": {
-            "status": "possible",
-            "rules": [
-              {
-                "current": "DC",
-                "per_minute": 0.15,
-                "after_minutes": 90,
-                "max": null
-              }
-            ]
-          },
-          "source": {
-            "url": "https://pv-strom.ch/e-auto-laden-schweiz",
-            "method": "third_party"
-          },
-          "notes": "The upper price applies at most locations, only a few are cheaper. Fast charging from 50 kW.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null

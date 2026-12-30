@@ -283,19 +283,9 @@
         "status": "ok",
         "last_success": "2026-12-30"
       },
-      "tesla": {
-        "status": "error",
-        "last_success": "2026-12-30",
-        "message": "HTTP 403 for https://pv-strom.ch/e-auto-laden-schweiz"
-      },
       "migrol": {
         "status": "ok",
         "last_success": "2026-12-30"
-      },
-      "agrola": {
-        "status": "error",
-        "last_success": "2026-12-30",
-        "message": "HTTP 403 for https://pv-strom.ch/e-auto-laden-schweiz"
       },
       "ionity": {
         "status": "ok",

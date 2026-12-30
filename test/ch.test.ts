@@ -3,11 +3,9 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { parseIwb } from "../src/providers/ch/iwb.ts";
 import { parseJoya } from "../src/providers/ch/joya.ts";
-import { parseAgrola, parseTesla } from "../src/providers/ch/pv-strom.ts";
 import { parseAmag, parseLidl, parseMigrol, parseSocar } from "../src/providers/ch/retail.ts";
 import { parseShell } from "../src/providers/ch/shell.ts";
 import type { ParsedTariff } from "../src/schema.ts";
-import { NeedsReview } from "../src/util.ts";
 
 // Page excerpts from 2026-12-30
 const file = (name: string) => readFileSync(new URL(`./fixtures/ch/${name}`, import.meta.url), "utf8");
@@ -84,19 +82,4 @@ test("IWB: prices and blocking fees by power", () => {
   ] });
   assert.throws(() => parseIwb(html.replace("AC 48 Rp. Keine", "AC 48 Rp. Nach 240 Minuten: 5 Rp. pro Minute")), /prices/);
   assert.throws(() => parseIwb(html.replace("inklusive MwSt.", "exklusive MwSt.")), /conditions/);
-});
-
-test("pv-strom.ch: Tesla and AGROLA, outdated overview needs review", () => {
-  const html = file("pv-strom.html");
-  const t = parseTesla(html, "2026-12-30");
-  assert.deepEqual(prices(t), { "tesla-app": [0.4], "tesla-membership": [0.29] });
-  assert.deepEqual(t.flatMap(maxima), [1.05, 0.69]);
-  assert.deepEqual(t[1]!.versions[0]!.base_fee, { amount: 13.99, per: "month" });
-  const agrola = parseAgrola(html, "2026-12-30")[0]!.versions[0]!;
-  assert.deepEqual(agrola.energy, [{ price: 0.5, price_max: 0.65, precision: "range", current: "DC" }]);
-  assert.partialDeepStrictEqual(agrola.blocking_fee, { rules: [{ per_minute: 0.15, after_minutes: 90 }] });
-  assert.throws(() => parseTesla(html, "2027-03-15"), NeedsReview);
-  assert.throws(() => parseAgrola(html, "2027-03-15"), NeedsReview);
-  assert.throws(() => parseTesla(html.replace("Ohne Mitgliedschaft ca.", "Ohne Mitgliedschaft"), "2026-12-30"), /Tesla/);
-  assert.throws(() => parseAgrola(html.replace("Agrola-App meist", "Agrola-App"), "2026-12-30"), /AGROLA/);
 });
