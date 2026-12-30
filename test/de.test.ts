@@ -109,7 +109,7 @@ test("Shell: own stations only, transaction fee only for Basic", () => {
 
 test("ALDI SÜD: prices from the script", () => {
   assert.equal(scriptUrl('<script src="main-CX32SJ2X.js" type="module">'), "https://www.e-ladestation.aldi-sued.de/main-CX32SJ2X.js");
-  const js = readFileSync(new URL("./fixtures/de/aldi-sued.js", import.meta.url), "utf8");
+  const js = readFileSync(new URL("./fixtures/de/aldi-sued.js.txt", import.meta.url), "utf8");
   assert.deepEqual(prices(parseAldiSued(js)), { "aldi-sued": [0.29, 0.44, 0.47] });
   assert.throws(() => parseAldiSued(js.replace("44 Cent", "ab 44 Cent")), /not found/);
 });
