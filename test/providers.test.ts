@@ -1,21 +1,26 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { parseAldiSued, scriptUrl } from "../src/providers/aldi-sued.ts";
 import { parseAllego } from "../src/providers/allego.ts";
 import { parseAral } from "../src/providers/aral.ts";
 import { parseCitywatt } from "../src/providers/citywatt.ts";
 import { parseElectra } from "../src/providers/electra.ts";
 import { parseEnbw, type Reviewed } from "../src/providers/enbw.ts";
+import { parseEon } from "../src/providers/eon.ts";
 import { parseEwe } from "../src/providers/ewe.ts";
 import { parseFastned } from "../src/providers/fastned.ts";
 import { providers } from "../src/providers/index.ts";
 import { parseIonity } from "../src/providers/ionity.ts";
 import { parseKaufland } from "../src/providers/kaufland.ts";
 import { parseLidl } from "../src/providers/lidl.ts";
-import { manualProvider } from "../src/providers/manual.ts";
 import { parsePfalzwerke } from "../src/providers/pfalzwerke.ts";
+import { parseShell } from "../src/providers/shell.ts";
+import { parseTeag } from "../src/providers/teag.ts";
+import { parseTesla } from "../src/providers/tesla.ts";
 import { parseVattenfall } from "../src/providers/vattenfall.ts";
 import type { ParsedTariff } from "../src/schema.ts";
+import { latestArticle, parseAdhocPrice } from "../src/sources/einfacheauto.ts";
 import { NeedsReview, parseAmount, parsePrice } from "../src/util.ts";
 
 // Page excerpts from 2026-12-30
@@ -66,15 +71,21 @@ test("EnBW: customer discount, and changed tiles need review", () => {
       L: { src: src("L"), price: 0.37, customer_price: 0.33, monthly_fee: 11.99 },
     },
   };
-  const t = parseEnbw(html("enbw"), reviewed);
+  const parse = (page: string, adac = html("adac")) => parseEnbw(page, reviewed, adac, "2026-12-30");
+  const t = parse(html("enbw"), "");
   assert.deepEqual(prices(t), {
     "enbw-s": [0.54], "enbw-m": [0.44], "enbw-l": [0.37],
     "enbw-customer-s": [0.48], "enbw-customer-m": [0.39], "enbw-customer-l": [0.33],
   });
   assert.partialDeepStrictEqual(t[0]!.versions[0]!.blocking_fee, { per_minute: 0.1, after_minutes: 240, max: 12 });
-  assert.throws(() => parseEnbw(html("enbw").replace("Ladetarif_M.svg", "Ladetarif_M2.svg"), reviewed), NeedsReview);
-  assert.throws(() => parseEnbw(html("enbw").replace("Vorteils-Tarif-M-342", "Vorteils-Tarif-M-343"), reviewed), NeedsReview);
-  assert.throws(() => parseEnbw(html("enbw").replace("Höhe von 10 %", "Höhe von 5 %"), reviewed), NeedsReview);
+  assert.throws(() => parse(html("enbw").replace("Ladetarif_M.svg", "Ladetarif_M2.svg")), NeedsReview);
+  assert.throws(() => parse(html("enbw").replace("Vorteils-Tarif-M-342", "Vorteils-Tarif-M-343")), NeedsReview);
+  assert.throws(() => parse(html("enbw").replace("Höhe von 10 %", "Höhe von 5 %")), NeedsReview);
+  // New tiles and ADAC already lists different prices
+  const changed = html("enbw").replace("Ladetarif_M.svg", "Ladetarif_M2.svg");
+  const u = parse(changed, html("adac").replaceAll("EnBW: 0,44 €/kWh", "EnBW: 0,42 €/kWh").replaceAll("Vorteilstarif: 0,39", "Vorteilstarif: 0,37"));
+  assert.partialDeepStrictEqual(prices(u), { "enbw-s": [0.54], "enbw-m": [0.42], "enbw-customer-m": [0.37], "enbw-l": [0.37] });
+  assert.partialDeepStrictEqual(u[1]!.versions[0]!, { valid_from: null, base_fee: { amount: 5.99 }, source: { method: "third_party" } });
 });
 
 test("Allego: German table only, with range and blocking fee", () => {
@@ -127,13 +138,54 @@ test("Electra: German prices, subscriptions as a discount on the app price", () 
   assert.throws(() => parseElectra(json("price").replaceAll('"pricePrefix": ""', '"pricePrefix": "Ab"'), json("electra-plus")), /prefix/);
 });
 
-test("manual providers ask for a review once their data is old", async () => {
-  const p = manualProvider({
-    id: "x", name: "X", url: "https://example.com", reason: "test", verified_on: "2026-12-30", review_after_days: 45, tariffs: [],
+test("Shell: own stations only, transaction fee only for Basic", () => {
+  const json = readFileSync(new URL("./fixtures/shell.json", import.meta.url), "utf8");
+  const t = parseShell(json);
+  assert.deepEqual(prices(t), { "shell-basic": [0.52, 0.52], "shell-e-deal": [0.39, 0.39], "shell-adhoc": [] });
+  assert.partialDeepStrictEqual(t[0]!.versions[0]!, {
+    base_fee: null, session_fee: 0.35, blocking_fee: { status: "possible", per_minute: 0.15, after_minutes: 60, max: null },
   });
-  const load = (today: string) => p.load(async () => assert.fail("must not fetch"), today);
-  assert.deepEqual(await load("2027-02-13"), []);
-  await assert.rejects(load("2027-02-14"), NeedsReview);
+  assert.equal(t[0]!.versions[0]!.energy[1]!.price_max, 0.62);
+  assert.equal(t[1]!.versions[0]!.energy[1]!.price_max, 0.47);
+  assert.deepEqual(t[1]!.versions[0]!.base_fee, { amount: 5.99, per: "month" });
+  assert.equal(t[1]!.versions[0]!.session_fee, undefined);
+  assert.throws(() => parseShell("{}"), /Shell/);
+});
+
+test("ALDI SÜD: prices from the script", () => {
+  assert.equal(scriptUrl('<script src="main-CX32SJ2X.js" type="module">'), "https://www.e-ladestation.aldi-sued.de/main-CX32SJ2X.js");
+  const js = readFileSync(new URL("./fixtures/aldi-sued.js", import.meta.url), "utf8");
+  assert.deepEqual(prices(parseAldiSued(js)), { "aldi-sued": [0.29, 0.44, 0.47] });
+  assert.throws(() => parseAldiSued(js.replace("44 Cent", "ab 44 Cent")), /not found/);
+});
+
+test("TEAG: all posts must state the same price", () => {
+  assert.deepEqual(prices(parseTeag(html("teag"))), { teag: [0.49] });
+  assert.throws(() => parseTeag(html("teag").replace("49 Cent", "45 Cent")), /45 Cent, 49 Cent|49 Cent, 45 Cent/);
+  assert.throws(() => parseTeag(""), /none/);
+});
+
+test("ADAC: E.ON and Tesla, announcements and outdated data", () => {
+  const t = parseEon(html("adac"), "2026-12-30");
+  assert.deepEqual(prices(t), { "eon-more": [0.5, 0.55], "eon-light": [] });
+  assert.deepEqual(t[0]!.versions[0]!.base_fee, { amount: 4.99, per: "month" });
+  assert.equal(parseTesla(html("adac"), "2026-12-30").versions[0]!.base_fee!.amount, 11.99);
+  const announced = html("adac").replace("E.ON: 0,50 €/kWh", "E.ON: 0,50 €/kWh (ab 1.1.2027: 0,45 €/kWh)");
+  assert.deepEqual(prices(parseEon(announced, "2026-12-30"))["eon-more"], [0.5, 0.55]);
+  assert.throws(() => parseEon(announced, "2027-01-01")); // 0.50 is outdated by then
+  assert.throws(() => parseEon(html("adac"), "2027-02-14"), NeedsReview);
+});
+
+test("einfacheauto: latest article and ad hoc ranges", () => {
+  const latest = (today: string) => latestArticle(html("einfacheauto-blog"), today);
+  assert.equal(latest("2026-12-30"), "https://einfacheauto.de/blog/e-auto-ladetarife-im-dezember-2026");
+  assert.throws(() => latest("2027-02-20"), NeedsReview);
+  assert.equal(latestArticle('"/blog/e-auto-ladetarife-im-maerz-2027"', "2027-03-02"), "https://einfacheauto.de/blog/e-auto-ladetarife-im-maerz-2027");
+  const price = (label: string) => parseAdhocPrice(html("einfacheauto"), label);
+  assert.deepEqual(price("MER"), { price: 0.49, price_max: 0.66, precision: "range" });
+  assert.deepEqual(price("TotalEnergies"), { price: 0.33, price_max: 1.01, precision: "range" });
+  assert.deepEqual(price("E.ON Drive"), { price: 0.58, price_max: 0.65, precision: "range" });
+  assert.throws(() => price("Unknown"), /Unknown/);
 });
 
 test("provider ids are unique", () => {

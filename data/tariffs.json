@@ -382,7 +382,7 @@
           },
           "source": {
             "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/",
-            "method": "manual"
+            "method": "third_party"
           },
           "notes": "At locations open to other brands, the price for Tesla vehicles applies (tesla-driver).",
           "valid_from": "2026-12-30",
@@ -774,10 +774,10 @@
             "max": null
           },
           "source": {
-            "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/",
-            "method": "manual"
+            "url": "https://www.shell.de/laden/ladetarife-fuer-ihr-elektroauto.html",
+            "method": "scraped"
           },
-          "notes": "ADAC, as of 2026-12-15. Blocking fee only at DC chargers.",
+          "notes": "Blocking fee only at DC chargers.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -815,10 +815,10 @@
             "max": null
           },
           "source": {
-            "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/",
-            "method": "manual"
+            "url": "https://www.shell.de/laden/ladetarife-fuer-ihr-elektroauto.html",
+            "method": "scraped"
           },
-          "notes": "ADAC, as of 2026-12-15. Blocking fee only at DC chargers.",
+          "notes": "Blocking fee only at DC chargers.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -838,8 +838,8 @@
             "status": "unknown"
           },
           "source": {
-            "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/",
-            "method": "manual"
+            "url": "https://www.shell.de/laden/ladetarife-fuer-ihr-elektroauto.html",
+            "method": "scraped"
           },
           "notes": "Dynamic prices that can change hourly, shown in the app and at the station.",
           "valid_from": "2026-12-30",
@@ -1143,9 +1143,8 @@
           },
           "source": {
             "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/",
-            "method": "manual"
+            "method": "third_party"
           },
-          "notes": "ADAC, as of 2026-12-15. Temporary promotions are not included.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -1166,7 +1165,7 @@
           },
           "source": {
             "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/",
-            "method": "manual"
+            "method": "third_party"
           },
           "notes": "Variable prices according to ADAC, shown in the app.",
           "valid_from": "2026-12-30",
@@ -1194,10 +1193,10 @@
             "status": "unknown"
           },
           "source": {
-            "url": "https://einfacheauto.de/blog/e-auto-ladetarife-im-dezember-2026",
-            "method": "manual"
+            "url": "https://einfacheauto.de/blog",
+            "method": "third_party"
           },
-          "notes": "Press overview, as of 2026-12-01.",
+          "notes": "Monthly press overview. Prices differ per station.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -1606,23 +1605,36 @@
             {
               "price": 0.29,
               "precision": "exact",
-              "current": "AC"
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
             },
             {
               "price": 0.44,
-              "price_max": 0.47,
-              "precision": "range",
-              "current": "DC"
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.47,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
             }
           ],
           "blocking_fee": {
             "status": "unknown"
           },
           "source": {
-            "url": "https://www.auto-motor-und-sport.de/news/ladepreise-im-dezember-2026-guenstig-strom-tanken-bei-lidl-netto-und-co/",
-            "method": "manual"
+            "url": "https://www.e-ladestation.aldi-sued.de/",
+            "method": "scraped"
           },
-          "notes": "Press report of December 2026. The DC price depends on the charging power.",
+          "notes": "The price depends on the station: AC at a station with 150 kW or more costs as much as DC there.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -1648,10 +1660,10 @@
             "status": "unknown"
           },
           "source": {
-            "url": "https://einfacheauto.de/blog/e-auto-ladetarife-im-dezember-2026",
-            "method": "manual"
+            "url": "https://einfacheauto.de/blog",
+            "method": "third_party"
           },
-          "notes": "Press overview, as of 2026-12-01.",
+          "notes": "Monthly press overview. Prices differ per station.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -1677,7 +1689,7 @@
           },
           "source": {
             "url": "https://www.teag-mobil.de/",
-            "method": "manual"
+            "method": "scraped"
           },
           "notes": "Same price with the app and by bank card at all TEAG Mobil stations.",
           "valid_from": "2026-12-30",
@@ -1705,10 +1717,10 @@
             "status": "unknown"
           },
           "source": {
-            "url": "https://einfacheauto.de/blog/e-auto-ladetarife-im-dezember-2026",
-            "method": "manual"
+            "url": "https://einfacheauto.de/blog",
+            "method": "third_party"
           },
-          "notes": "Press overview, as of 2026-12-01. Prices differ per station.",
+          "notes": "Monthly press overview. Prices differ per station.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null

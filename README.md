@@ -27,7 +27,7 @@ How to read the data:
 - `precision: "range"` depends on the station and lies between `price` and `price_max`.
 - `power_kw`: `over` and `below` are exclusive, `at_least` and `up_to` are inclusive.
 - `session_fee` is charged per session on top of the energy price.
-- `source.method` is `scraped`, `reviewed` (checked by a human against the page) or `manual`. `source.url` shows where the value comes from.
+- `source.method` is `scraped` (from the provider), `third_party` (automatic, from ADAC or the press), `reviewed` (checked by a human against the page) or `manual`. `source.url` shows where the value comes from.
 - A `valid_until` on the last version means the tariff has been discontinued.
 - An empty `energy` list means the price is not publicly known. It does not mean free.
 - `valid_from_basis: "observed"` is the day we first saw a price, not necessarily the day it changed.
@@ -36,20 +36,22 @@ How to read the data:
 
 | Provider | Method |
 |---|---|
-| Allego, Aral pulse, Citywatt, EWE Go, Fastned, IONITY, Kaufland, Lidl, Pfalzwerke, Vattenfall InCharge | Automatic, from HTML |
-| Electra | Automatic, from the data file behind the price page |
-| EnBW | Prices are only shown as images: changes are detected, a human maintains the values in `manual/enbw-tiles.json` |
-| ALDI SÜD, E.ON Drive, Mer, Shell Recharge, TEAG Mobil, Tesla, TotalEnergies | Maintained by hand in `manual/<id>.json`, with a reminder after 45 days. `reason` says why |
+| Allego, Aral pulse, Citywatt, EWE Go, Fastned, IONITY, Kaufland, Lidl, Pfalzwerke, TEAG Mobil, Vattenfall InCharge | Provider's website, from HTML |
+| ALDI SÜD, Electra, Shell Recharge | Provider's website, from the data or script file behind the page |
+| EnBW | Prices are only shown as images. As long as the images are unchanged, the values in `manual/enbw-tiles.json` apply, afterwards those of ADAC |
+| E.ON Drive | Website rejects bots: ADAC, ad hoc prices from einfacheauto.de |
+| Mer, TotalEnergies | No prices on the website: ad hoc range from einfacheauto.de |
+| Tesla | Website rejects bots: membership fee from ADAC. Energy prices differ per location, `manual/tesla.json` only holds one example |
 
-The manual values for ALDI SÜD, E.ON Drive, Mer, Shell Recharge, Tesla and TotalEnergies come from ADAC and press overviews,
-not from the providers themselves.
+Values from ADAC and einfacheauto.de have `source.method: "third_party"`. Both are updated about once a month, so changes
+arrive later than from the provider itself. If a source is not updated for about two months, the status becomes `needs_review`.
 
 ### Missing
 
 - **ALDI Nord, Circle K, Comfortcharge, EDEKA:** no reliable public price found. Circle K and Comfortcharge only show it in an app.
 - Ad hoc prices of EnBW, EWE Go and Lidl, and Tesla prices for other brands without a membership.
 - Temporary promotions, except reduced base fees of Fastned and IONITY.
-- Prices at individual locations. Tesla prices differ per location, the data only contains Magdeburg-Rothensee as an example.
+- Prices at individual locations, including Tesla except for the example Magdeburg-Rothensee.
 
 ## Operation
 

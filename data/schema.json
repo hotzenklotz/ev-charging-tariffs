@@ -342,7 +342,8 @@
                       "enum": [
                         "scraped",
                         "reviewed",
-                        "manual"
+                        "manual",
+                        "third_party"
                       ]
                     }
                   },

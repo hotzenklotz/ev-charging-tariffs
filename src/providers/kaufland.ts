@@ -1,9 +1,8 @@
 import * as cheerio from "cheerio";
 import type { ParsedTariff } from "../schema.ts";
-import { AC, DC_BELOW_150, DC_FROM_150, parseAmount, squash, type Provider } from "../util.ts";
+import { AC, DC_BELOW_150, DC_FROM_150, MONTHS, parseAmount, squash, type Provider } from "../util.ts";
 
 const url = "https://filiale.kaufland.de/service/e-ladestationen.html";
-const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 
 export function parseKaufland(html: string): ParsedTariff[] {
   const $ = cheerio.load(html);

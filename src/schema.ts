@@ -62,8 +62,9 @@ export const Terms = z.strictObject({
   blocking_fee: BlockingFee,
   source: z.strictObject({
     url: z.url(),
-    /** scraped = automatic, reviewed = a human read it off an image, manual = maintained by hand */
-    method: z.enum(["scraped", "reviewed", "manual"]),
+    /** scraped = automatic, reviewed = a human read it off an image, manual = maintained by hand,
+     * third_party = automatic, but from ADAC or the press instead of the provider */
+    method: z.enum(["scraped", "reviewed", "manual", "third_party"]),
   }),
   notes: z.string().optional(),
 });

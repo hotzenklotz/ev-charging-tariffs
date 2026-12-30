@@ -3,7 +3,7 @@ import { z } from "zod";
 import { endTariff, mergeTariff } from "./merge.ts";
 import { providers } from "./providers/index.ts";
 import { Dataset, ParsedTariff, Status, type Tariff } from "./schema.ts";
-import { berlinDate, fetchText, NeedsReview } from "./util.ts";
+import { berlinDate, fetchText, NeedsReview, type FetchText } from "./util.ts";
 
 const file = (name: string) => new URL(`../data/${name}`, import.meta.url);
 
@@ -23,10 +23,14 @@ const today = berlinDate(new Date());
 const previous = await readJson("tariffs.json", Dataset);
 const previousStatus = await readJson("status.json", Status);
 
+// Several providers rely on the same third-party page.
+const pages = new Map<string, Promise<string>>();
+const fetchOnce: FetchText = (url) => pages.get(url) ?? pages.set(url, fetchText(url)).get(url)!;
+
 const results = await Promise.all(providers.map(async (p) => {
   const old = previous?.tariffs.filter((t) => t.provider === p.id) ?? [];
   try {
-    const parsed = z.array(ParsedTariff).parse(await p.load(fetchText, today));
+    const parsed = z.array(ParsedTariff).parse(await p.load(fetchOnce, today));
     const tariffs = parsed.map((t) => mergeTariff(old.find((o) => o.id === t.id), t, today));
     for (const o of old) {
       const ended = parsed.some((t) => t.id === o.id) ? undefined : endTariff(o, today);

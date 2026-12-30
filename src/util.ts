@@ -42,11 +42,11 @@ export function parseAmount(text: string): number {
   return m[3] === "Cent" ? value / 100 : value;
 }
 
-/** Like parseAmount, but also accepts "ab 0,44 €", "0,48 – 0,60 €/kWh" and "0,44 € oder 0,49 €". */
+/** Like parseAmount, but also accepts "ab 0,44 €", "0,48 – 0,60 €/kWh", "0,52-0,62 €" and "0,44 € oder 0,49 €". */
 export function parsePrice(text: string): Pick<EnergyPrice, "price" | "price_max" | "precision"> {
   const from = squash(text).match(/^ab (.*)$/i);
   if (from) return { price: parseAmount(from[1]!), precision: "from" };
-  const [low, high, ...rest] = squash(text).split(/ ?(?:–|oder) ?/);
+  const [low, high, ...rest] = squash(text).split(/ ?(?:–|-|oder) ?/);
   if (high === undefined) return { price: parseAmount(low!), precision: "exact" };
   if (rest.length) throw new Error(`No unambiguous price range: "${squash(text)}"`);
   // In "0,48 – 0,60 €" the currency of the second amount also applies to the first.
@@ -57,6 +57,8 @@ export function parsePrice(text: string): Pick<EnergyPrice, "price" | "price_max
 export const AC = { current: "AC", power_kw: { up_to: 22 } } as const;
 export const DC_BELOW_150 = { current: "DC", power_kw: { below: 150 } } as const;
 export const DC_FROM_150 = { current: "DC", power_kw: { at_least: 150 } } as const;
+
+export const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 
 export const squash = (text: string) => text.replace(/\s+/g, " ").trim();
 
