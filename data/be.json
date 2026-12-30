@@ -11,6 +11,26 @@
       "url": "https://www.allego.eu/de/preisgestaltung/"
     },
     {
+      "id": "energyvision",
+      "name": "EnergyVision",
+      "url": "https://www.energyvision.be/nl-be/elektrisch-rijden/de-goedkoopste-snellaadprijs-van-het-land"
+    },
+    {
+      "id": "antwerpen-laadt",
+      "name": "Antwerpen laadt (TotalEnergies)",
+      "url": "https://www.antwerpenlaadt.be/tarieven"
+    },
+    {
+      "id": "interparking",
+      "name": "Interparking",
+      "url": "https://www.interparking.be/nl/charging/"
+    },
+    {
+      "id": "dats24",
+      "name": "DATS 24 (Colruyt Group)",
+      "url": "https://dats24.be/nl/particulier/laden/laadpas"
+    },
+    {
       "id": "electra",
       "name": "Electra",
       "url": "https://www.go-electra.com/de/price/"
@@ -21,9 +41,34 @@
       "url": "https://www.fastnedcharging.com/de/laden/tarife"
     },
     {
+      "id": "q8",
+      "name": "Q8 electric",
+      "url": "https://www.q8.be/en/electric-charging/q8-electric-pricing"
+    },
+    {
+      "id": "lidl",
+      "name": "Lidl",
+      "url": "https://www.lidl.be/c/nl-BE/e-mobility/s10018194"
+    },
+    {
+      "id": "sparki",
+      "name": "Sparki",
+      "url": "https://sparki.be/elektrisch-rijden/laadpas/"
+    },
+    {
       "id": "ionity",
       "name": "IONITY",
       "url": "https://www.ionity.eu/de/abonnements"
+    },
+    {
+      "id": "shell",
+      "name": "Shell Recharge",
+      "url": "https://www.shell.be/nl_be/elektrisch-opladen/tarieven-shell-recharge.html"
+    },
+    {
+      "id": "aldi-nord",
+      "name": "ALDI",
+      "url": "https://www.aldi.be/supermarkten.html"
     }
   ],
   "tariffs": [
@@ -198,6 +243,246 @@
             "method": "scraped"
           },
           "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "energyvision-card",
+      "provider": "energyvision",
+      "name": "EnergyVision-laadpas of -app",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.42,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "DC",
+                "power_kw": {
+                  "at_least": 50
+                },
+                "per_minute": 0.33,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.energyvision.be/nl-be/elektrisch-rijden/de-goedkoopste-snellaadprijs-van-het-land",
+            "method": "scraped"
+          },
+          "notes": "Fast chargers only. Other charge points have their own price, shown in the app. Depending on the charge point there may be a start fee.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "antwerpen-laadt-adhoc",
+      "provider": "antwerpen-laadt",
+      "name": "Antwerpen laadt",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.39,
+              "price_max": 0.42,
+              "precision": "range",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "time": {
+                "from": "07:00",
+                "to": "22:00"
+              }
+            },
+            {
+              "price": 0.39,
+              "price_max": 0.4,
+              "precision": "range",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "time": {
+                "from": "22:00",
+                "to": "07:00"
+              }
+            },
+            {
+              "price": 0.73,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.antwerpenlaadt.be/tarieven",
+            "method": "scraped"
+          },
+          "notes": "The AC price depends on the concession. Blocking fee: AC 0.06 €/min from 30 minutes after charging has ended, 08:00-20:00 only; DC 0.25 €/min from 10 minutes after charging has ended. The provider of the charge card may add costs of their own.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "interparking-pcard",
+      "provider": "interparking",
+      "name": "Pcard+",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.55,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "none"
+          },
+          "source": {
+            "url": "https://www.interparking.be/nl/charging/",
+            "method": "scraped"
+          },
+          "notes": "Parking fees are extra. Parking Oudean has its own prices. The page does not say whether VAT is included.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "interparking-adhoc",
+      "provider": "interparking",
+      "name": "Zonder de Pcard+",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.6,
+              "precision": "exact",
+              "session_fee": 0.4
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.01,
+                "after_minutes": 0,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.interparking.be/nl/charging/",
+            "method": "scraped"
+          },
+          "notes": "Parking fees are extra. Parking Oudean has its own prices. The page does not say whether VAT is included. The fee per minute is a connection fee for the whole session, except in the travellers' car parks of Brussels Airport. The provider of the charge card may add costs of their own.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "dats24-card",
+      "provider": "dats24",
+      "name": "DATS 24-laadpas",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 1.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.4,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.6,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "none"
+          },
+          "source": {
+            "url": "https://dats24.be/nl/particulier/laden/laadpas",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "dats24-adhoc",
+      "provider": "dats24",
+      "name": "Bankkaart",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.53,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.73,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://dats24.be/nl/particulier/laden/laadpas",
+            "method": "scraped"
+          },
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -493,6 +778,206 @@
       ]
     },
     {
+      "id": "q8-adhoc",
+      "provider": "q8",
+      "name": "Q8 electric",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.85,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "none"
+          },
+          "source": {
+            "url": "https://www.q8.be/en/electric-charging/q8-electric-pricing",
+            "method": "scraped"
+          },
+          "notes": "Same price with bank card, Q8 app and Q8 electric charging card.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "lidl-plus",
+      "provider": "lidl",
+      "name": "Lidl Plus",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.38,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.lidl.be/c/nl-BE/e-mobility/s10018194",
+            "method": "scraped"
+          },
+          "notes": "Temporary coupons are not included.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "lidl-adhoc",
+      "provider": "lidl",
+      "name": "Lidl.be",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.5,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.7,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.lidl.be/c/nl-BE/e-mobility/s10018194",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "sparki-free",
+      "provider": "sparki",
+      "name": "Sparki Free",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.97,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://sparki.be/elektrisch-rijden/laadpas/",
+            "method": "scraped"
+          },
+          "notes": "According to Sparki the price can vary due to energy surcharges and additional costs of third parties.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "sparki-go",
+      "provider": "sparki",
+      "name": "Sparki Go",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 0.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.87,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://sparki.be/elektrisch-rijden/laadpas/",
+            "method": "scraped"
+          },
+          "notes": "According to Sparki the price can vary due to energy surcharges and additional costs of third parties.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "sparki-full",
+      "provider": "sparki",
+      "name": "Sparki Full",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 14.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.6,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://sparki.be/elektrisch-rijden/laadpas/",
+            "method": "scraped"
+          },
+          "notes": "According to Sparki the price can vary due to energy surcharges and additional costs of third parties.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
       "id": "ionity-direct",
       "provider": "ionity",
       "name": "IONITY Direct",
@@ -738,6 +1223,115 @@
             "url": "https://www.ionity.eu/de/abonnements",
             "method": "scraped"
           },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "shell-card",
+      "provider": "shell",
+      "name": "Shell Recharge-laadpas",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.69,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              },
+              "session_fee": 0.35
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.shell.be/nl_be/elektrisch-opladen/tarieven-shell-recharge.html",
+            "method": "scraped"
+          },
+          "notes": "Own fast chargers only. Prices of Community by Shell Recharge (7-22 kW) vary and are shown in the app. Some charge points have a blocking fee, the amount is only shown in the app.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "shell-adhoc",
+      "provider": "shell",
+      "name": "Betaalkaart",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.79,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.shell.be/nl_be/elektrisch-opladen/tarieven-shell-recharge.html",
+            "method": "scraped"
+          },
+          "notes": "Own fast chargers only. Prices of Community by Shell Recharge (7-22 kW) vary and are shown in the app. Some charge points have a blocking fee, the amount is only shown in the app.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "aldi-nord-adhoc",
+      "provider": "aldi-nord",
+      "name": "Laadpas",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.7,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 60,
+                "up_to": 120
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.aldi.be/supermarkten.html",
+            "method": "scraped"
+          },
+          "notes": "Charging starts with a charge card of any provider, who may add costs of their own.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null

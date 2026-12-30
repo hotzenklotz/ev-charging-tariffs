@@ -156,6 +156,22 @@
         "status": "ok",
         "last_success": "2026-12-30"
       },
+      "energyvision": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "antwerpen-laadt": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "interparking": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "dats24": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
       "electra": {
         "status": "ok",
         "last_success": "2026-12-30"
@@ -164,7 +180,27 @@
         "status": "ok",
         "last_success": "2026-12-30"
       },
+      "q8": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "lidl": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "sparki": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
       "ionity": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "shell": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "aldi-nord": {
         "status": "ok",
         "last_success": "2026-12-30"
       }
