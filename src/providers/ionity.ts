@@ -26,8 +26,11 @@ export function parseIonity(html: string, today: string): ParsedTariff[] {
   if (!m) throw new Error(`Ionity: cannot read blocking fee: "${text}"`);
   const hour = (h: string) => `${h.padStart(2, "0")}:00`;
   const blocking_fee: BlockingFee = {
-    status: "possible", per_minute: Number(m[1]!.replace(",", ".")), after_minutes: Number(m[2]), max: Number(m[5]),
-    session_start: { from: hour(m[3]!), to: hour(m[4]!) },
+    status: "possible",
+    rules: [{
+      per_minute: Number(m[1]!.replace(",", ".")), after_minutes: Number(m[2]), max: Number(m[5]),
+      session_start: { from: hour(m[3]!), to: hour(m[4]!) },
+    }],
   };
 
   const tariff = (

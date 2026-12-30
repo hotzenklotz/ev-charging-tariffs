@@ -11,6 +11,15 @@ export const TimeWindow = z.strictObject({
   days: z.array(z.int().min(1).max(7)).min(1).optional(),
 });
 
+/** over and below are exclusive, at_least and up_to are inclusive */
+const PowerRange = z.strictObject({
+  over: z.number().optional(),
+  at_least: z.number().optional(),
+  below: z.number().optional(),
+  up_to: z.number().optional(),
+});
+const Network = z.strictObject({ id: z.string(), name: z.string() });
+
 /** A price rule. Any missing restriction field means "always applies". */
 const Price = z.number().min(0.05).max(1.5);
 
@@ -25,13 +34,11 @@ export const EnergyPrice = z.strictObject({
    */
   precision: z.enum(["exact", "from", "range"]),
   current: z.enum(["AC", "DC"]).optional(),
-  /** over and below are exclusive, at_least and up_to are inclusive */
-  power_kw: z.strictObject({
-    over: z.number().optional(),
-    at_least: z.number().optional(),
-    below: z.number().optional(),
-    up_to: z.number().optional(),
-  }).optional(),
+  power_kw: PowerRange.optional(),
+  /** Only applies at the stations of this network, for roaming tariffs */
+  network: Network.optional(),
+  /** EUR per charging session, on top of the energy price */
+  session_fee: z.number().positive().max(5).optional(),
   location: z.strictObject({ id: z.string(), name: z.string() }).optional(),
   time: TimeWindow.optional(),
 }).refine(
@@ -39,24 +46,33 @@ export const EnergyPrice = z.strictObject({
   "price_max is required for ranges only and must exceed price",
 );
 
+export const FeeRule = z.strictObject({
+  current: z.enum(["AC", "DC"]).optional(),
+  power_kw: PowerRange.optional(),
+  network: Network.optional(),
+  per_minute: z.number().positive().max(2),
+  /** Free minutes since the start of the session */
+  after_minutes: z.int().nonnegative(),
+  /** Maximum per session, null = none stated */
+  max: z.number().positive().nullable(),
+  /** Only minutes within this window are charged */
+  time: TimeWindow.optional(),
+  /** Only applies if the charging session starts within this window */
+  session_start: TimeWindow.optional(),
+});
+
 export const BlockingFee = z.discriminatedUnion("status", [
   z.strictObject({ status: z.literal("none") }),
   z.strictObject({ status: z.literal("unknown") }),
   z.strictObject({
     /** possible = only at some locations, according to the provider */
     status: z.enum(["applies", "possible"]),
-    per_minute: z.number().positive().max(2),
-    after_minutes: z.int().nonnegative(),
-    max: z.number().positive().nullable(),
-    /** Only applies if the charging session starts within this window */
-    session_start: TimeWindow.optional(),
+    rules: z.array(FeeRule).min(1),
   }),
 ]);
 
 export const Terms = z.strictObject({
   base_fee: z.strictObject({ amount: z.number().positive().max(300), per: z.enum(["month", "year"]) }).nullable(),
-  /** EUR per charging session, on top of the energy price */
-  session_fee: z.number().positive().max(5).optional(),
   /** Empty = price not publicly known, see notes */
   energy: z.array(EnergyPrice),
   blocking_fee: BlockingFee,
@@ -86,6 +102,8 @@ const tariffMeta = {
   provider: z.string(),
   name: z.string(),
   kind: z.enum(["adhoc", "registered", "subscription"]),
+  /** own_network = prices at the stations of the provider, roaming = at those of others */
+  scope: z.enum(["own_network", "roaming"]),
   /** Who may use the tariff. Missing = anyone. */
   eligibility: Eligibility.optional(),
 };
@@ -94,6 +112,7 @@ export const Tariff = z.strictObject({ ...tariffMeta, versions: z.array(Version)
 /** What a provider returns: no history yet, date only if published. */
 export const ParsedTariff = z.strictObject({
   ...tariffMeta,
+  scope: tariffMeta.scope.optional(), // own_network
   versions: z.array(Terms.extend({ valid_from: isoDate.nullable() })).min(1),
 });
 
@@ -103,7 +122,6 @@ export const Dataset = z.strictObject({
   currency: z.literal("EUR"),
   vat_included: z.literal(true),
   timezone: z.literal("Europe/Berlin"),
-  scope: z.literal("own_network"),
   providers: z.array(z.strictObject({ id: z.string(), name: z.string(), url: z.url() })),
   tariffs: z.array(Tariff),
 });
@@ -119,6 +137,7 @@ export const Status = z.strictObject({
 
 export type TimeWindow = z.infer<typeof TimeWindow>;
 export type EnergyPrice = z.infer<typeof EnergyPrice>;
+export type FeeRule = z.infer<typeof FeeRule>;
 export type BlockingFee = z.infer<typeof BlockingFee>;
 export type Terms = z.infer<typeof Terms>;
 export type Version = z.infer<typeof Version>;

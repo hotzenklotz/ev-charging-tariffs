@@ -1,6 +1,6 @@
 import * as cheerio from "cheerio";
 import type { ParsedTariff } from "../schema.ts";
-import { AC, DC_BELOW_150, DC_FROM_150, MONTHS, parseAmount, squash, type Provider } from "../util.ts";
+import { AC, DC_BELOW_150, DC_FROM_150, germanDate, parseAmount, squash, type Provider } from "../util.ts";
 
 const url = "https://filiale.kaufland.de/service/e-ladestationen.html";
 
@@ -22,12 +22,11 @@ export function parseKaufland(html: string): ParsedTariff[] {
   };
 
   const app = [current("#preis-ladevorgang")];
-  const next = text.match(/Ab (\d+)\. (\p{L}+) (\d{4}) wird das Laden/u);
+  const next = text.match(/Ab (\d+\. \p{L}+ \d{4}) wird das Laden/u);
   if (next) {
     const m = text.match(/Mit der Kaufland-App .{0,80}für (\d+ Cent)\/kWh \(AC bis 22 kW\), (\d+ Cent)\/kWh \(DC\) und (\d+ Cent)\/kWh \(HPC\)/);
-    const month = MONTHS.indexOf(next[2]!) + 1;
-    if (!m || !month) throw new Error("Kaufland: cannot read announced prices");
-    app.push(version(m.slice(1), `${next[3]}-${String(month).padStart(2, "0")}-${next[1]!.padStart(2, "0")}`));
+    if (!m) throw new Error("Kaufland: cannot read announced prices");
+    app.push(version(m.slice(1), germanDate(next[1]!)));
   }
   return [
     { id: "kaufland-app", provider: "kaufland", name: "Kaufland-App", kind: "registered", versions: app },

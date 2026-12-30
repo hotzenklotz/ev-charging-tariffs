@@ -24,3 +24,39 @@ export function parseAdhocPrice(html: string, provider: string): ReturnType<type
 
 export const fetchAdhocPrice = async (fetchText: FetchText, provider: string, today: string) =>
   parseAdhocPrice(await fetchText(latestArticle(await fetchText(einfacheautoUrl), today)), provider);
+
+export const chargeCardsUrl = "https://einfacheauto.de/ladekarten";
+
+const NUMBERS = ["price_ac", "price_dc", "price_roaming_ac", "price_roaming_dc", "monthly_base_fee"] as const;
+export type ChargeCard = { slug: string; full_name: string } & Record<(typeof NUMBERS)[number], number>;
+
+/**
+ * Reads the charge cards from the data embedded in the comparison page. It has the form
+ * `(function(a,b,…){… price_ac:a …}("0.00",2,…))`. It is only read as text, never executed.
+ */
+export function chargeCards(html: string): ChargeCard[] {
+  const m = html.match(/window\.__NUXT__=\(function\(([^)]*)\)\{([\s\S]*?)\}\(([\s\S]*?)\)\);?<\/script>/);
+  if (!m) throw new Error("einfacheauto: charge card data not found");
+  const string = String.raw`"(?:[^"\\]|\\.)*"`;
+  const args = [...m[3]!.matchAll(new RegExp(`${string}|[^,]+`, "g"))].map((a) => a[0]);
+  const names = m[1]!.split(",");
+  if (args.length !== names.length) throw new Error("einfacheauto: charge card data has an unknown format");
+  const variables = new Map(names.map((n, i) => [n, args[i]!]));
+
+  return [...m[2]!.matchAll(/\{manufacturer:.*?num_charging_points_eu:/gs)].map(([card]) => {
+    const value = (key: string): unknown => {
+      const raw = card.match(new RegExp(`[,{]${key}:(${string}|[\\w$.]+)`))?.[1];
+      const literal = raw === undefined ? undefined : variables.get(raw) ?? raw;
+      return literal?.startsWith('"') || /^[\d.]+$/.test(literal ?? "") ? JSON.parse(literal!) : undefined;
+    };
+    const number = (key: string) => {
+      const n = Number(value(key) ?? NaN);
+      if (Number.isNaN(n)) throw new Error(`einfacheauto: cannot read ${key}`);
+      return n;
+    };
+    return {
+      slug: String(value("slug")), full_name: String(value("full_name")),
+      ...Object.fromEntries(NUMBERS.map((k) => [k, number(k)])) as Record<(typeof NUMBERS)[number], number>,
+    };
+  });
+}

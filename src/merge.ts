@@ -3,16 +3,15 @@ import { Terms, type ParsedTariff, type Tariff, type Version } from "./schema.ts
 import { addDays, NeedsReview } from "./util.ts";
 
 const termsOf = (v: Terms): Terms => {
-  const { base_fee, session_fee, energy, blocking_fee, source, notes } = v;
+  const { base_fee, energy, blocking_fee, source, notes } = v;
   return {
     base_fee, energy, blocking_fee, source,
-    ...(session_fee === undefined ? {} : { session_fee }),
     ...(notes === undefined ? {} : { notes }),
   };
 };
 /** Compares prices only: a new note or source is not a price change. */
 const samePrices = (a: Terms, b: Terms) => {
-  const prices = ({ base_fee, session_fee, energy, blocking_fee }: Terms) => [base_fee, session_fee, energy, blocking_fee];
+  const prices = ({ base_fee, energy, blocking_fee }: Terms) => [base_fee, energy, blocking_fee];
   return isDeepStrictEqual(prices(a), prices(b));
 };
 
@@ -54,6 +53,7 @@ export function mergeTariff(old: Tariff | undefined, parsed: ParsedTariff, today
 
   return {
     ...meta,
+    scope: meta.scope ?? "own_network",
     versions: versions.map((v, i) => {
       const next = versions[i + 1];
       if (i < finished) return v;

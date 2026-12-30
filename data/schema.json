@@ -22,10 +22,6 @@
       "type": "string",
       "const": "Europe/Berlin"
     },
-    "scope": {
-      "type": "string",
-      "const": "own_network"
-    },
     "providers": {
       "type": "array",
       "items": {
@@ -71,6 +67,13 @@
               "adhoc",
               "registered",
               "subscription"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "own_network",
+              "roaming"
             ]
           },
           "eligibility": {
@@ -129,11 +132,6 @@
                     }
                   ]
                 },
-                "session_fee": {
-                  "type": "number",
-                  "exclusiveMinimum": 0,
-                  "maximum": 5
-                },
                 "energy": {
                   "type": "array",
                   "items": {
@@ -181,6 +179,27 @@
                           }
                         },
                         "additionalProperties": false
+                      },
+                      "network": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "session_fee": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5
                       },
                       "location": {
                         "type": "object",
@@ -271,60 +290,141 @@
                             "possible"
                           ]
                         },
-                        "per_minute": {
-                          "type": "number",
-                          "exclusiveMinimum": 0,
-                          "maximum": 2
-                        },
-                        "after_minutes": {
-                          "type": "integer",
-                          "minimum": 0,
-                          "maximum": 9007199254740991
-                        },
-                        "max": {
-                          "anyOf": [
-                            {
-                              "type": "number",
-                              "exclusiveMinimum": 0
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        "session_start": {
-                          "type": "object",
-                          "properties": {
-                            "from": {
-                              "type": "string",
-                              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
-                            },
-                            "to": {
-                              "type": "string",
-                              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
-                            },
-                            "days": {
-                              "minItems": 1,
-                              "type": "array",
-                              "items": {
+                        "rules": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "current": {
+                                "type": "string",
+                                "enum": [
+                                  "AC",
+                                  "DC"
+                                ]
+                              },
+                              "power_kw": {
+                                "type": "object",
+                                "properties": {
+                                  "over": {
+                                    "type": "number"
+                                  },
+                                  "at_least": {
+                                    "type": "number"
+                                  },
+                                  "below": {
+                                    "type": "number"
+                                  },
+                                  "up_to": {
+                                    "type": "number"
+                                  }
+                                },
+                                "additionalProperties": false
+                              },
+                              "network": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "per_minute": {
+                                "type": "number",
+                                "exclusiveMinimum": 0,
+                                "maximum": 2
+                              },
+                              "after_minutes": {
                                 "type": "integer",
-                                "minimum": 1,
-                                "maximum": 7
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "max": {
+                                "anyOf": [
+                                  {
+                                    "type": "number",
+                                    "exclusiveMinimum": 0
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "time": {
+                                "type": "object",
+                                "properties": {
+                                  "from": {
+                                    "type": "string",
+                                    "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                                  },
+                                  "to": {
+                                    "type": "string",
+                                    "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                                  },
+                                  "days": {
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 7
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "from",
+                                  "to"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "session_start": {
+                                "type": "object",
+                                "properties": {
+                                  "from": {
+                                    "type": "string",
+                                    "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                                  },
+                                  "to": {
+                                    "type": "string",
+                                    "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                                  },
+                                  "days": {
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 7
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "from",
+                                  "to"
+                                ],
+                                "additionalProperties": false
                               }
-                            }
-                          },
-                          "required": [
-                            "from",
-                            "to"
-                          ],
-                          "additionalProperties": false
+                            },
+                            "required": [
+                              "per_minute",
+                              "after_minutes",
+                              "max"
+                            ],
+                            "additionalProperties": false
+                          }
                         }
                       },
                       "required": [
                         "status",
-                        "per_minute",
-                        "after_minutes",
-                        "max"
+                        "rules"
                       ],
                       "additionalProperties": false
                     }
@@ -399,6 +499,7 @@
           "provider",
           "name",
           "kind",
+          "scope",
           "versions"
         ],
         "additionalProperties": false
@@ -411,7 +512,6 @@
     "currency",
     "vat_included",
     "timezone",
-    "scope",
     "providers",
     "tariffs"
   ],

@@ -6,6 +6,8 @@ export interface ChargeContext {
   current: "AC" | "DC";
   kw: number;
   locationId?: string;
+  /** Operator of the station, only relevant for roaming tariffs */
+  networkId?: string;
 }
 
 export function inWindow(at: Date, w: TimeWindow): boolean {
@@ -23,9 +25,9 @@ export function versionAt(tariff: Tariff, at: Date): Version | undefined {
   return tariff.versions.find((v) => v.valid_from <= day && (v.valid_until === null || day <= v.valid_until));
 }
 
-/** Matching price rule at a point in time; if several match, location beats time beats general. */
+/** Matching price rule at a point in time; if several match, network beats location beats time beats general. */
 export function priceAt(tariff: Tariff, ctx: ChargeContext): EnergyPrice | undefined {
-  const rank = (e: EnergyPrice) => (e.location ? 2 : 0) + (e.time ? 1 : 0);
+  const rank = (e: EnergyPrice) => (e.network ? 4 : 0) + (e.location ? 2 : 0) + (e.time ? 1 : 0);
   return versionAt(tariff, ctx.at)?.energy
     .filter((e) =>
       (!e.current || e.current === ctx.current) &&
@@ -33,6 +35,7 @@ export function priceAt(tariff: Tariff, ctx: ChargeContext): EnergyPrice | undef
       (e.power_kw?.at_least === undefined || ctx.kw >= e.power_kw.at_least) &&
       (e.power_kw?.below === undefined || ctx.kw < e.power_kw.below) &&
       (e.power_kw?.up_to === undefined || ctx.kw <= e.power_kw.up_to) &&
+      (!e.network || e.network.id === ctx.networkId) &&
       (!e.location || e.location.id === ctx.locationId) &&
       (!e.time || inWindow(ctx.at, e.time)))
     .sort((a, b) => rank(b) - rank(a))[0];

@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { inWindow, priceAt } from "../src/resolve.ts";
-import { Dataset, EnergyPrice, isoDate, type Tariff } from "../src/schema.ts";
+import { Dataset, EnergyPrice, isoDate, type ParsedTariff, type Tariff } from "../src/schema.ts";
 import { parseAral } from "../src/providers/aral.ts";
+import { parseBmw, parseElli } from "../src/providers/car-brands.ts";
 import { parseKaufland } from "../src/providers/kaufland.ts";
 import { mergeTariff } from "../src/merge.ts";
 
@@ -12,7 +13,7 @@ test("location and overnight time windows in Berlin time", () => {
   const rule = (price: number, from: string, to: string): EnergyPrice =>
     ({ price, precision: "exact", location: { id: md, name: "Magdeburg" }, time: { from, to } });
   const t: Tariff = {
-    id: "x", provider: "x", name: "X", kind: "registered",
+    id: "x", provider: "x", name: "X", kind: "registered", scope: "own_network",
     versions: [{
       valid_from: "2026-12-30", valid_from_basis: "observed", valid_until: null, base_fee: null,
       energy: [rule(0.2, "23:00", "09:00"), rule(0.36, "09:00", "23:00")],
@@ -37,6 +38,16 @@ test("Aral: power and effective date", () => {
   assert.equal(price("2026-12-31T23:59:00+01:00", "DC", 150), 0.62);
   assert.equal(price("2027-01-01T00:00:00+01:00", "DC", 150), 0.59);
   assert.equal(price("2027-01-01T00:00:00+01:00", "AC", 11), 0.44);
+});
+
+test("roaming: a price for the network beats the general one, unknown networks have none", () => {
+  const html = (name: string) => readFileSync(new URL(`./fixtures/${name}.html`, import.meta.url), "utf8");
+  const price = (t: ParsedTariff, networkId?: string) =>
+    priceAt(mergeTariff(undefined, t, "2026-12-30"), { at: new Date("2026-12-30T12:00:00+01:00"), current: "DC", kw: 150, ...(networkId ? { networkId } : {}) })?.price;
+  const premium = parseElli(html("elli"))[3]!;
+  assert.deepEqual([price(premium, "ionity"), price(premium, "elli-partner"), price(premium)], [0.48, 0.55, 0.69]);
+  const active = parseBmw(html("adac"), "2026-12-30")[1]!;
+  assert.deepEqual([price(active, "bmw-partner"), price(active, "aral"), price(active)], [0.49, undefined, undefined]);
 });
 
 test("Kaufland: 150 kW belongs to the upper tier", () => {

@@ -1,3 +1,4 @@
+import * as cheerio from "cheerio";
 import type { EnergyPrice, ParsedTariff } from "./schema.ts";
 
 /** The source changed in a way that needs a human to look at it. */
@@ -32,14 +33,14 @@ export const fetchText: FetchText = async (url) => {
 };
 
 /**
- * Reads "0,54 €/kWh", "€11.99", "0,29 Euro", "58 Cent" and returns EUR. Anything else is an error,
+ * Reads "0,54 €/kWh", "€11.99", "0,29 Euro", "58 Cent", "58 ct" and returns EUR. Anything else is an error,
  * including qualifiers such as "ab" or other units, so that they are never dropped silently.
  */
 export function parseAmount(text: string): number {
-  const m = squash(text).match(/^(€ ?)?(\d+(?:[.,]\d+)?) ?(€|Euro|Cent)?(?: ?(?:\/|je) ?kWh)?$/);
+  const m = squash(text).match(/^(€ ?)?(\d+(?:[.,]\d+)?) ?(€|Euro|Cent|ct)?(?: ?(?:\/|je) ?kWh)?$/);
   if (!m || !m[1] === !m[3]) throw new Error(`No unambiguous euro amount: "${squash(text)}"`);
   const value = Number(m[2]!.replace(",", "."));
-  return m[3] === "Cent" ? value / 100 : value;
+  return m[3] === "Cent" || m[3] === "ct" ? value / 100 : value;
 }
 
 /** Like parseAmount, but also accepts "ab 0,44 €", "0,48 – 0,60 €/kWh", "0,52-0,62 €" and "0,44 € oder 0,49 €". */
@@ -59,6 +60,22 @@ export const DC_BELOW_150 = { current: "DC", power_kw: { below: 150 } } as const
 export const DC_FROM_150 = { current: "DC", power_kw: { at_least: 150 } } as const;
 
 export const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+
+/** "1. September 2026" or "01.09.2026" as ISO date */
+export function germanDate(text: string): string {
+  const m = text.match(/^(\d{1,2})\. ?(\d{1,2}|\p{L}+)[. ] ?(\d{4})$/u);
+  const month = m && (Number(m[2]) || MONTHS.indexOf(m[2]!) + 1);
+  if (!month) throw new Error(`Cannot read date "${text}"`);
+  return `${m[3]}-${String(month).padStart(2, "0")}-${m[1]!.padStart(2, "0")}`;
+}
+
+/** Visible text of a page. Unlike cheerio's text(), adjacent elements are separated by a space. */
+export function pageText(html: string): string {
+  const $ = cheerio.load(html);
+  $("script,style,svg,noscript").remove();
+  const text = cheerio.load(($("body").html() ?? "").replace(/<[^>]+>/g, " ")).root().text();
+  return squash(text.replace(/\u00ad/g, "").replace(/\u2011/g, "-"));
+}
 
 export const squash = (text: string) => text.replace(/\s+/g, " ").trim();
 

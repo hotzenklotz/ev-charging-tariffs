@@ -51,7 +51,7 @@ const results = await Promise.all(providers.map(async (p) => {
 }));
 
 const dataset = Dataset.parse({
-  schema_version: 1, country: "DE", currency: "EUR", vat_included: true, timezone: "Europe/Berlin", scope: "own_network",
+  schema_version: 1, country: "DE", currency: "EUR", vat_included: true, timezone: "Europe/Berlin",
   providers: providers.map(({ id, name, url }) => ({ id, name, url })),
   tariffs: results.flatMap((r) => r.tariffs),
 });

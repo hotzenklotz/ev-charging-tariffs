@@ -74,8 +74,8 @@ function tariffs(html: string, prices: Reviewed | { valid_from: null; tiles: Rec
         base_fee: tile.monthly_fee ? { amount: tile.monthly_fee, per: "month" } : null,
         energy: [{ price: customer ? tile.customer_price : tile.price, precision: "exact" }],
         blocking_fee: {
-          status: "applies", per_minute: Number(fee[2]) / 100, after_minutes: Number(fee[1]) * 60,
-          max: Number(`${fee[3]}.${fee[4]}`),
+          status: "applies",
+          rules: [{ per_minute: Number(fee[2]) / 100, after_minutes: Number(fee[1]) * 60, max: Number(`${fee[3]}.${fee[4]}`) }],
         },
         source: prices.valid_from ? { url, method: "reviewed" } : { url: adacUrl, method: "third_party" },
       }],

@@ -76,6 +76,58 @@
     "fastned": {
       "status": "ok",
       "last_success": "2026-12-30"
+    },
+    "swm": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "henw": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "enercity": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "tanke": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "n-ergie": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "ladeverbundplus": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "berliner-stadtwerke": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "audi": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "bmw": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "cupra": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "elli": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "mercedes": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "mini": {
+      "status": "ok",
+      "last_success": "2026-12-30"
     }
   }
 }

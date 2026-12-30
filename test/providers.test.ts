@@ -4,6 +4,10 @@ import { test } from "node:test";
 import { parseAldiSued, scriptUrl } from "../src/providers/aldi-sued.ts";
 import { parseAllego } from "../src/providers/allego.ts";
 import { parseAral } from "../src/providers/aral.ts";
+import { parseAudi, parseBmw, parseCupra, parseElli, parseMercedes, parseMini } from "../src/providers/car-brands.ts";
+import {
+  parseBerlinerStadtwerke, parseEnercity, parseHenw, parseLadeverbund, parseNergie, parseSwm, parseTanke,
+} from "../src/providers/city.ts";
 import { parseCitywatt } from "../src/providers/citywatt.ts";
 import { parseElectra } from "../src/providers/electra.ts";
 import { parseEnbw, type Reviewed } from "../src/providers/enbw.ts";
@@ -21,7 +25,7 @@ import { parseTesla } from "../src/providers/tesla.ts";
 import { parseVattenfall } from "../src/providers/vattenfall.ts";
 import type { ParsedTariff } from "../src/schema.ts";
 import { latestArticle, parseAdhocPrice } from "../src/sources/einfacheauto.ts";
-import { NeedsReview, parseAmount, parsePrice } from "../src/util.ts";
+import { germanDate, NeedsReview, pageText, parseAmount, parsePrice } from "../src/util.ts";
 
 // Page excerpts from 2026-12-30
 const html = (name: string) => readFileSync(new URL(`./fixtures/${name}.html`, import.meta.url), "utf8");
@@ -77,7 +81,7 @@ test("EnBW: customer discount, and changed tiles need review", () => {
     "enbw-s": [0.54], "enbw-m": [0.44], "enbw-l": [0.37],
     "enbw-customer-s": [0.48], "enbw-customer-m": [0.39], "enbw-customer-l": [0.33],
   });
-  assert.partialDeepStrictEqual(t[0]!.versions[0]!.blocking_fee, { per_minute: 0.1, after_minutes: 240, max: 12 });
+  assert.partialDeepStrictEqual(t[0]!.versions[0]!.blocking_fee, { rules: [{ per_minute: 0.1, after_minutes: 240, max: 12 }] });
   assert.throws(() => parse(html("enbw").replace("Ladetarif_M.svg", "Ladetarif_M2.svg")), NeedsReview);
   assert.throws(() => parse(html("enbw").replace("Vorteils-Tarif-M-342", "Vorteils-Tarif-M-343")), NeedsReview);
   assert.throws(() => parse(html("enbw").replace("Höhe von 10 %", "Höhe von 5 %")), NeedsReview);
@@ -95,7 +99,7 @@ test("Allego: German table only, with range and blocking fee", () => {
   });
   assert.partialDeepStrictEqual(t[0]!.versions[0]!, {
     base_fee: { amount: 9.99, per: "month" },
-    blocking_fee: { status: "possible", per_minute: 0.25, after_minutes: 45, max: null },
+    blocking_fee: { status: "possible", rules: [{ current: "DC", per_minute: 0.25, after_minutes: 45, max: null }] },
   });
   assert.partialDeepStrictEqual(t[0]!.versions[0]!.energy[2]!, { precision: "range", price_max: 0.6 });
   assert.throws(() => parseAllego(html("allego").replaceAll("Deutschland", "Germany"), html("allego-fee")), /Germany/);
@@ -143,12 +147,13 @@ test("Shell: own stations only, transaction fee only for Basic", () => {
   const t = parseShell(json);
   assert.deepEqual(prices(t), { "shell-basic": [0.52, 0.52], "shell-e-deal": [0.39, 0.39], "shell-adhoc": [] });
   assert.partialDeepStrictEqual(t[0]!.versions[0]!, {
-    base_fee: null, session_fee: 0.35, blocking_fee: { status: "possible", per_minute: 0.15, after_minutes: 60, max: null },
+    base_fee: null, blocking_fee: { status: "possible", rules: [{ current: "DC", per_minute: 0.15, after_minutes: 60, max: null }] },
   });
   assert.equal(t[0]!.versions[0]!.energy[1]!.price_max, 0.62);
   assert.equal(t[1]!.versions[0]!.energy[1]!.price_max, 0.47);
   assert.deepEqual(t[1]!.versions[0]!.base_fee, { amount: 5.99, per: "month" });
-  assert.equal(t[1]!.versions[0]!.session_fee, undefined);
+  assert.deepEqual(t[0]!.versions[0]!.energy.map((e) => e.session_fee), [0.35, 0.35]);
+  assert.deepEqual(t[1]!.versions[0]!.energy.map((e) => e.session_fee), [undefined, undefined]);
   assert.throws(() => parseShell("{}"), /Shell/);
 });
 
@@ -188,8 +193,92 @@ test("einfacheauto: latest article and ad hoc ranges", () => {
   assert.throws(() => price("Unknown"), /Unknown/);
 });
 
-test("provider ids are unique", () => {
+test("municipal utilities: prices", () => {
+  assert.deepEqual(prices(parseSwm(html("swm-card"), html("swm-adhoc"))), {
+    "swm-flex": [0.49, 0.69], "swm-komfort": [0.44, 0.64], "swm-pro": [0.42, 0.54], "swm-adhoc": [0.49, 0.69],
+  });
+  assert.deepEqual(prices(parseBerlinerStadtwerke(html("berliner-stadtwerke"))), { "berliner-stadtwerke-adhoc": [0.55, 0.65] });
+  assert.deepEqual(prices(parseTanke(html("tanke"))), { "tanke-adhoc": [0.49, 0.59] });
+  assert.deepEqual(prices(parseNergie(html("n-ergie"))), { "n-ergie-customer": [0.42, 0.42, 0.52], "n-ergie-adhoc": [0.52, 0.62] });
+  assert.deepEqual(prices(parseLadeverbund(html("ladeverbundplus"))), {
+    "ladeverbundplus-app": [0.55, 0.55, 0.68], "ladeverbundplus-partner": [0.44, 0.44, 0.52],
+  });
+  const relaunch = "<p>Relaunch</p>";
+  for (const parse of [parseBerlinerStadtwerke, parseTanke, parseNergie, parseLadeverbund, parseHenw, parseEnercity])
+    assert.throws(() => parse(relaunch), /not found/);
+  assert.throws(() => parseSwm(relaunch, html("swm-adhoc")), /not found/);
+});
+
+test("municipal utilities: dates and blocking fees", () => {
+  const b = parseBerlinerStadtwerke(html("berliner-stadtwerke"))[0]!.versions[0]!;
+  assert.equal(b.valid_from, "2025-07-01");
+  assert.deepEqual(b.blocking_fee, { status: "applies", rules: [
+    { current: "AC", per_minute: 0.02, after_minutes: 240, max: null, time: { from: "06:00", to: "22:00" } },
+    { current: "DC", per_minute: 0.02, after_minutes: 120, max: 20 },
+  ] });
+  assert.equal(parseNergie(html("n-ergie"))[0]!.versions[0]!.valid_from, "2026-09-01");
+});
+
+test("Hamburger Energiewerke: session fee, but not at high power chargers", () => {
+  assert.deepEqual(parseHenw(html("henw"))[0]!.versions[0]!.energy.map((e) => [e.price, e.session_fee]), [[0.5, 1.99], [0.5, 1.99], [0.72, undefined]]);
+});
+
+test("enercity: announced prices and blocking fee", () => {
+  const t = parseEnercity(html("enercity"));
+  assert.deepEqual(prices(t), { "enercity-fix": [0.47, 0.57], "enercity-smart": [0.42, 0.52] });
+  assert.deepEqual(prices(t, 1), { "enercity-fix": [0.49, 0.59], "enercity-smart": [0.44, 0.54] });
+  assert.equal(t[1]!.versions[1]!.valid_from, "2027-01-01");
+  const fees = (i: number) => {
+    const f = t[0]!.versions[i]!.blocking_fee;
+    return "rules" in f ? f.rules.map((r) => [r.per_minute, r.after_minutes, r.max]) : [];
+  };
+  assert.deepEqual(fees(0), [[0.05, 240, 24], [0.05, 60, 24]]);
+  assert.deepEqual(fees(1), [[0.1, 240, 24], [0.1, 120, 24], [0.1, 60, 24]]);
+});
+
+test("car makers: roaming prices per network", () => {
+  const rules = (ts: ParsedTariff[]) => Object.fromEntries(ts.map((t) => {
+    assert.equal(t.scope, "roaming");
+    const v = t.versions[0]!;
+    return [t.id, [v.base_fee?.amount ?? 0, ...v.energy.map((e) => `${e.current ?? "*"}@${e.network?.id ?? "*"} ${e.price}`)]];
+  }));
+  const adac = html("adac"), today = "2026-12-30";
+  assert.deepEqual(rules(parseBmw(adac, today)), {
+    "bmw-flex": [0],
+    "bmw-active": [4.99, "AC@bmw-partner 0.39", "DC@bmw-partner 0.49"],
+    "bmw-flex-ionity": [5.99, "DC@ionity 0.45"],
+    "bmw-active-ionity": [10.98, "AC@bmw-partner 0.39", "DC@ionity 0.45", "DC@bmw-partner 0.49"],
+  });
+  assert.deepEqual(rules(parseMercedes(adac, today))["mercedes-l"],
+    [9.9, "AC@mercedes-partner 0.49", "DC@mercedes-charging-network 0.39", "DC@ionity 0.44", "DC@mercedes-partner 0.49"]);
+  assert.partialDeepStrictEqual(parseBmw(adac, today)[1]!.versions[0]!.blocking_fee,
+    { status: "possible", rules: [{ per_minute: 0.2, after_minutes: 60, network: { id: "bmw-partner" } }] });
+  assert.throws(() => parseBmw(adac.replaceAll("Partnernetz:", "Neues Netz:"), today), /unknown network/);
+  // The fixture also contains the tariffs of Italy.
+  assert.deepEqual(rules(parseElli(html("elli"))), {
+    "elli-base": [0], "elli-enbw-boost": [3.99, "*@enbw 0.54"], "elli-ionity-ultra": [11.99, "DC@ionity 0.42"],
+    "elli-premium": [17.99, "DC@ionity 0.48", "*@elli-partner 0.55", "AC@* 0.52", "DC@* 0.69"],
+  });
+  assert.deepEqual(rules(parseCupra(html("cupra"))), {
+    "cupra-free": [0], "cupra-ionity-pro": [11.99, "DC@ionity 0.42"],
+    "cupra-premium": [17.99, "AC@* 0.52", "DC@* 0.69", "DC@ionity 0.42", "*@cupra-partner 0.55"],
+  });
+  const cards = html("einfacheauto-cards");
+  assert.deepEqual(rules(parseAudi(cards)), { "audi-pro": [17.99, "AC@* 0.52", "DC@* 0.69", "AC@audi-partner 0.55", "DC@audi-partner 0.55"] });
+  assert.deepEqual(rules(parseMini(cards)), { "mini-active": [4.99, "AC@mini-partner 0.39", "DC@mini-partner 0.49"] });
+  assert.throws(() => parseAudi("<p>Relaunch</p>"), /not found/);
+});
+
+test("German dates and page text", () => {
+  assert.deepEqual(["1. September 2026", "01.07.2025", "15. März 2027"].map(germanDate), ["2026-09-01", "2025-07-01", "2027-03-15"]);
+  assert.throws(() => germanDate("1. Foo 2026"));
+  assert.equal(pageText("<b>AC</b><i>0,49&nbsp;€</i><script>x</script>"), "AC 0,49 €");
+});
+
+test("provider and tariff ids are unique", () => {
   assert.equal(new Set(providers.map((p) => p.id)).size, providers.length);
+  const { tariffs } = JSON.parse(readFileSync(new URL("../data/tariffs.json", import.meta.url), "utf8"));
+  assert.equal(new Set(tariffs.map((t: ParsedTariff) => t.id)).size, tariffs.length);
 });
 
 test("parseAmount rejects ambiguous input", () => {

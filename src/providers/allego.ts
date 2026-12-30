@@ -43,7 +43,9 @@ export function parseAllego(html: string, feeHtml: string): ParsedTariff[] {
           if (!cell) throw new Error(`Allego: ${label} missing for "${header}"`);
           return { ...parsePrice($(cell).find("h4").text()), ...rule };
         }),
-        blocking_fee: { status: "possible", per_minute: parseAmount(`${fee[2]} €`), after_minutes: Number(fee[1]), max: null },
+        blocking_fee: {
+          status: "possible", rules: [{ current: "DC", per_minute: parseAmount(`${fee[2]} €`), after_minutes: Number(fee[1]), max: null }],
+        },
         source: { url, method: "scraped" },
         notes: "Blocking fee only at high power chargers and only for minutes without charging.",
       }],

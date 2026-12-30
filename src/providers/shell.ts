@@ -26,17 +26,18 @@ export function parseShell(json: string): ParsedTariff[] {
     if (blocks.length !== 1 || !m) throw new Error(`Shell: tariff "${name}" not readable`);
     const fee = m[1]!.match(/Monatliche Gebühr: (\d+,\d+ €)/)?.[1];
     if (!fee && !m[1]!.includes("Ohne monatliche Gebühr")) throw new Error(`Shell: base fee of "${name}" not found`);
+    // According to ADAC, the transaction fee only applies to Basic.
+    const session = fee ? {} : { session_fee: parseAmount(sessionFee[1]!) };
     return {
       id, provider: "shell", name, kind: fee ? "subscription" : "registered",
       versions: [{
         valid_from: null,
         base_fee: fee ? { amount: parseAmount(fee), per: "month" } : null,
-        // According to ADAC, the transaction fee only applies to Basic.
-        ...(fee ? {} : { session_fee: parseAmount(sessionFee[1]!) }),
-        energy: [{ ...parsePrice(m[5]!), current: "AC" }, { ...parsePrice(m[2]!), current: "DC" }],
-        blocking_fee: { status: "possible", per_minute: parseAmount(m[3]!), after_minutes: Number(m[4]), max: null },
+        energy: [{ ...parsePrice(m[5]!), current: "AC", ...session }, { ...parsePrice(m[2]!), current: "DC", ...session }],
+        blocking_fee: {
+          status: "possible", rules: [{ current: "DC", per_minute: parseAmount(m[3]!), after_minutes: Number(m[4]), max: null }],
+        },
         source,
-        notes: "Blocking fee only at DC chargers.",
       }],
     };
   };
