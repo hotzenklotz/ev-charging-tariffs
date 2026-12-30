@@ -69,7 +69,7 @@ arrive later than from the provider itself. If a source is not updated for about
 
 ## Operation
 
-`npm ci && npm run update` (Node 24 or later), only some countries with `npm run update -- at ch`, tests with `npm test`.
+`npm ci && npm run update` (Node 24.5 or later), only some countries with `npm run update -- at ch`, tests with `npm test`.
 
 The workflow runs daily and commits changes straight to `main`, there is nothing to approve. Parsers fail rather than guess, and
 amounts outside a plausible range are rejected. In both cases the last known price stays. An issue lists sources that need a review or have failed for three days.

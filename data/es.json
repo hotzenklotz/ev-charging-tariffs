@@ -6,14 +6,49 @@
   "timezone": "Europe/Madrid",
   "providers": [
     {
+      "id": "endesa",
+      "name": "Endesa X Way",
+      "url": "https://www.endesaxway.com/es/es/nuestra-oferta/app-endesaxway-servicio-recarga/tarifas"
+    },
+    {
+      "id": "repsol",
+      "name": "Repsol",
+      "url": "https://www.repsol.es/particulares/vehiculos/movilidad-electrica/pago-por-recarga/"
+    },
+    {
+      "id": "zunder",
+      "name": "Zunder",
+      "url": "https://www.zunder.com/suscripciones/"
+    },
+    {
+      "id": "wenea",
+      "name": "Wenea",
+      "url": "https://wenea.com/carga-con-wenea/tarifas-de-carga/"
+    },
+    {
+      "id": "acciona",
+      "name": "ACCIONA",
+      "url": "https://recarga.acciona.com/es"
+    },
+    {
+      "id": "endolla",
+      "name": "Endolla Barcelona",
+      "url": "https://endolla.barcelona/es/tarifes"
+    },
+    {
+      "id": "eranovum",
+      "name": "Eranovum",
+      "url": "https://eranovum.energy/es/nuestras-tarifas/"
+    },
+    {
+      "id": "ionity",
+      "name": "IONITY",
+      "url": "https://www.ionity.eu/de/abonnements"
+    },
+    {
       "id": "allego",
       "name": "Allego",
       "url": "https://www.allego.eu/de/preisgestaltung/"
-    },
-    {
-      "id": "electra",
-      "name": "Electra",
-      "url": "https://www.go-electra.com/de/price/"
     },
     {
       "id": "fastned",
@@ -21,58 +56,33 @@
       "url": "https://www.fastnedcharging.com/de/laden/tarife"
     },
     {
-      "id": "ionity",
-      "name": "IONITY",
-      "url": "https://www.ionity.eu/de/abonnements"
+      "id": "electra",
+      "name": "Electra",
+      "url": "https://www.go-electra.com/de/price/"
     }
   ],
   "tariffs": [
     {
-      "id": "allego-plus",
-      "provider": "allego",
-      "name": "Allego Plus",
+      "id": "endesa-e-smart",
+      "provider": "endesa",
+      "name": "e-Smart",
       "kind": "subscription",
       "scope": "own_network",
       "versions": [
         {
           "base_fee": {
-            "amount": 9.99,
+            "amount": 2.99,
             "per": "month"
           },
-          "energy": [
-            {
-              "price": 0.39,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "over": 50
-              }
-            },
-            {
-              "price": 0.4,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "up_to": 50
-              }
-            }
-          ],
+          "energy": [],
           "blocking_fee": {
-            "status": "possible",
-            "rules": [
-              {
-                "current": "DC",
-                "per_minute": 0.25,
-                "after_minutes": 45,
-                "max": null
-              }
-            ]
+            "status": "unknown"
           },
           "source": {
-            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "url": "https://www.endesaxway.com/es/es/nuestra-oferta/app-endesaxway-servicio-recarga/tarifas",
             "method": "scraped"
           },
-          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
+          "notes": "20 % off the prices without subscription (e-Flex), which are only shown in the app and depend on the time the session starts.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -80,9 +90,9 @@
       ]
     },
     {
-      "id": "allego-smart",
-      "provider": "allego",
-      "name": "Allego Smart",
+      "id": "repsol-waylet",
+      "provider": "repsol",
+      "name": "Pago por recarga",
       "kind": "registered",
       "scope": "own_network",
       "versions": [
@@ -90,146 +100,39 @@
           "base_fee": null,
           "energy": [
             {
-              "price": 0.49,
+              "price": 0.36,
               "precision": "exact",
-              "current": "DC",
+              "current": "AC",
               "power_kw": {
-                "over": 50
+                "up_to": 22
               }
             },
             {
-              "price": 0.4,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "up_to": 50
-              }
-            }
-          ],
-          "blocking_fee": {
-            "status": "possible",
-            "rules": [
-              {
-                "current": "DC",
-                "per_minute": 0.25,
-                "after_minutes": 45,
-                "max": null
-              }
-            ]
-          },
-          "source": {
-            "url": "https://www.allego.eu/de/preisgestaltung/",
-            "method": "scraped"
-          },
-          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
-          "valid_from": "2026-12-30",
-          "valid_from_basis": "observed",
-          "valid_until": null
-        }
-      ]
-    },
-    {
-      "id": "allego-adhoc",
-      "provider": "allego",
-      "name": "Direkt laden & bezahlen",
-      "kind": "adhoc",
-      "scope": "own_network",
-      "versions": [
-        {
-          "base_fee": null,
-          "energy": [
-            {
-              "price": 0.55,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "over": 50
-              }
-            },
-            {
-              "price": 0.4,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "up_to": 50
-              }
-            }
-          ],
-          "blocking_fee": {
-            "status": "possible",
-            "rules": [
-              {
-                "current": "DC",
-                "per_minute": 0.25,
-                "after_minutes": 45,
-                "max": null
-              }
-            ]
-          },
-          "source": {
-            "url": "https://www.allego.eu/de/preisgestaltung/",
-            "method": "scraped"
-          },
-          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
-          "valid_from": "2026-12-30",
-          "valid_from_basis": "observed",
-          "valid_until": null
-        }
-      ]
-    },
-    {
-      "id": "electra-adhoc",
-      "provider": "electra",
-      "name": "Bank card",
-      "kind": "adhoc",
-      "scope": "own_network",
-      "versions": [
-        {
-          "base_fee": null,
-          "energy": [
-            {
-              "price": 0.64,
+              "price": 0.48,
               "precision": "from",
-              "current": "DC"
-            }
-          ],
-          "blocking_fee": {
-            "status": "unknown"
-          },
-          "source": {
-            "url": "https://www.go-electra.com/de/price/",
-            "method": "scraped"
-          },
-          "valid_from": "2026-12-30",
-          "valid_from_basis": "observed",
-          "valid_until": null
-        }
-      ]
-    },
-    {
-      "id": "electra-app",
-      "provider": "electra",
-      "name": "Electra app",
-      "kind": "registered",
-      "scope": "own_network",
-      "versions": [
-        {
-          "base_fee": null,
-          "energy": [
+              "current": "DC",
+              "power_kw": {
+                "at_least": 50,
+                "below": 150
+              }
+            },
             {
-              "price": 0.44,
-              "price_max": 0.64,
-              "precision": "range",
-              "current": "DC"
+              "price": 0.62,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
             }
           ],
           "blocking_fee": {
             "status": "unknown"
           },
           "source": {
-            "url": "https://www.go-electra.com/de/price/",
+            "url": "https://www.repsol.es/particulares/vehiculos/movilidad-electrica/pago-por-recarga/",
             "method": "scraped"
           },
+          "notes": "Payment with the Waylet app. The page does not mention VAT.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -237,9 +140,9 @@
       ]
     },
     {
-      "id": "electra-essential-monthly",
-      "provider": "electra",
-      "name": "Electra+ Essential (monthly)",
+      "id": "zunder-easy",
+      "provider": "zunder",
+      "name": "Easy",
       "kind": "subscription",
       "scope": "own_network",
       "versions": [
@@ -248,22 +151,15 @@
             "amount": 1.99,
             "per": "month"
           },
-          "energy": [
-            {
-              "price": 0.34,
-              "price_max": 0.54,
-              "precision": "range",
-              "current": "DC"
-            }
-          ],
+          "energy": [],
           "blocking_fee": {
             "status": "unknown"
           },
           "source": {
-            "url": "https://www.go-electra.com/de/price/",
+            "url": "https://www.zunder.com/suscripciones/",
             "method": "scraped"
           },
-          "notes": "Calculated from the app price on the price page, the page about the subscription states 0.39-0.59€.",
+          "notes": "Reduced prices per kWh that differ per station and are only shown in the app, plus 3 % of each payment as credit.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -271,67 +167,26 @@
       ]
     },
     {
-      "id": "electra-essential-annual",
-      "provider": "electra",
-      "name": "Electra+ Essential (annual)",
+      "id": "zunder-pro",
+      "provider": "zunder",
+      "name": "Pro",
       "kind": "subscription",
       "scope": "own_network",
       "versions": [
         {
           "base_fee": {
-            "amount": 19.99,
-            "per": "year"
-          },
-          "energy": [
-            {
-              "price": 0.34,
-              "price_max": 0.54,
-              "precision": "range",
-              "current": "DC"
-            }
-          ],
-          "blocking_fee": {
-            "status": "unknown"
-          },
-          "source": {
-            "url": "https://www.go-electra.com/de/price/",
-            "method": "scraped"
-          },
-          "notes": "Calculated from the app price on the price page, the page about the subscription states 0.39-0.59€.",
-          "valid_from": "2026-12-30",
-          "valid_from_basis": "observed",
-          "valid_until": null
-        }
-      ]
-    },
-    {
-      "id": "electra-smart-monthly",
-      "provider": "electra",
-      "name": "Electra+ Smart (monthly)",
-      "kind": "subscription",
-      "scope": "own_network",
-      "versions": [
-        {
-          "base_fee": {
-            "amount": 4.99,
+            "amount": 11.99,
             "per": "month"
           },
-          "energy": [
-            {
-              "price": 0.24,
-              "price_max": 0.44,
-              "precision": "range",
-              "current": "DC"
-            }
-          ],
+          "energy": [],
           "blocking_fee": {
             "status": "unknown"
           },
           "source": {
-            "url": "https://www.go-electra.com/de/price/",
+            "url": "https://www.zunder.com/suscripciones/",
             "method": "scraped"
           },
-          "notes": "Calculated from the app price on the price page, the page about the subscription states 0.39-0.59€.",
+          "notes": "Reduced prices per kWh that differ per station and are only shown in the app, plus 5 % of each payment as credit.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -339,43 +194,9 @@
       ]
     },
     {
-      "id": "electra-smart-annual",
-      "provider": "electra",
-      "name": "Electra+ Smart (annual)",
-      "kind": "subscription",
-      "scope": "own_network",
-      "versions": [
-        {
-          "base_fee": {
-            "amount": 49.99,
-            "per": "year"
-          },
-          "energy": [
-            {
-              "price": 0.24,
-              "price_max": 0.44,
-              "precision": "range",
-              "current": "DC"
-            }
-          ],
-          "blocking_fee": {
-            "status": "unknown"
-          },
-          "source": {
-            "url": "https://www.go-electra.com/de/price/",
-            "method": "scraped"
-          },
-          "notes": "Calculated from the app price on the price page, the page about the subscription states 0.39-0.59€.",
-          "valid_from": "2026-12-30",
-          "valid_from_basis": "observed",
-          "valid_until": null
-        }
-      ]
-    },
-    {
-      "id": "fastned-adhoc",
-      "provider": "fastned",
-      "name": "Standardpreis",
+      "id": "wenea-adhoc",
+      "provider": "wenea",
+      "name": "Sin suscripción",
       "kind": "adhoc",
       "scope": "own_network",
       "versions": [
@@ -383,18 +204,38 @@
           "base_fee": null,
           "energy": [
             {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 43
+              }
+            },
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
               "price": 0.59,
               "precision": "exact",
-              "current": "DC"
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
             }
           ],
           "blocking_fee": {
             "status": "unknown"
           },
           "source": {
-            "url": "https://www.fastnedcharging.com/de/laden/tarife",
+            "url": "https://wenea.com/carga-con-wenea/tarifas-de-carga/",
             "method": "scraped"
           },
+          "notes": "Stations run together with other companies may have different prices. The page does not mention VAT.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -402,9 +243,217 @@
       ]
     },
     {
-      "id": "fastned-app",
-      "provider": "fastned",
-      "name": "Fastned app",
+      "id": "wenea-everyday-monthly",
+      "provider": "wenea",
+      "name": "Wenea Everyday",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 8.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.29,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 43
+              }
+            },
+            {
+              "price": 0.37,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://wenea.com/suscripciones/",
+            "method": "scraped"
+          },
+          "notes": "Only at participating stations, according to Wenea its own network.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "wenea-everyday-annual",
+      "provider": "wenea",
+      "name": "Wenea Everyday (anual)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 89.9,
+            "per": "year"
+          },
+          "energy": [
+            {
+              "price": 0.29,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 43
+              }
+            },
+            {
+              "price": 0.37,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://wenea.com/suscripciones/",
+            "method": "scraped"
+          },
+          "notes": "Only at participating stations, according to Wenea its own network.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "wenea-mystation-monthly",
+      "provider": "wenea",
+      "name": "Wenea MyStation",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 16.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.29,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 43
+              }
+            },
+            {
+              "price": 0.37,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://wenea.com/suscripciones/",
+            "method": "scraped"
+          },
+          "notes": "Only at participating stations, according to Wenea its own network. At one compatible station of your choice the price is 0.25 €/kWh.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "wenea-mystation-annual",
+      "provider": "wenea",
+      "name": "Wenea MyStation (anual)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 169.9,
+            "per": "year"
+          },
+          "energy": [
+            {
+              "price": 0.29,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 43
+              }
+            },
+            {
+              "price": 0.37,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://wenea.com/suscripciones/",
+            "method": "scraped"
+          },
+          "notes": "Only at participating stations, according to Wenea its own network. At one compatible station of your choice the price is 0.25 €/kWh.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "acciona-app",
+      "provider": "acciona",
+      "name": "Tarifas VE",
       "kind": "registered",
       "scope": "own_network",
       "versions": [
@@ -412,19 +461,28 @@
           "base_fee": null,
           "energy": [
             {
-              "price": 0.53,
+              "price": 0.35,
               "precision": "exact",
-              "current": "DC"
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "power_kw": {
+                "over": 22
+              }
             }
           ],
           "blocking_fee": {
             "status": "unknown"
           },
           "source": {
-            "url": "https://www.fastnedcharging.com/de/laden/tarife",
+            "url": "https://recarga.acciona.com/es",
             "method": "scraped"
           },
-          "notes": "10 % off the standard price, rounded.",
+          "notes": "Payment with the app of ACCIONA.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -432,32 +490,339 @@
       ]
     },
     {
-      "id": "fastned-gold",
-      "provider": "fastned",
-      "name": "Gold Member",
+      "id": "endolla-one",
+      "provider": "endolla",
+      "name": "EndollaOne",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.35,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 7.2
+              }
+            },
+            {
+              "price": 0.4,
+              "precision": "exact",
+              "power_kw": {
+                "over": 7.2,
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "power_kw": {
+                "at_least": 50,
+                "up_to": 160
+              }
+            },
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "power_kw": {
+                "over": 160
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "over": 7.2,
+                  "up_to": 22
+                },
+                "per_minute": 0.5,
+                "after_minutes": 70,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "at_least": 50,
+                  "up_to": 160
+                },
+                "per_minute": 0.5,
+                "after_minutes": 70,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 160
+                },
+                "per_minute": 0.5,
+                "after_minutes": 40,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://endolla.barcelona/es/tarifes",
+            "method": "scraped"
+          },
+          "notes": "The fee applies on the street after the maximum time plus 10 minutes of grace. Up to 7.2 kW: car parks of BSM and motorcycles.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "endolla-vehicles",
+      "provider": "endolla",
+      "name": "Subscripción Endolla Vehículos",
       "kind": "subscription",
       "scope": "own_network",
       "versions": [
         {
           "base_fee": {
-            "amount": 5.99,
+            "amount": 2.1,
             "per": "month"
           },
           "energy": [
             {
+              "price": 0.25,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 7.2
+              }
+            },
+            {
+              "price": 0.3,
+              "precision": "exact",
+              "power_kw": {
+                "over": 7.2,
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.35,
+              "precision": "exact",
+              "power_kw": {
+                "at_least": 50,
+                "up_to": 160
+              }
+            },
+            {
               "price": 0.41,
               "precision": "exact",
-              "current": "DC"
+              "power_kw": {
+                "over": 160
+              }
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "over": 7.2,
+                  "up_to": 22
+                },
+                "per_minute": 0.5,
+                "after_minutes": 70,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "at_least": 50,
+                  "up_to": 160
+                },
+                "per_minute": 0.5,
+                "after_minutes": 70,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 160
+                },
+                "per_minute": 0.5,
+                "after_minutes": 40,
+                "max": null
+              }
+            ]
           },
           "source": {
-            "url": "https://www.fastnedcharging.com/de/laden/tarife",
+            "url": "https://endolla.barcelona/es/tarifes",
             "method": "scraped"
           },
-          "notes": "The base fee is a promotion until 31. Januar 2027.",
+          "notes": "The fee applies on the street after the maximum time plus 10 minutes of grace. Up to 7.2 kW: car parks of BSM and motorcycles.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eranovum-app",
+      "provider": "eranovum",
+      "name": "App Eranovum",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.35,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "time": {
+                "from": "09:00",
+                "to": "16:00"
+              }
+            },
+            {
+              "price": 0.38,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "time": {
+                "from": "16:00",
+                "to": "09:00"
+              }
+            },
+            {
+              "price": 0.4,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 30,
+                "up_to": 30
+              },
+              "time": {
+                "from": "09:00",
+                "to": "16:00"
+              }
+            },
+            {
+              "price": 0.42,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 30,
+                "up_to": 30
+              },
+              "time": {
+                "from": "16:00",
+                "to": "09:00"
+              }
+            },
+            {
+              "price": 0.43,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 50,
+                "up_to": 90
+              },
+              "time": {
+                "from": "09:00",
+                "to": "16:00"
+              }
+            },
+            {
+              "price": 0.46,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 50,
+                "up_to": 90
+              },
+              "time": {
+                "from": "16:00",
+                "to": "09:00"
+              }
+            },
+            {
+              "price": 0.46,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 100,
+                "below": 150
+              },
+              "time": {
+                "from": "09:00",
+                "to": "16:00"
+              }
+            },
+            {
+              "price": 0.5,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 100,
+                "below": 150
+              },
+              "time": {
+                "from": "16:00",
+                "to": "09:00"
+              }
+            },
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              },
+              "time": {
+                "from": "09:00",
+                "to": "16:00"
+              }
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              },
+              "time": {
+                "from": "16:00",
+                "to": "09:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.12,
+                "after_minutes": 30,
+                "after_charging": true,
+                "max": null,
+                "time": {
+                  "from": "08:00",
+                  "to": "00:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.25,
+                "after_minutes": 30,
+                "after_charging": true,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://eranovum.energy/es/nuestras-tarifas/",
+            "method": "scraped"
+          },
+          "notes": "The AC idle fee starts after 30 minutes at busy stations and after 90 minutes at the others. The page does not mention VAT.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -710,6 +1075,443 @@
             "url": "https://www.ionity.eu/de/abonnements",
             "method": "scraped"
           },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "allego-plus",
+      "provider": "allego",
+      "name": "Allego Plus",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.4,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.25,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "method": "scraped"
+          },
+          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "allego-smart",
+      "provider": "allego",
+      "name": "Allego Smart",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.4,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.25,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "method": "scraped"
+          },
+          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "allego-adhoc",
+      "provider": "allego",
+      "name": "Direkt laden & bezahlen",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.4,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.25,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "method": "scraped"
+          },
+          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "fastned-adhoc",
+      "provider": "fastned",
+      "name": "Standardpreis",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.fastnedcharging.com/de/laden/tarife",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "fastned-app",
+      "provider": "fastned",
+      "name": "Fastned app",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.53,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.fastnedcharging.com/de/laden/tarife",
+            "method": "scraped"
+          },
+          "notes": "10 % off the standard price, rounded.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "fastned-gold",
+      "provider": "fastned",
+      "name": "Gold Member",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 5.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.41,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.fastnedcharging.com/de/laden/tarife",
+            "method": "scraped"
+          },
+          "notes": "The base fee is a promotion until 31. Januar 2027.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "electra-adhoc",
+      "provider": "electra",
+      "name": "Bank card",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.64,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "electra-app",
+      "provider": "electra",
+      "name": "Electra app",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.44,
+              "price_max": 0.64,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "electra-essential-monthly",
+      "provider": "electra",
+      "name": "Electra+ Essential (monthly)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 1.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.34,
+              "price_max": 0.54,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "notes": "Calculated from the app price on the price page, the page about the subscription states 0.39-0.59€.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "electra-essential-annual",
+      "provider": "electra",
+      "name": "Electra+ Essential (annual)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 19.99,
+            "per": "year"
+          },
+          "energy": [
+            {
+              "price": 0.34,
+              "price_max": 0.54,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "notes": "Calculated from the app price on the price page, the page about the subscription states 0.39-0.59€.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "electra-smart-monthly",
+      "provider": "electra",
+      "name": "Electra+ Smart (monthly)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 4.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.24,
+              "price_max": 0.44,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "notes": "Calculated from the app price on the price page, the page about the subscription states 0.39-0.59€.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "electra-smart-annual",
+      "provider": "electra",
+      "name": "Electra+ Smart (annual)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 49.99,
+            "per": "year"
+          },
+          "energy": [
+            {
+              "price": 0.24,
+              "price_max": 0.44,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "notes": "Calculated from the app price on the price page, the page about the subscription states 0.39-0.59€.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null

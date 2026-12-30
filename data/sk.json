@@ -6,12 +6,860 @@
   "timezone": "Europe/Bratislava",
   "providers": [
     {
+      "id": "zse-drive",
+      "name": "ZSE Drive",
+      "url": "https://zsedrive.sk/"
+    },
+    {
+      "id": "greenway",
+      "name": "GreenWay",
+      "url": "https://greenwaynetwork.com/sk/cennik/"
+    },
+    {
+      "id": "ejoin",
+      "name": "ejoin GO",
+      "url": "https://ejoin.eu/cennik"
+    },
+    {
+      "id": "omv",
+      "name": "OMV eMotion",
+      "url": "https://www.omv.sk/sk/mobilita/omv-emotion/cennik-omv-emotion"
+    },
+    {
+      "id": "shell",
+      "name": "Shell Recharge",
+      "url": "https://www.shell.sk/nabijanie/cennik.html"
+    },
+    {
+      "id": "mol",
+      "name": "MOL Plugee (Slovnaft)",
+      "url": "https://molplugee.sk/sk/cena"
+    },
+    {
       "id": "ionity",
       "name": "IONITY",
       "url": "https://www.ionity.eu/de/abonnements"
     }
   ],
   "tariffs": [
+    {
+      "id": "zse-drive-eco",
+      "provider": "zse-drive",
+      "name": "ECO",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 100
+              }
+            },
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.05,
+                "after_minutes": 180,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "below": 100
+                },
+                "per_minute": 0.05,
+                "after_minutes": 90,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "at_least": 100
+                },
+                "per_minute": 0.05,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://motor.sk/nabijacie-stanice/",
+            "method": "third_party"
+          },
+          "notes": "The blocking fee is 3 € for every hour or part of it. Stations marked \"DriveX\" cost more, the source does not state their price.",
+          "valid_from": "2026-12-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "zse-drive-guest",
+      "provider": "zse-drive",
+      "name": "GUEST",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 100
+              }
+            },
+            {
+              "price": 0.69,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.05,
+                "after_minutes": 180,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "below": 100
+                },
+                "per_minute": 0.05,
+                "after_minutes": 90,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "at_least": 100
+                },
+                "per_minute": 0.05,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://motor.sk/nabijacie-stanice/",
+            "method": "third_party"
+          },
+          "notes": "The blocking fee is 3 € for every hour or part of it. Stations marked \"DriveX\" cost more, the source does not state their price.",
+          "valid_from": "2026-12-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "greenway-standard",
+      "provider": "greenway",
+      "name": "Energia Standard",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 25
+              }
+            },
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 25,
+                "up_to": 100
+              }
+            },
+            {
+              "price": 0.69,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 180,
+                "max": null,
+                "time": {
+                  "from": "08:00",
+                  "to": "20:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.1,
+                "after_minutes": 90,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://greenwaynetwork.com/sk/cennik/",
+            "method": "scraped"
+          },
+          "notes": "Own stations only, partner stations may have other prices. Regular price, the page currently also shows a reduced one.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "greenway-smart",
+      "provider": "greenway",
+      "name": "Energia Smart",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 2.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.29,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 25
+              }
+            },
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 25,
+                "up_to": 100
+              }
+            },
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 180,
+                "max": null,
+                "time": {
+                  "from": "08:00",
+                  "to": "20:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.1,
+                "after_minutes": 90,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://greenwaynetwork.com/sk/cennik/",
+            "method": "scraped"
+          },
+          "notes": "Own stations only, partner stations may have other prices. Regular price, the page currently also shows a reduced one.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "greenway-plus",
+      "provider": "greenway",
+      "name": "Energia Plus",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.9,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.29,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 25
+              }
+            },
+            {
+              "price": 0.42,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 25,
+                "up_to": 100
+              }
+            },
+            {
+              "price": 0.42,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 180,
+                "max": null,
+                "time": {
+                  "from": "08:00",
+                  "to": "20:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.1,
+                "after_minutes": 90,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://greenwaynetwork.com/sk/cennik/",
+            "method": "scraped"
+          },
+          "notes": "Own stations only, partner stations may have other prices. The monthly fee includes 25 kWh, the prices apply after that. Regular price, the page currently also shows a reduced one.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "greenway-max",
+      "provider": "greenway",
+      "name": "Energia Max",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 19.9,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.29,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 25
+              }
+            },
+            {
+              "price": 0.4,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 25,
+                "up_to": 100
+              }
+            },
+            {
+              "price": 0.4,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 180,
+                "max": null,
+                "time": {
+                  "from": "08:00",
+                  "to": "20:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.1,
+                "after_minutes": 90,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://greenwaynetwork.com/sk/cennik/",
+            "method": "scraped"
+          },
+          "notes": "Own stations only, partner stations may have other prices. The monthly fee includes 50 kWh, the prices apply after that. Regular price, the page currently also shows a reduced one.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "greenway-premium",
+      "provider": "greenway",
+      "name": "Energia Premium",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 56.9,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.29,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 25
+              }
+            },
+            {
+              "price": 0.38,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 25,
+                "up_to": 100
+              }
+            },
+            {
+              "price": 0.38,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 180,
+                "max": null,
+                "time": {
+                  "from": "08:00",
+                  "to": "20:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.1,
+                "after_minutes": 90,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://greenwaynetwork.com/sk/cennik/",
+            "method": "scraped"
+          },
+          "notes": "Own stations only, partner stations may have other prices. The monthly fee includes 150 kWh, the prices apply after that. Regular price, the page currently also shows a reduced one.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ejoin-registered",
+      "provider": "ejoin",
+      "name": "ejoin GO",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.28,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.38,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://ejoin.eu/cennik",
+            "method": "scraped"
+          },
+          "notes": "Partner stations may have other prices. Some locations charge a parking fee, which is only shown in the app.",
+          "valid_from": "2026-11-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "omv-flow",
+      "provider": "omv",
+      "name": "eMotion Flow",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.49,
+              "price_max": 0.59,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.07,
+                "after_minutes": 120,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.omv.sk/sk/mobilita/omv-emotion/cennik-omv-emotion",
+            "method": "scraped"
+          },
+          "notes": "Above 50 kW: 0.49 € at \"Destination\" locations such as BILLA, 0.59 € at \"On the go\" locations (OMV fuel stations and motorway rest areas).",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "omv-boost",
+      "provider": "omv",
+      "name": "eMotion Boost",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 3.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.44,
+              "price_max": 0.54,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.07,
+                "after_minutes": 120,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.omv.sk/sk/mobilita/omv-emotion/cennik-omv-emotion",
+            "method": "scraped"
+          },
+          "notes": "Above 50 kW: 0.44 € at \"Destination\" locations such as BILLA, 0.54 € at \"On the go\" locations (OMV fuel stations and motorway rest areas).",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "omv-adhoc",
+      "provider": "omv",
+      "name": "eMotion Start",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.54,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.59,
+              "price_max": 0.69,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.07,
+                "after_minutes": 120,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.omv.sk/sk/mobilita/omv-emotion/cennik-omv-emotion",
+            "method": "scraped"
+          },
+          "notes": "Above 50 kW: 0.59 € at \"Destination\" locations such as BILLA, 0.69 € at \"On the go\" locations (OMV fuel stations and motorway rest areas).",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "shell-adhoc",
+      "provider": "shell",
+      "name": "Ad hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.63,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.shell.sk/nabijanie/cennik.html",
+            "method": "scraped"
+          },
+          "notes": "The page states the price per location, it is the same at all 16 of them.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "mol-registered",
+      "provider": "mol",
+      "name": "Registrovaný používateľ",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 25
+              }
+            },
+            {
+              "price": 0.54,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 100
+              }
+            },
+            {
+              "price": 0.54,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.01,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://molplugee.sk/sk/cena",
+            "method": "scraped"
+          },
+          "notes": "Paid in the app or on the website. At the till of the fuel station, packages of 20 or 40 kWh are sold at a higher price.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "mol-adhoc",
+      "provider": "mol",
+      "name": "Neregistrovaný používateľ",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.42,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 25
+              }
+            },
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 100
+              }
+            },
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.01,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://molplugee.sk/sk/cena",
+            "method": "scraped"
+          },
+          "notes": "Paid in the app or on the website. At the till of the fuel station, packages of 20 or 40 kWh are sold at a higher price.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
     {
       "id": "ionity-direct",
       "provider": "ionity",

@@ -6,139 +6,66 @@
   "timezone": "Europe/Oslo",
   "providers": [
     {
-      "id": "allego",
-      "name": "Allego",
-      "url": "https://www.allego.eu/de/preisgestaltung/"
+      "id": "eviny",
+      "name": "Eviny",
+      "url": "https://hurtiglading.eviny.no/"
+    },
+    {
+      "id": "recharge",
+      "name": "Recharge",
+      "url": "https://rechargeinfra.com/no/priser/"
+    },
+    {
+      "id": "kople",
+      "name": "Kople",
+      "url": "https://www.kople.no/veiledning/ladepris-detaljert-info/"
+    },
+    {
+      "id": "circlek",
+      "name": "Circle K",
+      "url": "https://www.circlek.no/lading/ladepriser"
+    },
+    {
+      "id": "mer",
+      "name": "Mer",
+      "url": "https://no.mer.eco/ladenettverk/priser/"
     },
     {
       "id": "ionity",
       "name": "IONITY",
       "url": "https://www.ionity.eu/de/abonnements"
+    },
+    {
+      "id": "st1",
+      "name": "St1",
+      "url": "https://st1.no/privat/produkter/lading"
+    },
+    {
+      "id": "ishavsveien",
+      "name": "Ishavsveien",
+      "url": "https://www.ishavsveien.no/priser/"
+    },
+    {
+      "id": "ragde",
+      "name": "Ragde Charge",
+      "url": "https://ragde.no/charge/"
+    },
+    {
+      "id": "trondheim",
+      "name": "Trondheim kommune",
+      "url": "https://www.trondheim.kommune.no/parkering/innhold/parkere/elbil/"
+    },
+    {
+      "id": "allego",
+      "name": "Allego",
+      "url": "https://www.allego.eu/de/preisgestaltung/"
     }
   ],
   "tariffs": [
     {
-      "id": "allego-plus",
-      "provider": "allego",
-      "name": "Allego Plus",
-      "kind": "subscription",
-      "scope": "own_network",
-      "versions": [
-        {
-          "base_fee": {
-            "amount": 9.99,
-            "per": "month",
-            "currency": "EUR"
-          },
-          "energy": [
-            {
-              "price": 4.9,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "over": 50
-              }
-            },
-            {
-              "price": 3.15,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "up_to": 50
-              }
-            },
-            {
-              "price": 3,
-              "precision": "exact",
-              "current": "AC",
-              "power_kw": {
-                "up_to": 22
-              }
-            }
-          ],
-          "blocking_fee": {
-            "status": "possible",
-            "rules": [
-              {
-                "current": "DC",
-                "per_minute": 1.738,
-                "after_minutes": 45,
-                "max": null
-              }
-            ]
-          },
-          "source": {
-            "url": "https://www.allego.eu/de/preisgestaltung/",
-            "method": "scraped"
-          },
-          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
-          "valid_from": "2026-12-30",
-          "valid_from_basis": "observed",
-          "valid_until": null
-        }
-      ]
-    },
-    {
-      "id": "allego-smart",
-      "provider": "allego",
-      "name": "Allego Smart",
-      "kind": "registered",
-      "scope": "own_network",
-      "versions": [
-        {
-          "base_fee": null,
-          "energy": [
-            {
-              "price": 6.6,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "over": 50
-              }
-            },
-            {
-              "price": 4.3,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "up_to": 50
-              }
-            },
-            {
-              "price": 3,
-              "precision": "exact",
-              "current": "AC",
-              "power_kw": {
-                "up_to": 22
-              }
-            }
-          ],
-          "blocking_fee": {
-            "status": "possible",
-            "rules": [
-              {
-                "current": "DC",
-                "per_minute": 1.738,
-                "after_minutes": 45,
-                "max": null
-              }
-            ]
-          },
-          "source": {
-            "url": "https://www.allego.eu/de/preisgestaltung/",
-            "method": "scraped"
-          },
-          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
-          "valid_from": "2026-12-30",
-          "valid_from_basis": "observed",
-          "valid_until": null
-        }
-      ]
-    },
-    {
-      "id": "allego-adhoc",
-      "provider": "allego",
-      "name": "Direkt laden & bezahlen",
+      "id": "eviny-adhoc",
+      "provider": "eviny",
+      "name": "Ad hoc",
       "kind": "adhoc",
       "scope": "own_network",
       "versions": [
@@ -146,46 +73,439 @@
           "base_fee": null,
           "energy": [
             {
-              "price": 7,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "over": 50
-              }
-            },
-            {
-              "price": 4.49,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "up_to": 50
-              }
-            },
-            {
-              "price": 3,
+              "price": 4.99,
               "precision": "exact",
               "current": "AC",
               "power_kw": {
                 "up_to": 22
               }
+            },
+            {
+              "price": 7.29,
+              "precision": "exact",
+              "current": "DC"
             }
           ],
           "blocking_fee": {
-            "status": "possible",
-            "rules": [
-              {
-                "current": "DC",
-                "per_minute": 1.738,
-                "after_minutes": 45,
-                "max": null
-              }
-            ]
+            "status": "unknown"
           },
           "source": {
-            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "url": "https://hurtiglading.eviny.no/",
             "method": "scraped"
           },
-          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
+          "notes": "The Bilkraft app shows the current price per station.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "recharge-adhoc",
+      "provider": "recharge",
+      "name": "Drop-in",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 6.49,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 7.49,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 7.49,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://rechargeinfra.com/no/priser/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "recharge-flow",
+      "provider": "recharge",
+      "name": "Recharge Flow",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 6.49,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 7.49,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 7.49,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://rechargeinfra.com/no/priser/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "recharge-move",
+      "provider": "recharge",
+      "name": "Recharge Move",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 69,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 5.39,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 5.39,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://rechargeinfra.com/no/abonnement/",
+            "method": "scraped"
+          },
+          "notes": "Only applies to rapid chargers. Existing subscribers keep the price from the time they signed up.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "kople-adhoc",
+      "provider": "kople",
+      "name": "Drop-in",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 6.89,
+              "precision": "exact",
+              "power_kw": {
+                "below": 47
+              }
+            },
+            {
+              "price": 7.89,
+              "precision": "exact",
+              "power_kw": {
+                "at_least": 47
+              }
+            },
+            {
+              "price": 4.99,
+              "precision": "exact",
+              "power_kw": {
+                "at_least": 47
+              },
+              "time": {
+                "from": "00:00",
+                "to": "06:00"
+              }
+            },
+            {
+              "price": 5.49,
+              "precision": "exact",
+              "power_kw": {
+                "below": 47
+              },
+              "location": {
+                "id": "no4",
+                "name": "Nord-Norge (NO4)"
+              }
+            },
+            {
+              "price": 6.49,
+              "precision": "exact",
+              "power_kw": {
+                "at_least": 47
+              },
+              "location": {
+                "id": "no4",
+                "name": "Nord-Norge (NO4)"
+              }
+            },
+            {
+              "price": 4.99,
+              "precision": "exact",
+              "power_kw": {
+                "at_least": 47
+              },
+              "location": {
+                "id": "no4",
+                "name": "Nord-Norge (NO4)"
+              },
+              "time": {
+                "from": "00:00",
+                "to": "06:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.kople.no/veiledning/ladepris-detaljert-info/",
+            "method": "scraped"
+          },
+          "notes": "Only at Kople's own stations, not at those it runs for others. According to Kople, prices can vary by season and location.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "kople-app",
+      "provider": "kople",
+      "name": "Kople app/RFID",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 6.59,
+              "precision": "exact",
+              "power_kw": {
+                "below": 47
+              }
+            },
+            {
+              "price": 7.59,
+              "precision": "exact",
+              "power_kw": {
+                "at_least": 47
+              }
+            },
+            {
+              "price": 4.99,
+              "precision": "exact",
+              "power_kw": {
+                "at_least": 47
+              },
+              "time": {
+                "from": "00:00",
+                "to": "06:00"
+              }
+            },
+            {
+              "price": 5.19,
+              "precision": "exact",
+              "power_kw": {
+                "below": 47
+              },
+              "location": {
+                "id": "no4",
+                "name": "Nord-Norge (NO4)"
+              }
+            },
+            {
+              "price": 6.19,
+              "precision": "exact",
+              "power_kw": {
+                "at_least": 47
+              },
+              "location": {
+                "id": "no4",
+                "name": "Nord-Norge (NO4)"
+              }
+            },
+            {
+              "price": 4.99,
+              "precision": "exact",
+              "power_kw": {
+                "at_least": 47
+              },
+              "location": {
+                "id": "no4",
+                "name": "Nord-Norge (NO4)"
+              },
+              "time": {
+                "from": "00:00",
+                "to": "06:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.kople.no/veiledning/ladepris-detaljert-info/",
+            "method": "scraped"
+          },
+          "notes": "Only at Kople's own stations, not at those it runs for others. According to Kople, prices can vary by season and location.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "circlek-adhoc",
+      "provider": "circlek",
+      "name": "Drop-in",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 7.89,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.circlek.no/lading/ladepriser",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "circlek-extra",
+      "provider": "circlek",
+      "name": "Circle K extra",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 7.59,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.circlek.no/lading/ladepriser",
+            "method": "scraped"
+          },
+          "notes": "For members of the free Circle K extra programme, not for business customers.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "mer-adhoc",
+      "provider": "mer",
+      "name": "Drop-in",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 5.49,
+              "precision": "exact",
+              "power_kw": {
+                "below": 50
+              }
+            },
+            {
+              "price": 6.99,
+              "precision": "exact",
+              "power_kw": {
+                "at_least": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://no.mer.eco/ladenettverk/priser/",
+            "method": "scraped"
+          },
+          "notes": "The same with the app or a charging tag. Members of Coop get 5 to 10 % back as a bonus.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -438,6 +758,396 @@
             "url": "https://www.ionity.eu/de/abonnements",
             "method": "scraped"
           },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "st1-app",
+      "provider": "st1",
+      "name": "Snarveien-appen",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 4.99,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://st1.no/privat/produkter/lading",
+            "method": "scraped"
+          },
+          "notes": "Only in the app. The page does not state the price for payment by card.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ishavsveien-app",
+      "provider": "ishavsveien",
+      "name": "Kople app",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 4.25,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 50,
+                "up_to": 120
+              }
+            },
+            {
+              "price": 4.75,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.ishavsveien.no/priser/",
+            "method": "scraped"
+          },
+          "notes": "The page only states the price for 22 kW that applies from 2027-01-01.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 4.25,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 4.25,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 50,
+                "up_to": 120
+              }
+            },
+            {
+              "price": 4.75,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.ishavsveien.no/priser/",
+            "method": "scraped"
+          },
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ragde-adhoc",
+      "provider": "ragde",
+      "name": "Ragde Charge",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 4.49,
+              "precision": "from",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "location": {
+                "id": "south",
+                "name": "Oslo & Sør-Norge"
+              }
+            },
+            {
+              "price": 3.99,
+              "precision": "from",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "location": {
+                "id": "north",
+                "name": "Nord & Midt Norge"
+              }
+            },
+            {
+              "price": 7.49,
+              "precision": "from",
+              "current": "DC",
+              "location": {
+                "id": "south",
+                "name": "Oslo & Sør-Norge"
+              }
+            },
+            {
+              "price": 6.49,
+              "precision": "from",
+              "current": "DC",
+              "location": {
+                "id": "north",
+                "name": "Nord & Midt Norge"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://ragde.no/charge/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "trondheim-current",
+      "provider": "trondheim",
+      "name": "Current",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 3.5,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 6.1,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.trondheim.kommune.no/parkering/innhold/parkere/elbil/",
+            "method": "scraped"
+          },
+          "notes": "With the app or a charging tag of Current, other apps may add a surcharge. Parking is charged separately.",
+          "valid_from": "2026-09-16",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "allego-plus",
+      "provider": "allego",
+      "name": "Allego Plus",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.99,
+            "per": "month",
+            "currency": "EUR"
+          },
+          "energy": [
+            {
+              "price": 4.9,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 3.15,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 3,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 1.738,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "method": "scraped"
+          },
+          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "allego-smart",
+      "provider": "allego",
+      "name": "Allego Smart",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 6.6,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 4.3,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 3,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 1.738,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "method": "scraped"
+          },
+          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "allego-adhoc",
+      "provider": "allego",
+      "name": "Direkt laden & bezahlen",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 7,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 4.49,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 3,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 1.738,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "method": "scraped"
+          },
+          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null

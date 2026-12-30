@@ -5,7 +5,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": ">=24.5"
   },
   "scripts": {
     "update": "node --max-http-header-size=65536 src/update.ts",

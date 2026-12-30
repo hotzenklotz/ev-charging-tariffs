@@ -6,9 +6,74 @@
   "timezone": "Europe/London",
   "providers": [
     {
-      "id": "allego",
-      "name": "Allego",
-      "url": "https://www.allego.eu/de/preisgestaltung/"
+      "id": "ubitricity",
+      "name": "Shell Recharge On-Street (ubitricity)",
+      "url": "https://ubitricity.com/en/driver/pricing/"
+    },
+    {
+      "id": "instavolt",
+      "name": "InstaVolt",
+      "url": "https://instavolt.co.uk/pricing-terms-and-conditions/"
+    },
+    {
+      "id": "mfg",
+      "name": "MFG EV Power",
+      "url": "https://www.motorfuelgroup.com/ev-power/"
+    },
+    {
+      "id": "bppulse",
+      "name": "bp pulse",
+      "url": "https://www.bppulse.com/en-gb"
+    },
+    {
+      "id": "gridserve",
+      "name": "Gridserve",
+      "url": "https://www.gridserve.com/pricing-2/"
+    },
+    {
+      "id": "shell",
+      "name": "Shell Recharge",
+      "url": "https://www.shell.co.uk/electric-vehicle-charging/shell-recharge-pricing.html"
+    },
+    {
+      "id": "osprey",
+      "name": "Osprey Charging",
+      "url": "https://www.ospreycharging.co.uk/pricing-and-payment"
+    },
+    {
+      "id": "believ",
+      "name": "Believ",
+      "url": "https://www.believ.com/drivers/pricing/"
+    },
+    {
+      "id": "beev",
+      "name": "Be.EV",
+      "url": "https://be-ev.co.uk/charging/pricing/"
+    },
+    {
+      "id": "chargy",
+      "name": "char.gy",
+      "url": "https://char.gy/pricing"
+    },
+    {
+      "id": "lidl",
+      "name": "Lidl",
+      "url": "https://www.lidl.co.uk/c/electric-vehicle-charging/s10049808"
+    },
+    {
+      "id": "smart-charge",
+      "name": "Smart Charge (Sainsbury's)",
+      "url": "https://smartcharge.co.uk/"
+    },
+    {
+      "id": "evyve",
+      "name": "evyve",
+      "url": "https://evyve.co.uk/pricing/"
+    },
+    {
+      "id": "ionity",
+      "name": "IONITY",
+      "url": "https://www.ionity.eu/de/abonnements"
     },
     {
       "id": "fastned",
@@ -16,40 +81,61 @@
       "url": "https://www.fastnedcharging.com/de/laden/tarife"
     },
     {
-      "id": "ionity",
-      "name": "IONITY",
-      "url": "https://www.ionity.eu/de/abonnements"
+      "id": "arnold-clark",
+      "name": "Arnold Clark Charge",
+      "url": "https://www.arnoldclark.com/charge"
+    },
+    {
+      "id": "allego",
+      "name": "Allego",
+      "url": "https://www.allego.eu/de/preisgestaltung/"
     }
   ],
   "tariffs": [
     {
-      "id": "allego-plus",
-      "provider": "allego",
-      "name": "Allego Plus",
-      "kind": "subscription",
+      "id": "ubitricity-adhoc",
+      "provider": "ubitricity",
+      "name": "Contactless / QR Code",
+      "kind": "adhoc",
       "scope": "own_network",
       "versions": [
         {
-          "base_fee": {
-            "amount": 9.99,
-            "per": "month",
-            "currency": "EUR"
-          },
+          "base_fee": null,
           "energy": [
             {
-              "price": 0.59,
+              "price": 0.45,
               "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "over": 50
+              "current": "AC",
+              "time": {
+                "from": "00:00",
+                "to": "07:00"
               }
             },
             {
-              "price": 0.63,
+              "price": 0.56,
               "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "up_to": 50
+              "current": "AC",
+              "time": {
+                "from": "07:00",
+                "to": "16:00"
+              }
+            },
+            {
+              "price": 0.56,
+              "precision": "exact",
+              "current": "AC",
+              "time": {
+                "from": "20:00",
+                "to": "00:00"
+              }
+            },
+            {
+              "price": 0.67,
+              "precision": "exact",
+              "current": "AC",
+              "time": {
+                "from": "16:00",
+                "to": "20:00"
               }
             }
           ],
@@ -57,18 +143,27 @@
             "status": "possible",
             "rules": [
               {
-                "current": "DC",
-                "per_minute": 0.2178,
-                "after_minutes": 45,
-                "max": null
+                "current": "AC",
+                "power_kw": {
+                  "at_least": 7,
+                  "up_to": 22
+                },
+                "per_minute": 0.05,
+                "after_minutes": 60,
+                "after_charging": true,
+                "max": null,
+                "time": {
+                  "from": "08:00",
+                  "to": "20:00"
+                }
               }
             ]
           },
           "source": {
-            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "url": "https://www.shell.co.uk/electric-vehicle-charging/shell-recharge-pricing.html",
             "method": "scraped"
           },
-          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
+          "notes": "Prices differ in some local authorities, e.g. Richmond, Wandsworth, Waltham Forest, Greenwich and Tower Hamlets. Charge points without smart charging have a flat price.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -76,10 +171,174 @@
       ]
     },
     {
-      "id": "allego-smart",
-      "provider": "allego",
-      "name": "Allego Smart",
+      "id": "ubitricity-app",
+      "provider": "ubitricity",
+      "name": "Shell App / Card",
       "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.54,
+              "precision": "exact",
+              "current": "AC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.shell.co.uk/electric-vehicle-charging/shell-recharge-pricing.html",
+            "method": "scraped"
+          },
+          "notes": "Prices differ in some local authorities, e.g. Richmond, Wandsworth, Waltham Forest, Greenwich and Tower Hamlets.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ubitricity-subscription",
+      "provider": "ubitricity",
+      "name": "Shell Recharge Subscription",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.38,
+              "precision": "exact",
+              "current": "AC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.shell.co.uk/electric-vehicle-charging/shell-recharge-pricing.html",
+            "method": "scraped"
+          },
+          "notes": "The same subscription as at Shell Recharge, for up to 1,000 kWh per month. Prices differ in some local authorities, e.g. Richmond, Wandsworth, Waltham Forest, Greenwich and Tower Hamlets.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "instavolt-app",
+      "provider": "instavolt",
+      "name": "InstaVolt App / RFID",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.92,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "07:00",
+                "to": "20:00"
+              }
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "20:00",
+                "to": "07:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://instavolt.co.uk/pricing-terms-and-conditions/",
+            "method": "scraped"
+          },
+          "notes": "The start of the session decides whether the off-peak price applies.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "instavolt-adhoc",
+      "provider": "instavolt",
+      "name": "Contactless",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.92,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://instavolt.co.uk/pricing-terms-and-conditions/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "mfg-app",
+      "provider": "mfg",
+      "name": "MFG Connect App",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.motorfuelgroup.com/ev-power/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "mfg-adhoc",
+      "provider": "mfg",
+      "name": "Standard rate",
+      "kind": "adhoc",
       "scope": "own_network",
       "versions": [
         {
@@ -88,36 +347,16 @@
             {
               "price": 0.79,
               "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "over": 50
-              }
-            },
-            {
-              "price": 0.63,
-              "precision": "exact",
-              "current": "DC",
-              "power_kw": {
-                "up_to": 50
-              }
+              "current": "DC"
             }
           ],
           "blocking_fee": {
-            "status": "possible",
-            "rules": [
-              {
-                "current": "DC",
-                "per_minute": 0.2178,
-                "after_minutes": 45,
-                "max": null
-              }
-            ]
+            "status": "unknown"
           },
           "source": {
-            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "url": "https://www.motorfuelgroup.com/ev-power/",
             "method": "scraped"
           },
-          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -125,9 +364,429 @@
       ]
     },
     {
-      "id": "allego-adhoc",
-      "provider": "allego",
-      "name": "Direkt laden & bezahlen",
+      "id": "bppulse-app",
+      "provider": "bppulse",
+      "name": "Pay as you go",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.65,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "below": 8
+              }
+            },
+            {
+              "price": 0.79,
+              "price_max": 0.93,
+              "precision": "range",
+              "current": "AC",
+              "power_kw": {
+                "at_least": 8,
+                "below": 50
+              }
+            },
+            {
+              "price": 0.79,
+              "price_max": 0.93,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.motability.co.uk/whats-available/electric-cars/charging/bp-pulse",
+            "method": "third_party"
+          },
+          "notes": "Ranges depend on the location.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "bppulse-adhoc",
+      "provider": "bppulse",
+      "name": "Contactless / guest",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.65,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "below": 8
+              }
+            },
+            {
+              "price": 0.79,
+              "price_max": 0.93,
+              "precision": "range",
+              "current": "AC",
+              "power_kw": {
+                "at_least": 8,
+                "below": 50
+              }
+            },
+            {
+              "price": 0.79,
+              "price_max": 0.93,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.motability.co.uk/whats-available/electric-cars/charging/bp-pulse",
+            "method": "third_party"
+          },
+          "notes": "Ranges depend on the location.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "gridserve-adhoc",
+      "provider": "gridserve",
+      "name": "Contactless",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.85,
+              "price_max": 0.92,
+              "precision": "range",
+              "current": "DC"
+            },
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "AC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.gridserve.com/pricing-2/",
+            "method": "scraped"
+          },
+          "notes": "AC sockets on DC charging units cost as much as DC.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "gridserve-app",
+      "provider": "gridserve",
+      "name": "GRIDSERVE app",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.85,
+              "price_max": 0.92,
+              "precision": "range",
+              "current": "DC"
+            },
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "22:00",
+                "to": "06:00"
+              }
+            },
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "AC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.gridserve.com/pricing-2/",
+            "method": "scraped"
+          },
+          "notes": "AC sockets on DC charging units cost as much as DC.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "gridserve-plus",
+      "provider": "gridserve",
+      "name": "GRIDSERVE Plus",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 7.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.64,
+              "price_max": 0.69,
+              "precision": "range",
+              "current": "DC"
+            },
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "22:00",
+                "to": "06:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.gridserve.com/pricing-2/",
+            "method": "scraped"
+          },
+          "notes": "25% off the contactless price, rounded, for the first 208 kWh per month. The price for AC is not stated separately.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "shell-adhoc",
+      "provider": "shell",
+      "name": "Contactless",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.64,
+              "price_max": 0.79,
+              "precision": "range",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.74,
+              "price_max": 0.89,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "none"
+          },
+          "source": {
+            "url": "https://www.shell.co.uk/electric-vehicle-charging/shell-recharge-pricing.html",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "shell-app",
+      "provider": "shell",
+      "name": "Shell App / Shell Recharge Card",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.54,
+              "price_max": 0.69,
+              "precision": "range",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "time": {
+                "from": "07:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "price": 0.6,
+              "precision": "from",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "time": {
+                "from": "19:00",
+                "to": "07:00"
+              }
+            },
+            {
+              "price": 0.64,
+              "price_max": 0.79,
+              "precision": "range",
+              "current": "DC",
+              "time": {
+                "from": "07:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "price": 0.6,
+              "precision": "from",
+              "current": "DC",
+              "time": {
+                "from": "19:00",
+                "to": "07:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "none"
+          },
+          "source": {
+            "url": "https://www.shell.co.uk/electric-vehicle-charging/shell-recharge-pricing.html",
+            "method": "scraped"
+          },
+          "notes": "Night Saver only applies at participating locations.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "shell-subscription",
+      "provider": "shell",
+      "name": "Shell Recharge Subscription",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.45,
+              "price_max": 0.55,
+              "precision": "range",
+              "current": "DC",
+              "time": {
+                "from": "07:00",
+                "to": "19:00"
+              }
+            },
+            {
+              "price": 0.42,
+              "precision": "from",
+              "current": "DC",
+              "time": {
+                "from": "19:00",
+                "to": "07:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "none"
+          },
+          "source": {
+            "url": "https://www.shell.co.uk/electric-vehicle-charging/shell-recharge-pricing.html",
+            "method": "scraped"
+          },
+          "notes": "30% off the price in the app for up to 1,000 kWh per month, no AC price stated. Night Saver only applies at participating locations.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "osprey-app",
+      "provider": "osprey",
+      "name": "Osprey App / Osprey Go",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.75,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "07:00",
+                "to": "20:00"
+              }
+            },
+            {
+              "price": 0.69,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "20:00",
+                "to": "07:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "none"
+          },
+          "source": {
+            "url": "https://www.ospreycharging.co.uk/pricing-and-payment",
+            "method": "scraped"
+          },
+          "notes": "A small number of locations have their own prices.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "osprey-adhoc",
+      "provider": "osprey",
+      "name": "Contactless",
       "kind": "adhoc",
       "scope": "own_network",
       "versions": [
@@ -139,34 +798,26 @@
               "precision": "exact",
               "current": "DC",
               "power_kw": {
-                "over": 50
+                "at_least": 150
               }
             },
             {
-              "price": 0.63,
+              "price": 0.79,
               "precision": "exact",
               "current": "DC",
               "power_kw": {
-                "up_to": 50
+                "below": 150
               }
             }
           ],
           "blocking_fee": {
-            "status": "possible",
-            "rules": [
-              {
-                "current": "DC",
-                "per_minute": 0.2178,
-                "after_minutes": 45,
-                "max": null
-              }
-            ]
+            "status": "none"
           },
           "source": {
-            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "url": "https://www.ospreycharging.co.uk/pricing-and-payment",
             "method": "scraped"
           },
-          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
+          "notes": "A small number of locations have their own prices.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -174,9 +825,512 @@
       ]
     },
     {
-      "id": "fastned-adhoc",
-      "provider": "fastned",
-      "name": "Standardpreis",
+      "id": "believ-adhoc",
+      "provider": "believ",
+      "name": "Pay As You Go",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.66,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.55,
+              "price_max": 0.66,
+              "precision": "range",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "time": {
+                "from": "00:00",
+                "to": "06:00"
+              }
+            },
+            {
+              "price": 0.74,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.79,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.05,
+                "after_minutes": 60,
+                "after_charging": true,
+                "max": null,
+                "time": {
+                  "from": "10:00",
+                  "to": "18:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.2,
+                "after_minutes": 60,
+                "after_charging": true,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.believ.com/drivers/pricing/",
+            "method": "scraped"
+          },
+          "notes": "Typical prices, they vary by location. The lower night price only applies in selected areas.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "believ-member",
+      "provider": "believ",
+      "name": "Believ membership",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 5,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.63,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.52,
+              "price_max": 0.63,
+              "precision": "range",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "time": {
+                "from": "00:00",
+                "to": "06:00"
+              }
+            },
+            {
+              "price": 0.68,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.05,
+                "after_minutes": 60,
+                "after_charging": true,
+                "max": null,
+                "time": {
+                  "from": "10:00",
+                  "to": "18:00"
+                }
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.2,
+                "after_minutes": 60,
+                "after_charging": true,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.believ.com/drivers/pricing/",
+            "method": "scraped"
+          },
+          "notes": "Typical prices, they vary by location. The lower night price only applies in selected areas. Calculated from the stated discounts, none is stated for ultra-rapid chargers.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "beev-member",
+      "provider": "beev",
+      "name": "Be.EV Member",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.59,
+              "price_max": 0.91,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 75
+              }
+            },
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 75
+              },
+              "time": {
+                "from": "19:00",
+                "to": "07:00"
+              }
+            },
+            {
+              "price": 0.59,
+              "price_max": 0.84,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "over": 25,
+                "below": 75
+              }
+            },
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 25,
+                "below": 75
+              },
+              "time": {
+                "from": "19:00",
+                "to": "07:00"
+              }
+            },
+            {
+              "price": 0.25,
+              "price_max": 0.59,
+              "precision": "range",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 25
+              }
+            },
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 25
+              },
+              "time": {
+                "from": "19:00",
+                "to": "07:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://be-ev.co.uk/charging/pricing/",
+            "method": "scraped"
+          },
+          "notes": "Members pay the standard price outside the off-peak hours. It depends on the location.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "beev-flexi",
+      "provider": "beev",
+      "name": "Flexi Charging Pass",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 13.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://be-ev.co.uk/charging/pricing/",
+            "method": "scraped"
+          },
+          "notes": "A small number of locations are excluded. The passes Go and Go Further include an amount of energy and are not part of the data.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "beev-adhoc",
+      "provider": "beev",
+      "name": "Standard Pricing",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.59,
+              "price_max": 0.91,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 75
+              }
+            },
+            {
+              "price": 0.59,
+              "price_max": 0.84,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "over": 25,
+                "below": 75
+              }
+            },
+            {
+              "price": 0.25,
+              "price_max": 0.59,
+              "precision": "range",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 25
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://be-ev.co.uk/charging/pricing/",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "chargy-adhoc",
+      "provider": "chargy",
+      "name": "Pay as you go",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.44,
+              "precision": "exact",
+              "current": "AC",
+              "time": {
+                "from": "00:00",
+                "to": "07:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "price": 0.63,
+              "precision": "exact",
+              "current": "AC",
+              "time": {
+                "from": "07:00",
+                "to": "16:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "price": 0.63,
+              "precision": "exact",
+              "current": "AC",
+              "time": {
+                "from": "19:00",
+                "to": "00:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "price": 0.75,
+              "precision": "exact",
+              "current": "AC",
+              "time": {
+                "from": "16:00",
+                "to": "19:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "price": 0.54,
+              "precision": "exact",
+              "current": "AC",
+              "time": {
+                "from": "00:00",
+                "to": "00:00",
+                "days": [
+                  6,
+                  7
+                ]
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://char.gy/pricing",
+            "method": "scraped"
+          },
+          "notes": "Prices vary by location. Charging pauses during the weekday peak unless the driver overrides this.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "lidl-plus",
+      "provider": "lidl",
+      "name": "Lidl Plus",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.4,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.lidl.co.uk/c/electric-vehicle-charging/s10049808",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "lidl-adhoc",
+      "provider": "lidl",
+      "name": "Website / contactless",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.74,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.lidl.co.uk/c/electric-vehicle-charging/s10049808",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "smart-charge-adhoc",
+      "provider": "smart-charge",
+      "name": "Contactless",
       "kind": "adhoc",
       "scope": "own_network",
       "versions": [
@@ -186,16 +1340,39 @@
             {
               "price": 0.79,
               "precision": "exact",
-              "current": "DC"
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            },
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "applies",
+            "rules": [
+              {
+                "current": "DC",
+                "power_kw": {
+                  "at_least": 150
+                },
+                "per_minute": 0.24,
+                "after_minutes": 90,
+                "max": 25
+              }
+            ]
           },
           "source": {
-            "url": "https://www.fastnedcharging.com/de/laden/tarife",
+            "url": "https://smartcharge.co.uk/",
             "method": "scraped"
           },
+          "notes": "Maximum prices, some locations may be cheaper. Nectar members pay less at participating locations, the amount is not stated. The blocking fee only applies once charging has finished, after a grace period of 5 minutes.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -203,9 +1380,9 @@
       ]
     },
     {
-      "id": "fastned-app",
-      "provider": "fastned",
-      "name": "Fastned app",
+      "id": "evyve-app",
+      "provider": "evyve",
+      "name": "evyve app",
       "kind": "registered",
       "scope": "own_network",
       "versions": [
@@ -213,19 +1390,81 @@
           "base_fee": null,
           "energy": [
             {
-              "price": 0.71,
+              "price": 0.69,
               "precision": "exact",
-              "current": "DC"
+              "current": "DC",
+              "time": {
+                "from": "00:00",
+                "to": "00:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            },
+            {
+              "price": 0.69,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "00:00",
+                "to": "17:00",
+                "days": [
+                  5
+                ]
+              }
+            },
+            {
+              "price": 0.48,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "17:00",
+                "to": "00:00",
+                "days": [
+                  5
+                ]
+              }
+            },
+            {
+              "price": 0.48,
+              "precision": "exact",
+              "current": "DC",
+              "time": {
+                "from": "00:00",
+                "to": "00:00",
+                "days": [
+                  6,
+                  7
+                ]
+              }
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.5,
+                "after_minutes": 90,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.5,
+                "after_minutes": 10,
+                "after_charging": true,
+                "max": null
+              }
+            ]
           },
           "source": {
-            "url": "https://www.fastnedcharging.com/de/laden/tarife",
+            "url": "https://evyve.co.uk/pricing/",
             "method": "scraped"
           },
-          "notes": "10 % off the standard price, rounded.",
+          "notes": "The weekend price also applies on bank holidays. Indicative prices according to the provider.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -233,32 +1472,44 @@
       ]
     },
     {
-      "id": "fastned-gold",
-      "provider": "fastned",
-      "name": "Gold Member",
-      "kind": "subscription",
+      "id": "evyve-adhoc",
+      "provider": "evyve",
+      "name": "Contactless",
+      "kind": "adhoc",
       "scope": "own_network",
       "versions": [
         {
-          "base_fee": {
-            "amount": 4.99,
-            "per": "month"
-          },
+          "base_fee": null,
           "energy": [
             {
-              "price": 0.55,
+              "price": 0.85,
               "precision": "exact",
               "current": "DC"
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.5,
+                "after_minutes": 90,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.5,
+                "after_minutes": 10,
+                "after_charging": true,
+                "max": null
+              }
+            ]
           },
           "source": {
-            "url": "https://www.fastnedcharging.com/de/laden/tarife",
+            "url": "https://evyve.co.uk/pricing/",
             "method": "scraped"
           },
-          "notes": "The base fee is a promotion until 31. Januar 2027.",
+          "notes": "Indicative prices according to the provider.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -511,6 +1762,311 @@
             "url": "https://www.ionity.eu/de/abonnements",
             "method": "scraped"
           },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "fastned-adhoc",
+      "provider": "fastned",
+      "name": "Standardpreis",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.79,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.fastnedcharging.com/de/laden/tarife",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "fastned-app",
+      "provider": "fastned",
+      "name": "Fastned app",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.71,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.fastnedcharging.com/de/laden/tarife",
+            "method": "scraped"
+          },
+          "notes": "10 % off the standard price, rounded.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "fastned-gold",
+      "provider": "fastned",
+      "name": "Gold Member",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 4.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.fastnedcharging.com/de/laden/tarife",
+            "method": "scraped"
+          },
+          "notes": "The base fee is a promotion until 31. Januar 2027.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "arnold-clark-adhoc",
+      "provider": "arnold-clark",
+      "name": "Pay & Go",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.arnoldclark.com/charge",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "arnold-clark-subscription",
+      "provider": "arnold-clark",
+      "name": "Arnold Clark Charge subscription",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 8.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.arnoldclark.com/charge/subscription",
+            "method": "scraped"
+          },
+          "notes": "Booked and used through the Octopus Electroverse app or card.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "allego-plus",
+      "provider": "allego",
+      "name": "Allego Plus",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.99,
+            "per": "month",
+            "currency": "EUR"
+          },
+          "energy": [
+            {
+              "price": 0.59,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.63,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.2178,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "method": "scraped"
+          },
+          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "allego-smart",
+      "provider": "allego",
+      "name": "Allego Smart",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.79,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.63,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.2178,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "method": "scraped"
+          },
+          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "allego-adhoc",
+      "provider": "allego",
+      "name": "Direkt laden & bezahlen",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.84,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.63,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.2178,
+                "after_minutes": 45,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.allego.eu/de/preisgestaltung/",
+            "method": "scraped"
+          },
+          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null

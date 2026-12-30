@@ -6,12 +6,687 @@
   "timezone": "Europe/Budapest",
   "providers": [
     {
+      "id": "mobiliti",
+      "name": "MVM Mobiliti",
+      "url": "https://mobiliti.hu/emobilitas/nyilvanos-toltes/mennyiert-tolthetek-regisztralt-ugyfelkent/dijak"
+    },
+    {
+      "id": "mol",
+      "name": "MOL Plugee",
+      "url": "https://molplugee.hu/hu/araink"
+    },
+    {
+      "id": "eon",
+      "name": "E.ON Drive",
+      "url": "https://www.edri.com/hu-hu/tariffs"
+    },
+    {
+      "id": "lidl",
+      "name": "Lidl",
+      "url": "https://www.lidl.hu/c/e-tolto/s10018220"
+    },
+    {
+      "id": "omv",
+      "name": "OMV eMotion",
+      "url": "https://www.omv.hu/hu/utazas/omv-emotion/dijcsomagok"
+    },
+    {
+      "id": "shell",
+      "name": "Shell Recharge",
+      "url": "https://www.shell.hu/elektromos-auto-toltes/arazas.html"
+    },
+    {
       "id": "ionity",
       "name": "IONITY",
       "url": "https://www.ionity.eu/de/abonnements"
+    },
+    {
+      "id": "eon-myenergy",
+      "name": "E.ON drivE.ON",
+      "url": "https://www.eon.hu/hu/e-mobilitas/driveon.html"
     }
   ],
   "tariffs": [
+    {
+      "id": "mobiliti-registered",
+      "provider": "mobiliti",
+      "name": "Regisztrált",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 170,
+              "price_max": 330,
+              "precision": "range",
+              "current": "AC"
+            },
+            {
+              "price": 170,
+              "price_max": 330,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 138,
+              "price_max": 330,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://evclub.hu/villanyauto-toltes-ara-toltohalozatok/",
+            "method": "third_party"
+          },
+          "notes": "The price depends on the charger. At most chargers: AC 225, DC below 50 kW 225, DC from 50 kW 250, DC from 150 kW 269 HUF/kWh.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "mobiliti-vip",
+      "provider": "mobiliti",
+      "name": "Mobiliti VIP Díjcsomag",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 2990,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 144,
+              "price_max": 304,
+              "precision": "range",
+              "current": "AC"
+            },
+            {
+              "price": 144,
+              "price_max": 304,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 112,
+              "price_max": 304,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://evclub.hu/villanyauto-toltes-ara-toltohalozatok/",
+            "method": "third_party"
+          },
+          "notes": "The price depends on the charger. At most chargers: AC 225, DC below 50 kW 225, DC from 50 kW 250, DC from 150 kW 269 HUF/kWh, minus 26 HUF/kWh with this plan. No discount at chargers that already have a special price. The base fee is per 30 days and covers up to 2 000 kWh.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "mol-move",
+      "provider": "mol",
+      "name": "MOL Move ár (Green + Silver)",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "membership",
+        "description": "MOL Move loyalty programme, account linked to the MOL Plugee app"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 149,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 25
+              }
+            },
+            {
+              "price": 259,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 100
+              }
+            },
+            {
+              "price": 279,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.5,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://molplugee.hu/hu/araink",
+            "method": "scraped"
+          },
+          "notes": "The page only names the levels Green and Silver of MOL Move.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "mol-registered",
+      "provider": "mol",
+      "name": "Regisztrált",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 159,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 25
+              }
+            },
+            {
+              "price": 269,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 100
+              }
+            },
+            {
+              "price": 289,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.5,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://molplugee.hu/hu/araink",
+            "method": "scraped"
+          },
+          "notes": "Paid in the app or on the Driver portal. In the shop of the fuel station, MOL sells packages of 20 or 40 kWh at a higher price.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "mol-adhoc",
+      "provider": "mol",
+      "name": "Eseti felhasználó",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 169,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 25
+              }
+            },
+            {
+              "price": 289,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 100
+              }
+            },
+            {
+              "price": 299,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.5,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://molplugee.hu/hu/araink",
+            "method": "scraped"
+          },
+          "notes": "Paid in the app or on the Driver portal. In the shop of the fuel station, MOL sells packages of 20 or 40 kWh at a higher price.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eon-adhoc",
+      "provider": "eon",
+      "name": "Helyszíni fizetés",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 199,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 50
+              },
+              "time": {
+                "from": "07:00",
+                "to": "22:00"
+              }
+            },
+            {
+              "price": 249,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50,
+                "up_to": 150
+              },
+              "time": {
+                "from": "07:00",
+                "to": "22:00"
+              }
+            },
+            {
+              "price": 299,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 150
+              },
+              "time": {
+                "from": "07:00",
+                "to": "22:00"
+              }
+            },
+            {
+              "price": 149,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 50
+              },
+              "time": {
+                "from": "22:00",
+                "to": "07:00"
+              }
+            },
+            {
+              "price": 187,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50,
+                "up_to": 150
+              },
+              "time": {
+                "from": "22:00",
+                "to": "07:00"
+              }
+            },
+            {
+              "price": 224,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 150
+              },
+              "time": {
+                "from": "22:00",
+                "to": "07:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 50
+                },
+                "per_minute": 49,
+                "after_minutes": 15,
+                "after_charging": true,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "22:00"
+                }
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "over": 50
+                },
+                "per_minute": 99,
+                "after_minutes": 5,
+                "after_charging": true,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.edri.com/hu-hu/terms-of-use",
+            "method": "scraped"
+          },
+          "notes": "Paid by bank card or QR code at the charger, prices in the app may differ. The time when the session starts decides between day and night price.",
+          "valid_from": "2026-01-17",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "lidl-plus",
+      "provider": "lidl",
+      "name": "Lidl Plus",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 149,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 179,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.lidl.hu/c/e-tolto/s10018220",
+            "method": "scraped"
+          },
+          "notes": "Mobiliti is gradually taking over the chargers. Those already taken over cannot be used with these tariffs.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "lidl-adhoc",
+      "provider": "lidl",
+      "name": "Töltés alkalmazás nélkül",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 199,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 229,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.lidl.hu/c/e-tolto/s10018220",
+            "method": "scraped"
+          },
+          "notes": "Paid online, the contract is with ChargePoint Austria. Mobiliti is gradually taking over the chargers. Those already taken over cannot be used with these tariffs.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "omv-premium-plus",
+      "provider": "omv",
+      "name": "Premium Plus",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 4499,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 209,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 27,
+                "after_minutes": 120,
+                "max": null
+              },
+              {
+                "current": "AC",
+                "per_minute": 27,
+                "after_minutes": 480,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.omv.hu/hu/utazas/omv-emotion/dijcsomagok",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "omv-premium",
+      "provider": "omv",
+      "name": "Premium",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 279,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 27,
+                "after_minutes": 120,
+                "max": null
+              },
+              {
+                "current": "AC",
+                "per_minute": 27,
+                "after_minutes": 480,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.omv.hu/hu/utazas/omv-emotion/dijcsomagok",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "omv-adhoc",
+      "provider": "omv",
+      "name": "Basic",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 299,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 27,
+                "after_minutes": 120,
+                "max": null
+              },
+              {
+                "current": "AC",
+                "per_minute": 27,
+                "after_minutes": 480,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.omv.hu/hu/utazas/omv-emotion/dijcsomagok",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "shell-adhoc",
+      "provider": "shell",
+      "name": "Eseti töltés",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 199,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 289,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 100
+              }
+            },
+            {
+              "price": 299,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.shell.hu/elektromos-auto-toltes/arazas.html",
+            "method": "scraped"
+          },
+          "notes": "Paid by bank card or QR code at chargers operated by Shell Hungary.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
     {
       "id": "ionity-direct",
       "provider": "ionity",
@@ -258,6 +933,69 @@
             "url": "https://www.ionity.eu/de/abonnements",
             "method": "scraped"
           },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eon-myenergy-app",
+      "provider": "eon-myenergy",
+      "name": "drivE.ON",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 199,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 199,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 299,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 8,
+                "after_minutes": 240,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "per_minute": 18,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.eon.hu/hu/e-mobilitas/driveon.html",
+            "method": "scraped"
+          },
+          "notes": "Only chargers operated by E.ON MyEnergy. The blocking fee applies in Budapest only. The higher price is for \"UFC\" (ultra fast) chargers, the page does not say from which power, 150 kW is an assumption.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
