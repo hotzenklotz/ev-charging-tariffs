@@ -28,7 +28,7 @@ export function parseFastned(html: string, country: Country): ParsedTariff[] {
   });
 
   const gold = block("Abo-Preis");
-  const fee = gold.text.match(/((?:€|[A-Z]{3}) ?\d+,\d+) pro Monat(?: bis (\d+\. \p{L}+ \d{4}))?/u);
+  const fee = gold.text.match(/((?:€|£|[A-Z]{3}) ?\d+,\d+) pro Monat(?: bis (\d+\. \p{L}+ \d{4}))?/u);
   if (!fee) throw new Error("Fastned: Gold base fee not found");
 
   const standard = block("Standardpreis");

@@ -30,6 +30,10 @@ test("IONITY: prices per country, annual discount only with a valid end date", (
   assert.equal(cz[5]!.versions[0]!.base_fee!.amount, 3050);
   assert.partialDeepStrictEqual(cz[0]!.versions[0]!.blocking_fee, { rules: [{ per_minute: 2.44, after_minutes: 60, max: 1219.5 }] });
   assert.throws(() => parseIonity(html, "lu", "2026-12-30"), /Luxemburg/);
+  assert.partialDeepStrictEqual(prices(parseIonity(html, "gb", "2026-12-30")), { "ionity-direct": [0.83], "ionity-power-annual": [0.49] });
+  const hu = parseIonity(html, "hu", "2026-12-30");
+  assert.deepEqual(prices(hu)["ionity-direct"], [279]);
+  assert.partialDeepStrictEqual(hu[0]!.versions[0]!.blocking_fee, { rules: [{ per_minute: 37, max: 18519 }] });
 });
 
 test("Allego: prices per country, with range and blocking fee", () => {
@@ -49,6 +53,9 @@ test("Allego: prices per country, with range and blocking fee", () => {
   assert.deepEqual(dk[0]!.versions[0]!.base_fee, { amount: 9.99, per: "month", currency: "EUR" });
   assert.partialDeepStrictEqual(dk[0]!.versions[0]!.blocking_fee, { rules: [{ per_minute: 1.925 }] });
   assert.deepEqual(prices(parseAllego(html, fee, "pl")), { "allego-plus": [2.4], "allego-smart": [3.2], "allego-adhoc": [3.39] });
+  const fees = (["es", "gb", "no", "se"] as const).map((c) => parseAllego(html, fee, c)[0]!.versions[0]!.blocking_fee);
+  assert.deepEqual(fees.map((f) => "rules" in f && f.rules[0]!.per_minute), [0.25, 0.2178, 1.738, 2.9375]); // Spain: general price
+  assert.throws(() => parseAllego(html, fee.replace("Litauen, Spanien", "Litauen"), "es"), /blocking fee/);
 });
 
 test("Fastned: prices per country, app discount except in Germany", () => {
@@ -61,6 +68,7 @@ test("Fastned: prices per country, app discount except in Germany", () => {
   const dk = parseFastned(html, "dk");
   assert.deepEqual(prices(dk), { "fastned-adhoc": [3.79], "fastned-app": [3.41], "fastned-gold": [2.65] });
   assert.equal(dk[2]!.versions[0]!.base_fee!.amount, 44.99);
+  assert.deepEqual(prices(parseFastned(html, "gb")), { "fastned-adhoc": [0.79], "fastned-app": [0.71], "fastned-gold": [0.55] });
 });
 
 test("Electra: prices per country, subscriptions as a discount on the app price", () => {
@@ -78,6 +86,10 @@ test("Electra: prices per country, subscriptions as a discount on the app price"
   assert.partialDeepStrictEqual(fr[1]!.versions[0]!, { energy: [{ price: 0.39, price_max: 0.64, precision: "range" }] });
   assert.partialDeepStrictEqual(fr[4]!.versions[0]!, { energy: [{ price: 0.19, price_max: 0.44, precision: "range" }] });
   assert.deepEqual(prices(parseElectra(price, plus, "cz")), { "electra-adhoc": [16], "electra-app": [16] }); // no subscription
+  assert.partialDeepStrictEqual(parseElectra(price, plus, "it")[1]!.versions[0]!, { energy: [{ price: 0.64, price_max: 0.79 }] });
+  const es = parseElectra(price, plus, "es"); // the two pages contradict each other
+  assert.equal(es[1]!.versions[0]!.notes, undefined);
+  assert.match(es[2]!.versions[0]!.notes!, /states 0\.39-0\.59€/);
 });
 
 test("datasets are valid, plausible and have unique ids", () => {
@@ -112,6 +124,7 @@ test("parseAmount rejects ambiguous input", () => {
   assert.equal(parseAmount("3,79 kr. pr. kWh", "DKK"), 3.79);
   assert.equal(parseAmount("1 219,50 CZK", "CZK"), 1219.5);
   assert.equal(parseAmount("DKK44,99", "DKK"), 44.99);
+  assert.equal(parseAmount("83p/kWh", "GBP"), 0.83);
   assert.throws(() => parseAmount("0,54 €", "CHF"));
   assert.deepEqual(parsePrice("0,48 – 0,60 €/kWh"), { price: 0.48, price_max: 0.6, precision: "range" });
   assert.deepEqual(parsePrice("ab 0,44 €/kWh"), { price: 0.44, precision: "from" });

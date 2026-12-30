@@ -166,6 +166,52 @@
        ]
       },
       {
+       "countryCode": "IT",
+       "items": [
+        {
+         "price": "-0.20€",
+         "helmet": "Mit App",
+         "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+         "pricePrefix": "Bis zu"
+        },
+        {
+         "price": "0.64-0.79€",
+         "helmet": "Mit App",
+         "subPrice": "/ kWh inkl. MwSt. • Preis in der App ansehen.",
+         "pricePrefix": "Ab"
+        },
+        {
+         "price": "0.82€",
+         "helmet": "Ohne App",
+         "subPrice": "/ kWh inkl. MwSt",
+         "pricePrefix": "Ab"
+        }
+       ]
+      },
+      {
+       "countryCode": "ES",
+       "items": [
+        {
+         "price": "-0.20€",
+         "helmet": "Mit App",
+         "subPrice": "/ kWh bei jedem Ladevorgang bei Electra",
+         "pricePrefix": "Bis zu"
+        },
+        {
+         "price": "0.44-0.64€",
+         "helmet": "Mit App",
+         "subPrice": "/ kWh inkl. MwSt.",
+         "pricePrefix": ""
+        },
+        {
+         "price": "0.64€",
+         "helmet": "Ohne App",
+         "subPrice": "/ kWh inkl. MwSt",
+         "pricePrefix": "Ab"
+        }
+       ]
+      },
+      {
        "countryCode": "CZ",
        "items": [
         {

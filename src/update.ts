@@ -70,7 +70,8 @@ async function update(country: Country, previousStatus: Status[Country]): Promis
 // Country codes as arguments restrict the update, e.g. `npm run update -- at ch`.
 const selected = process.argv.length > 2 ? z.array(z.enum(countryCodes)).parse(process.argv.slice(2)) : countryCodes;
 const status = await readJson("status.json", Status) ?? {};
-for (const country of selected) status[country] = await update(country, status[country]);
+// Countries without providers get no file.
+for (const country of selected) if (providers[country].length) status[country] = await update(country, status[country]);
 
 await writeJson("status.json", Status.parse(status));
 await writeJson("schema.json", z.toJSONSchema(Dataset));

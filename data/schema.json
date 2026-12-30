@@ -18,7 +18,18 @@
         "FR",
         "LU",
         "NL",
-        "PL"
+        "PL",
+        "ES",
+        "FI",
+        "GB",
+        "GR",
+        "HU",
+        "IS",
+        "IT",
+        "NO",
+        "PT",
+        "SE",
+        "SK"
       ]
     },
     "currency": {
@@ -28,7 +39,12 @@
         "CHF",
         "DKK",
         "PLN",
-        "CZK"
+        "CZK",
+        "GBP",
+        "HUF",
+        "ISK",
+        "NOK",
+        "SEK"
       ]
     },
     "vat_included": {
@@ -47,7 +63,18 @@
         "Europe/Paris",
         "Europe/Luxembourg",
         "Europe/Amsterdam",
-        "Europe/Warsaw"
+        "Europe/Warsaw",
+        "Europe/Madrid",
+        "Europe/Helsinki",
+        "Europe/London",
+        "Europe/Athens",
+        "Europe/Budapest",
+        "Atlantic/Reykjavik",
+        "Europe/Rome",
+        "Europe/Oslo",
+        "Europe/Lisbon",
+        "Europe/Stockholm",
+        "Europe/Bratislava"
       ]
     },
     "providers": {
@@ -154,7 +181,12 @@
                             "CHF",
                             "DKK",
                             "PLN",
-                            "CZK"
+                            "CZK",
+                            "GBP",
+                            "HUF",
+                            "ISK",
+                            "NOK",
+                            "SEK"
                           ]
                         }
                       },

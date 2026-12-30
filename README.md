@@ -1,11 +1,11 @@
 # EV charging tariffs
 
-Prices of EV charging providers in Germany and its neighbouring countries **at their own stations**, as JSON.
+Prices of EV charging providers in Germany and other European countries **at their own stations**, as JSON.
 For Germany also the roaming tariffs of car makers. Updated daily without manual steps.
 
 | File | Content |
 |---|---|
-| `data/<country>.json` | Tariffs of a country with prices, time windows and history: `de`, `at`, `be`, `ch`, `cz`, `dk`, `fr`, `lu`, `nl`, `pl` |
+| `data/<country>.json` | Tariffs of a country with prices, time windows and history, `<country>` is the ISO 3166-1 code, e.g. `de` or `at`. `src/country.ts` lists all of them |
 | `data/status.json` | Last check per country and provider |
 | `data/schema.json` | JSON Schema, generated from `src/schema.ts` |
 
@@ -16,7 +16,7 @@ const url = "https://raw.githubusercontent.com/hotzenklotz/ev-charging-tariffs/m
 const { tariffs } = await (await fetch(url)).json();
 ```
 
-`priceAt(tariff, { at, current, kw, locationId, networkId })` in `src/resolve.ts` returns the matching price.
+`priceAt(tariff, { at, timezone, current, kw, locationId, networkId })` in `src/resolve.ts` returns the matching price.
 
 How to read the data:
 

@@ -1,6 +1,6 @@
 /**
  * Countries covered, by ISO 3166-1 code in lower case. `german_name` is how the German pages of operators
- * that are active in several countries call them. All countries share the UTC offset of Berlin, `resolve.ts` relies on that.
+ * that are active in several countries call them.
  */
 export const COUNTRIES = {
   de: { german_name: "Deutschland", currency: "EUR", timezone: "Europe/Berlin" },
@@ -13,6 +13,17 @@ export const COUNTRIES = {
   lu: { german_name: "Luxemburg", currency: "EUR", timezone: "Europe/Luxembourg" },
   nl: { german_name: "Niederlande", currency: "EUR", timezone: "Europe/Amsterdam" },
   pl: { german_name: "Polen", currency: "PLN", timezone: "Europe/Warsaw" },
+  es: { german_name: "Spanien", currency: "EUR", timezone: "Europe/Madrid" },
+  fi: { german_name: "Finnland", currency: "EUR", timezone: "Europe/Helsinki" },
+  gb: { german_name: "Großbritannien", currency: "GBP", timezone: "Europe/London" },
+  gr: { german_name: "Griechenland", currency: "EUR", timezone: "Europe/Athens" },
+  hu: { german_name: "Ungarn", currency: "HUF", timezone: "Europe/Budapest" },
+  is: { german_name: "Island", currency: "ISK", timezone: "Atlantic/Reykjavik" },
+  it: { german_name: "Italien", currency: "EUR", timezone: "Europe/Rome" },
+  no: { german_name: "Norwegen", currency: "NOK", timezone: "Europe/Oslo" },
+  pt: { german_name: "Portugal", currency: "EUR", timezone: "Europe/Lisbon" },
+  se: { german_name: "Schweden", currency: "SEK", timezone: "Europe/Stockholm" },
+  sk: { german_name: "Slowakei", currency: "EUR", timezone: "Europe/Bratislava" },
 } as const;
 
 export type Country = keyof typeof COUNTRIES;
@@ -25,6 +36,11 @@ export const CURRENCIES = {
   DKK: { scale: 7.5, major: ["DKK", "kr.", "kr"], minor: ["øre"] },
   PLN: { scale: 4.3, major: ["PLN", "zł"], minor: ["gr"] },
   CZK: { scale: 25, major: ["CZK", "Kč"], minor: [] },
+  GBP: { scale: 0.87, major: ["£", "GBP"], minor: ["p"] },
+  HUF: { scale: 390, major: ["HUF", "Ft"], minor: [] },
+  ISK: { scale: 145, major: ["ISK", "kr.", "kr"], minor: [] },
+  NOK: { scale: 11.5, major: ["NOK", "kr.", "kr"], minor: ["øre"] },
+  SEK: { scale: 11, major: ["SEK", "kr.", "kr"], minor: ["öre"] },
 } as const;
 
 export type Currency = keyof typeof CURRENCIES;

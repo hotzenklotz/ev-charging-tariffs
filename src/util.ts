@@ -90,8 +90,9 @@ export function pageText(html: string): string {
 
 export const squash = (text: string) => text.replace(/\s+/g, " ").trim();
 
-export const berlinDate = (at: Date) =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(at);
+export const localDate = (at: Date, timeZone: string) =>
+  new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(at);
+export const berlinDate = (at: Date) => localDate(at, "Europe/Berlin");
 
 export function addDays(date: string, days: number): string {
   const d = new Date(`${date}T00:00:00Z`);

@@ -22,9 +22,12 @@ export function parseAllego(html: string, feeHtml: string, country: Country): Pa
   const { german_name, currency } = COUNTRIES[country];
   const feeText = pageText(feeHtml);
   const fee = feeText.match(/Startet: nach (\d+) Minuten und nur für die Minuten, in denen du nicht lädst/);
-  // Listed as "Belgien: 0.250 €", "Dänemark: DKK 1.925" or "Polen: 1.095 PLN"
-  const rate = feeText.match(/Blockiergebühren für High Power Charger \(HPC\) nach Land(.*?)Blockiergebühren für AC/)?.[1]
-    ?.match(new RegExp(`${german_name}: ((?:[A-Z]{3} )?\\d+\\.\\d+(?: ?(?:€|[A-Z]{3}\\b))?)`));
+  // Listed as "Belgien: 0.250 €", "Dänemark: DKK 1.925", "Polen: 1.095 PLN", "Großbritannien: £0,2178" or "Schweden: 2,9375 kr".
+  // For newer countries that are not in the list, the page says that the general price applies.
+  const listed = feeText.match(/Blockiergebühren für High Power Charger \(HPC\) nach Land(.*?)Blockiergebühren für AC/)?.[1]
+    ?.match(new RegExp(`${german_name}: ((?:[A-Z]{3} |£)?\\d+[.,]\\d+(?: ?(?:€|kr|[A-Z]{3}\\b))?)`));
+  const general = feeText.match(/Gebühr: (\d+,\d+ €) pro Minute\* \*Diese Gebühr spiegelt den Preis für unser europäisches Netzwerk wider, einschließlich neuerer Standorte wie ([^.]+)\./);
+  const rate = listed?.[1] ?? (general?.[2]!.includes(german_name) ? general[1] : undefined);
   if (!fee || !rate) throw new Error("Allego: blocking fee not found");
 
   const $ = cheerio.load(html);
@@ -53,7 +56,7 @@ export function parseAllego(html: string, feeHtml: string, country: Country): Pa
           return { ...parsePrice($(cell).find("h4").text(), currency), ...rule };
         }),
         blocking_fee: {
-          status: "possible", rules: [{ current: "DC", per_minute: parseAmount(rate[1]!, currency), after_minutes: Number(fee[1]), max: null }],
+          status: "possible", rules: [{ current: "DC", per_minute: parseAmount(rate, currency), after_minutes: Number(fee[1]), max: null }],
         },
         source: { url, method: "scraped" },
         notes: "Blocking fee only at high power chargers and only for minutes without charging.",

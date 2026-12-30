@@ -6,7 +6,8 @@ import { berlinDate, parseAmount, squash, type Provider } from "../util.ts";
 const url = "https://www.ionity.eu/de/abonnements";
 
 export function parseIonity(html: string, country: Country, today: string): ParsedTariff[] {
-  const { german_name, currency } = COUNTRIES[country];
+  const { currency } = COUNTRIES[country];
+  const german_name = country === "gb" ? "Vereinigtes Königreich" : COUNTRIES[country].german_name;
   const $ = cheerio.load(html);
   const item = $(".combi-pricing_cli").filter((_, el) =>
     squash($(el).find('[fs-cmsfilter-field="country-2"]').text()) === german_name);
@@ -24,7 +25,7 @@ export function parseIonity(html: string, country: Country, today: string): Pars
   const annual = (plan: string) => field(promo ? `${plan}-annual-discount-price` : `${plan}-annual-price`);
 
   const text = field("blocking-fee-text");
-  const m = text.match(/ab (\d+,\d+ [A-Z]{3})\/min ab (\d+) min \(bei Ladestart (\d+)–(\d+) Uhr; max\. ([\d ,]+ [A-Z]{3})\)/);
+  const m = text.match(/ab (\d+(?:,\d+)? [A-Z]{3})\/min ab (\d+) min \(bei Ladestart (\d+)–(\d+) Uhr; max\. ([\d ,]+ [A-Z]{3})\)/);
   if (!m) throw new Error(`Ionity: cannot read blocking fee: "${text}"`);
   const hour = (h: string) => `${h.padStart(2, "0")}:00`;
   const blocking_fee: BlockingFee = {

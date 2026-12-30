@@ -8,6 +8,8 @@ import { parseBmw, parseElli } from "../src/providers/de/car-brands.ts";
 import { parseKaufland } from "../src/providers/de/kaufland.ts";
 import { mergeTariff } from "../src/merge.ts";
 
+const timezone = "Europe/Berlin";
+
 test("location and overnight time windows in Berlin time", () => {
   const md = "magdeburg-rothensee";
   const rule = (price: number, from: string, to: string): EnergyPrice =>
@@ -21,7 +23,7 @@ test("location and overnight time windows in Berlin time", () => {
     }],
   };
   const price = (at: string, locationId?: string) =>
-    priceAt(t, { at: new Date(at), current: "DC", kw: 150, ...(locationId ? { locationId } : {}) })?.price;
+    priceAt(t, { at: new Date(at), timezone, current: "DC", kw: 150, ...(locationId ? { locationId } : {}) })?.price;
   assert.equal(price("2027-01-10T22:59:00+01:00", md), 0.36);
   assert.equal(price("2027-01-10T23:00:00+01:00", md), 0.2);
   assert.equal(price("2027-01-11T08:59:00+01:00", md), 0.2);
@@ -33,7 +35,7 @@ test("location and overnight time windows in Berlin time", () => {
 test("Aral: power and effective date", () => {
   const html = readFileSync(new URL("./fixtures/de/aral.html", import.meta.url), "utf8");
   const t = mergeTariff(undefined, parseAral(html).find((p) => p.id === "aral-klassik")!, "2026-12-30");
-  const price = (at: string, current: "AC" | "DC", kw: number) => priceAt(t, { at: new Date(at), current, kw })?.price;
+  const price = (at: string, current: "AC" | "DC", kw: number) => priceAt(t, { at: new Date(at), timezone, current, kw })?.price;
   assert.equal(price("2026-12-31T23:59:00+01:00", "DC", 50), 0.52);
   assert.equal(price("2026-12-31T23:59:00+01:00", "DC", 150), 0.62);
   assert.equal(price("2027-01-01T00:00:00+01:00", "DC", 150), 0.59);
@@ -43,7 +45,7 @@ test("Aral: power and effective date", () => {
 test("roaming: a price for the network beats the general one, unknown networks have none", () => {
   const html = (name: string) => readFileSync(new URL(`./fixtures/de/${name}.html`, import.meta.url), "utf8");
   const price = (t: ParsedTariff, networkId?: string) =>
-    priceAt(mergeTariff(undefined, t, "2026-12-30"), { at: new Date("2026-12-30T12:00:00+01:00"), current: "DC", kw: 150, ...(networkId ? { networkId } : {}) })?.price;
+    priceAt(mergeTariff(undefined, t, "2026-12-30"), { at: new Date("2026-12-30T12:00:00+01:00"), timezone, current: "DC", kw: 150, ...(networkId ? { networkId } : {}) })?.price;
   const premium = parseElli(html("elli"))[3]!;
   assert.deepEqual([price(premium, "ionity"), price(premium, "elli-partner"), price(premium)], [0.48, 0.55, 0.69]);
   const active = parseBmw(html("adac"), "2026-12-30")[1]!;
@@ -53,7 +55,7 @@ test("roaming: a price for the network beats the general one, unknown networks h
 test("Kaufland: 150 kW belongs to the upper tier", () => {
   const html = readFileSync(new URL("./fixtures/de/kaufland.html", import.meta.url), "utf8");
   const t = mergeTariff(undefined, parseKaufland(html)[1]!, "2026-12-30");
-  const price = (kw: number) => priceAt(t, { at: new Date("2026-12-30T12:00:00+01:00"), current: "DC", kw })?.price;
+  const price = (kw: number) => priceAt(t, { at: new Date("2026-12-30T12:00:00+01:00"), timezone, current: "DC", kw })?.price;
   assert.deepEqual([50, 149, 150, 300].map(price), [0.55, 0.55, 0.78, 0.78]);
 });
 
@@ -70,8 +72,11 @@ test("impossible dates are rejected", () => {
 
 test("weekday refers to the start of the window", () => {
   const friday = { from: "22:00", to: "06:00", days: [5] };
-  assert.equal(inWindow(new Date("2027-01-02T05:00:00+01:00"), friday), true); // early Saturday
-  assert.equal(inWindow(new Date("2027-01-01T05:00:00+01:00"), friday), false); // early Friday
+  assert.equal(inWindow(new Date("2027-01-02T05:00:00+01:00"), friday, timezone), true); // early Saturday
+  assert.equal(inWindow(new Date("2027-01-01T05:00:00+01:00"), friday, timezone), false); // early Friday
+  const night = { from: "22:00", to: "06:00" };
+  assert.equal(inWindow(new Date("2027-01-01T22:30:00+01:00"), night, "Europe/London"), false); // 21:30 there
+  assert.equal(inWindow(new Date("2027-01-01T21:30:00+01:00"), night, "Europe/Athens"), true); // 22:30 there
 });
 
 test("committed data matches the schema", () => {

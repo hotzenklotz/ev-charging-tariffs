@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import { COUNTRIES, type Country } from "../country.ts";
 import type { EnergyPrice, ParsedTariff } from "../schema.ts";
@@ -43,8 +44,19 @@ export function parseElectra(priceJson: string, plusJson: string, country: Count
   const adhocPrefix = adhoc.pricePrefix?.trim() ?? "";
   const appPrefix = appItem.pricePrefix?.trim() ?? "";
   const byDemand = appPrefix === "Preis variiert je nach Auslastung zwischen";
-  if ((appPrefix && !byDemand) || !["", "Ab"].includes(adhocPrefix)) throw new Error("Electra: unexpected price prefix");
   const app = parsePrice(appItem.price, currency);
+  // "Ab" in front of a range adds nothing, in front of a single price it would be a different kind of price.
+  const redundant = appPrefix === "Ab" && app.precision === "range";
+  if ((appPrefix && !byDemand && !redundant) || !["", "Ab"].includes(adhocPrefix)) throw new Error("Electra: unexpected price prefix");
+
+  // The page about the subscription repeats the app price, but the two are not always in sync.
+  const repeated = plans?.find((p) => p.helmet === "Standard-App-Preis")?.monthly[0]?.price;
+  const conflict = repeated !== undefined && !isDeepStrictEqual(parsePrice(repeated, currency), app);
+
+  const notes = (kind: ParsedTariff["kind"]) => [
+    byDemand && kind !== "adhoc" && "The price varies with demand and is shown in the app.",
+    conflict && kind === "subscription" && `Calculated from the app price on the price page, the page about the subscription states ${repeated}.`,
+  ].filter(Boolean).join(" ");
 
   const tariff = (
     id: string, name: string, kind: ParsedTariff["kind"],
@@ -56,7 +68,7 @@ export function parseElectra(priceJson: string, plusJson: string, country: Count
       energy: [{ ...price, current: "DC" }],
       blocking_fee: { status: "unknown" },
       source: { url, method: "scraped" },
-      ...(byDemand && kind !== "adhoc" ? { notes: "The price varies with demand and is shown in the app." } : {}),
+      ...(notes(kind) ? { notes: notes(kind) } : {}),
     }],
   });
 
