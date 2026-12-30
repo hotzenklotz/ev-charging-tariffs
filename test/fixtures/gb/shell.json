@@ -1,0 +1,177 @@
+{
+ "organism": "Page",
+ "children": [
+  {
+   "organism": "PromoFull.Right",
+   "model": {
+    "title": "Member Price",
+    "text": "<p><b>Members pay less, every time</b></p>\r\n<p>Begin a charge using the Shell App and save <b>10p/kWh² compared with contactless charging</b> at participating Shell forecourt and destination charging locations.</p>\r\n<p>It's a simple way to save every time you charge.</p>\r\n"
+   }
+  },
+  {
+   "organism": "PromoSimple.Text",
+   "model": {
+    "title": "Charge smarter with Shell Recharge",
+    "text": "<p>More ways to save when you charge. Use the Shell App to unlock lower prices, save even more with a subscription, and access special Saver rates at participating Shell forecourt and destination charging locations such as Waitrose, Aldi and Road Chef.</p>\r\n"
+   }
+  },
+  {
+   "organism": "PromoFull",
+   "model": {
+    "title": "Night Saver",
+    "text": "<p>Charge during eligible Night Saver hours between <b>7pm and 7am</b> and access charging from <b>60p/kWh⁴</b> at participating Shell forecourt and destination charging locations.</p>\r\n<p>If you combine a Shell Recharge subscription with the Night saver, you can charge from <b>42p/kWh¹ </b>during eligible Night Saver hours.</p>\r\n"
+   }
+  },
+  {
+   "organism": "PromoSimple.Text",
+   "model": {
+    "text": "<p>Check the Shell App for participating locations and available pricing.</p>\r\n"
+   }
+  },
+  {
+   "organism": "PromoSimple.Text",
+   "model": {
+    "text": "<p>(Shell, Waitrose, Aldi and Roadchef - Tariff (£/kWh) inc. VAT)</p>\r\n"
+   }
+  },
+  {
+   "organism": "PromoSimple.Text",
+   "model": {
+    "title": "Pricing for public EV charging",
+    "text": "<ul>\r\n<li>Prices vary depending on location – check the payment terminal at the charge post or Shell App for current pricing at your chosen location.</li>\r\n<li>A pre-authorisation amount of £55 will be charged by your bank to ensure it’s available for you to pay with.⁵</li>\r\n</ul>\r\n"
+   }
+  },
+  {
+   "organism": "PromoSimple.Text",
+   "model": {
+    "text": "<h3>Contactless</h3>\r\n"
+   }
+  },
+  {
+   "organism": "WebComponent",
+   "model": {
+    "links": [
+     {
+      "name": "src",
+      "value": "https://www.shell.co.uk/electric-vehicle-charging/shell-recharge-pricing/_jcr_content/root/main/section_922991846/web_component_copy_c/links/item0.stream/1784542854226/db5c8a7beba26e35987d649d90b32ab1a762a4be/shell-recharge-uk-contactless-august-2026.csv"
+     }
+    ]
+   }
+  },
+  {
+   "organism": "PromoSimple.Text",
+   "model": {
+    "text": "<h3>Shell App / Shell Recharge Card</h3>\r\n"
+   }
+  },
+  {
+   "organism": "WebComponent",
+   "model": {
+    "links": [
+     {
+      "name": "src",
+      "value": "https://www.shell.co.uk/electric-vehicle-charging/shell-recharge-pricing/_jcr_content/root/main/section_922991846/web_component_copy_c_2119255766/links/item0.stream/1790772436523/2dadb79f2f191fc8918af1959c0c914f3bc5c06a/shell-recharge-uk-shell-app-thirty-sept-2026.csv"
+     }
+    ]
+   }
+  },
+  {
+   "organism": "PromoSimple.Text",
+   "model": {
+    "title": "Subscription",
+    "text": "<ul>\r\n<li>Join our Shell Recharge Subscription now for just £9.99 per month</li>\r\n<li>Save an extra 30% on the Shell App price (up to 1,000 kWh per month)⁵</li>\r\n</ul>\r\n"
+   }
+  },
+  {
+   "organism": "WebComponent",
+   "model": {
+    "links": [
+     {
+      "name": "src",
+      "value": "https://www.shell.co.uk/electric-vehicle-charging/shell-recharge-pricing/_jcr_content/root/main/section_922991846/web_component_copy_c_1073823733/links/item0.stream/1790772436433/7a153beea6fa62fda3e205e671005a55cedadd1c/shell-recharge-uk-subscription-thirty-sept-2026.csv"
+     }
+    ]
+   }
+  },
+  {
+   "organism": "PromoSimple.Text",
+   "model": {
+    "title": "How to save more",
+    "text": "<p>The more ways you save, the lower your charging price can be.</p>\n<table cellpadding=\"1\" cellspacing=\"0\" border=\"1\">\n<tbody><tr><th scope=\"col\"><b>Save with</b></th>\n<th scope=\"col\"><b>Benefit</b></th>\n</tr><tr><td>Member Price</td>\n<td>Save 10p/kWh² compared with contactless charging</td>\n</tr><tr><td>Subscription Saver</td>\n<td>Save 30% on Member Prices³</td>\n</tr><tr><td>Night Saver</td>\n<td>Charge from 60p/kWh⁴ between 7pm and 7am</td>\n</tr><tr><td>Subscription + Saver pricing</td>\n<td>Charge from 42p/kWh¹</td>\n</tr></tbody></table>\n"
+   }
+  },
+  {
+   "organism": "PromoSimple.Text",
+   "model": {
+    "text": "<p><i>Tariff (£/kWh) inc. VAT</i></p>\r\n"
+   }
+  },
+  {
+   "organism": "PromoSimple.Text",
+   "model": {
+    "title": "Pricing for On-Street EV charging",
+    "text": "<ul>\n<li>For customers who select Smart Charging prior to the peak window, charging will automatically pause and resume after the peak window has ended.</li>\n<li>A pre-authorisation amount of £40 will be charged by your bank to ensure it’s available for you to pay with.<sup>5</sup></li>\n<li>Customer Smart Charging operates between 4-8pm. Users who plug in at any time of the day will be given the option to skip the peak window.</li>\n<li>Join our Shell Recharge Subscription now for just £9.99 per month to save an 30% on the Shell App price (up to 1,000 kWh per month)<sup>5</sup></li>\n<li>Prices may differ in certain local authorities. There are multiple different tariffs in place across the boroughs of Richmond and Wandsworth, Waltham Forest, Greenwich and Tower Hamlets. Please ensure to check our Pay-As-You-Go webpage or your e-mobility app before you start your charge.</li>\n</ul>\n"
+   }
+  },
+  {
+   "organism": "WebComponent",
+   "model": {
+    "links": [
+     {
+      "name": "src",
+      "value": "https://www.shell.co.uk/electric-vehicle-charging/shell-recharge-pricing/_jcr_content/root/main/section_1560098250/web_component_copy_c_2040473971/links/item0.stream/1790792201634/b69c7dfc54b48a6235df06d7478f500dfef8e71c/shell-recharge-on-street-thirty-sept-2026.csv"
+     }
+    ]
+   }
+  },
+  {
+   "organism": "AccordionItem",
+   "model": {
+    "title": "Does Shell Recharge charge blocking or transaction fees?",
+    "text": "<p>Blocking and transaction fees are <b>not charged</b> on <b>Shell Recharge branded charge points</b>. However, some locations may enforce a maximum stay limit (e.g. one hour), and exceeding this may result in a parking fine.<br>\r\n <br>\r\n However blocking fees may apply when using selected charge points operated by Shell Recharge’s third-party roaming partners, such as Source London. These fees are intended to encourage fair use and ensure availability for all EV drivers. You can check specific fee details in the Shell App. In addition, a flat 35p transaction fee applies to charging sessions on third-party public charging networks.</p>\r\n"
+   }
+  },
+  {
+   "organism": "AccordionItem",
+   "model": {
+    "title": "Where can I access Smart Pricing benefits?",
+    "text": "<p>Smart Pricing benefits are available at participating Shell forecourt and destination charging locations. Use the Shell App to find participating locations, check opening hours, view charging prices and see available Saver periods at your chosen location.</p>\r\n"
+   }
+  },
+  {
+   "organism": "AccordionItem",
+   "model": {
+    "title": "How much can I save with the Shell App?",
+    "text": "<p>When you use the Shell App, you'll save <b>10p/kWh</b>²<b> compared with contactless charging</b> (applies to Shell Recharge DC chargers located at Shell forecourts and destination locations including Waitrose, Aldi and Roadchef).</p>\r\n"
+   }
+  },
+  {
+   "organism": "AccordionItem",
+   "model": {
+    "title": "What is Night Saver?",
+    "text": "<p>Night Saver offers charging from <b>60p/kWh⁴ during eligible hours between 7pm and 7am</b> at participating Shell forecourt and destination charging locations. Customers with a Shell Recharge subscription can charge from <b>42p/kWh¹ </b>during eligible Night Saver periods.<b> </b>As site opening hours vary, check the Shell App before travelling to confirm availability at your chosen location.</p>\r\n"
+   }
+  },
+  {
+   "organism": "AccordionItem",
+   "model": {
+    "title": "Do prices vary by location?",
+    "text": "<p>Yes. Shell Recharge uses location-based pricing, so charging prices, available savings and Saver offers may vary between locations. Check the Shell App for the latest pricing, available offers, opening hours and charging availability at your chosen Shell forecourt or destination charging location.</p>\r\n"
+   }
+  },
+  {
+   "organism": "AccordionItem",
+   "model": {
+    "title": "What is the lowest charging price available?",
+    "text": "<p>Eligible customers can charge from <b>42p/kWh¹</b> by combining a Shell Recharge subscription with eligible Night Saver pricing at participating Shell forecourt and destination charging locations. For on-street chargers, customers can charge from <b>38p/kWh¹</b> with a Shell Recharge subscription.</p>\n"
+   }
+  },
+  {
+   "organism": "AccordionItem",
+   "model": {
+    "title": "Disclaimers",
+    "text": "<p>¹Available at participating Shell forecourt and destination charging locations. Lowest price based on eligible Saver pricing combined with a Shell Recharge subscription. Prices, eligibility, opening hours, site availability and Saver periods vary by location. Check the Shell App for the latest pricing and availability at your chosen location.</p>\n<p>²Available when charging using the Shell App instead of contactless payment at participating Shell forecourt and destination charging locations.</p>\n<p>³Subscription discount applied to eligible Member Prices. Subscription fees apply. <a href=\"https://www.shell.co.uk/electric-vehicle-charging/shell-recharge-pricing/_jcr_content/root/main/section_1560098250/list_1816009308/list_item.multi.stream/1763647352281/8b5100611339eba1cfe7c00fadd6a2da4a469b90/full-pre-contract-information.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Terms and conditions apply (PDF, 212 kB)</a>.</p>\n<p>⁴Night Saver pricing is available during eligible hours between 7pm and 7am at participating locations. Site opening hours vary and some locations may not be available throughout the full Night Saver period. Check the Shell App for location-specific opening hours, availability and pricing. Availability, participating locations and pricing may vary.</p>\n<p>⁵For contactless credit and debit card or app transactions at Shell Recharge, a pre-authorisation amount of £55 will be charged by your bank to ensure it’s available for you to pay with. For Shell Recharge on-street customers paying via QR code, a pre-authorisation amount of £40 will be charged. If you have mobile banking, you may see this amount pop up. When you finish charging, we tell your bank the real amount you spent, they deduct it and arrange to unreserve the pre-authorised amount. This process can take a few minutes to a few days depending on who you bank with.</p>\n<p>⁶T&amp;Cs apply, visit <a href=\"https://www.shell.co.uk/terms-and-conditions/shell-go-plus-terms-and-conditions.html\">www.shell.co.uk/shellgoplustc</a>. Offer available at selected Shell service stations and Shell Recharge branded charge points only. Shell Recharge AC charge points at Aldi and Shell Recharge in Partnership with Osprey are excluded from the save 10p per kwh offer. Shell Recharge On-Street is excluded. New members will receive £2.50 worth of points when joining and opting into marketing communications. *Check the Shell App for the most up to date price.</p>\n"
+   }
+  }
+ ]
+}

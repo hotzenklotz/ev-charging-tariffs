@@ -1,0 +1,6 @@
+{
+ "contactless": "header,,Fast (AC 7-22kW),Rapid / Ultra-rapid (DC 50-300kW)\r\nvalue,Standard Pricing,£0.64 - £0.79⁶,£0.74 - £0.89⁶\r\n",
+ "app": "header,,Fast (AC 7-22kW),Rapid / Ultra-rapid (DC 50-300kW)\r\nvalue,Standard - 7am-7pm,£0.54 - £0.69⁶,£0.64 - £0.79⁶\r\nvalue,Night Saver- 7pm-7am,£0.60⁶,£0.60⁶\r\n",
+ "subscription": "header,,Rapid / Ultra-rapid (DC 50-300kW)\r\nvalue,Standard - 7am-7pm,£0.45 - £0.55⁶\r\nvalue,Night Saver- 7pm-7am,£0.42⁶\r\n",
+ "onStreet": "header,,Shell Recharge Subscription,Shell App / Card,Contactless / QR Code\r\nvalue,Off‑Peak (5kW)⁶: 12am-7am,£0.38³,£0.54⁶,£0.45⁶\r\nvalue,Standard (5kW)⁶ : 7am-4pm & 8pm-12am,£0.38³,£0.54⁶,£0.56⁶\r\nvalue,Peak (5kW)⁶: 4pm–8pm,£0.38³,£0.54⁶,£0.67⁶\r\n"
+}
