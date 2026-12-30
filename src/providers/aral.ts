@@ -1,6 +1,6 @@
 import * as cheerio from "cheerio";
 import type { EnergyPrice, ParsedTariff } from "../schema.ts";
-import { parseAmount, squash, type Provider } from "../util.ts";
+import { parseAmount, parsePrice, squash, type Provider } from "../util.ts";
 
 const url = "https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html";
 
@@ -26,6 +26,7 @@ export function parseAral(html: string): ParsedTariff[] {
     const text = squash($(el).text());
     if (el.tagName !== "table") {
       const m = text.match(/Ladepreise ab (\d{2})\.(\d{2})\.(\d{4})/);
+      if (!m && /preise.*\bab \d/i.test(text)) throw new Error(`Aral: cannot read date in "${text}"`);
       validFrom = m ? `${m[3]}-${m[2]}-${m[1]}` : null;
     } else if (text.includes("Ladesäulentarif") && text.includes("Monatliche Grundgebühr")) {
       tables.push({
@@ -35,6 +36,10 @@ export function parseAral(html: string): ParsedTariff[] {
     }
   });
   if (tables.length === 0) throw new Error("Aral: price table not found");
+
+  // The fee example on the page (0,15 €/min) is about roaming at third-party stations.
+  if (!/Bei Aral pulse Ladepunkten und [^.]{0,150} fällt keine Standzeitgebühr an\./.test(squash($.root().text())))
+    throw new Error("Aral: statement on the blocking fee missing");
 
   return COLUMNS.map(({ header, ...meta }) => ({
     ...meta,
@@ -52,10 +57,9 @@ export function parseAral(html: string): ParsedTariff[] {
         energy: ROWS.map(({ label, rule }) => {
           const cell = row(label);
           if (!cell) throw new Error(`Aral: row ${label} missing`);
-          return { price: parseAmount(cell), precision: "exact" as const, ...rule };
+          return { ...parsePrice(cell), ...rule };
         }),
-        // The tariff page does not mention any.
-        blocking_fee: { status: "unknown" as const },
+        blocking_fee: { status: "none" as const },
         source: { url, method: "scraped" as const },
       };
     }),

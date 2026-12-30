@@ -426,7 +426,7 @@
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "none"
           },
           "source": {
             "url": "https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html",
@@ -465,7 +465,7 @@
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "none"
           },
           "source": {
             "url": "https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html",
@@ -512,7 +512,7 @@
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "none"
           },
           "source": {
             "url": "https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html",
@@ -551,7 +551,7 @@
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "none"
           },
           "source": {
             "url": "https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html",
@@ -601,7 +601,7 @@
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "none"
           },
           "source": {
             "url": "https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html",
@@ -643,7 +643,7 @@
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "none"
           },
           "source": {
             "url": "https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html",
@@ -694,7 +694,7 @@
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "none"
           },
           "source": {
             "url": "https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html",
@@ -733,7 +733,7 @@
             }
           ],
           "blocking_fee": {
-            "status": "unknown"
+            "status": "none"
           },
           "source": {
             "url": "https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html",

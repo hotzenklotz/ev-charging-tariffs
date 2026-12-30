@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { mergeTariff } from "../src/merge.ts";
+import { endTariff, mergeTariff } from "../src/merge.ts";
 import type { ParsedTariff, Tariff } from "../src/schema.ts";
 import { NeedsReview } from "../src/util.ts";
 
@@ -34,6 +34,39 @@ test("undated change applies from observation, same-day correction replaces it",
 test("withdrawn announcement disappears", () => {
   const t = mergeTariff(undefined, parsed([null, 0.5], ["2027-01-01", 0.4]), "2026-12-30");
   assert.deepEqual(history(mergeTariff(t, parsed([null, 0.5]), "2026-12-31")), [["2026-12-30", null, 0.5]]);
+});
+
+test("several versions without or with the same date need review", () => {
+  assert.throws(() => mergeTariff(undefined, parsed([null, 0.5], [null, 0.4]), "2026-12-30"), NeedsReview);
+  assert.throws(() => mergeTariff(undefined, parsed([null, 0.5], ["2027-02-01", 0.4], ["2027-02-01", 0.3]), "2026-12-30"), NeedsReview);
+});
+
+test("new note or source is not a price change", () => {
+  const t = mergeTariff(undefined, parsed([null, 0.5]), "2026-12-30");
+  const p = parsed([null, 0.5]);
+  p.versions[0]!.notes = "checked again";
+  const u = mergeTariff(t, p, "2027-02-10");
+  assert.deepEqual(history(u), [["2026-12-30", null, 0.5]]);
+  assert.equal(u.versions[0]!.notes, "checked again");
+});
+
+test("corrected price with the same published date replaces the wrong one", () => {
+  const t = mergeTariff(undefined, parsed(["2026-12-15", 0.44]), "2026-12-30");
+  const u = mergeTariff(t, parsed(["2026-12-15", 0.45]), "2027-01-10");
+  assert.deepEqual(history(u), [["2026-12-15", null, 0.45]]);
+  assert.equal(u.versions[0]!.valid_from_basis, "published");
+});
+
+test("discontinued tariff keeps its history, also when it returns", () => {
+  const t = mergeTariff(undefined, parsed([null, 0.5], ["2027-06-01", 0.4]), "2027-01-01");
+  const ended = endTariff(t, "2027-02-01")!;
+  assert.deepEqual(history(ended), [["2027-01-01", "2027-01-31", 0.5]]);
+  assert.deepEqual(endTariff(ended, "2027-02-02"), ended);
+  const back = mergeTariff(ended, parsed([null, 0.5]), "2027-03-01");
+  const expected = [["2027-01-01", "2027-01-31", 0.5], ["2027-03-01", null, 0.5]];
+  assert.deepEqual(history(back), expected);
+  assert.deepEqual(history(mergeTariff(back, parsed([null, 0.5]), "2027-03-02")), expected);
+  assert.equal(endTariff(t, "2027-01-01"), undefined);
 });
 
 test("persistently contradictory page needs review", () => {

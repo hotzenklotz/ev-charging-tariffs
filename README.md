@@ -28,6 +28,7 @@ How to read the data:
 - `power_kw`: `over` and `below` are exclusive, `at_least` and `up_to` are inclusive.
 - `session_fee` is charged per session on top of the energy price.
 - `source.method` is `scraped`, `reviewed` (checked by a human against the page) or `manual`. `source.url` shows where the value comes from.
+- A `valid_until` on the last version means the tariff has been discontinued.
 - An empty `energy` list means the price is not publicly known. It does not mean free.
 - `valid_from_basis: "observed"` is the day we first saw a price, not necessarily the day it changed.
 
@@ -40,14 +41,15 @@ How to read the data:
 | EnBW | Prices are only shown as images: changes are detected, a human maintains the values in `manual/enbw-tiles.json` |
 | ALDI SÜD, E.ON Drive, Mer, Shell Recharge, TEAG Mobil, Tesla, TotalEnergies | Maintained by hand in `manual/<id>.json`, with a reminder after 45 days. `reason` says why |
 
-The manual values for ALDI SÜD, E.ON Drive, Mer, Shell Recharge and TotalEnergies come from ADAC and press overviews,
+The manual values for ALDI SÜD, E.ON Drive, Mer, Shell Recharge, Tesla and TotalEnergies come from ADAC and press overviews,
 not from the providers themselves.
 
 ### Missing
 
 - **ALDI Nord, Circle K, Comfortcharge, EDEKA:** no reliable public price found. Circle K and Comfortcharge only show it in an app.
 - Ad hoc prices of EnBW, EWE Go and Lidl, and Tesla prices for other brands without a membership.
-- Temporary promotions and prices at individual locations.
+- Temporary promotions, except reduced base fees of Fastned and IONITY.
+- Prices at individual locations. Tesla prices differ per location, the data only contains Magdeburg-Rothensee as an example.
 
 ## Operation
 
@@ -55,5 +57,8 @@ not from the providers themselves.
 
 The workflow runs daily. Price changes arrive as a pull request, problems as an issue. Required once:
 *Settings → Actions → General → Allow GitHub Actions to create and approve pull requests*.
+
+The workflow updates its own price PR every day. Once you push a commit to it, it leaves the PR alone until you merge or close it.
+To correct a wrong price retroactively, keep its `valid_from` and change the value.
 
 No guarantee of accuracy. The price shown in the app or at the station is authoritative.

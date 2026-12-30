@@ -19,6 +19,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       BRANCH: auto/prices
+      BOT_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -29,30 +30,46 @@ jobs:
       - run: npm run typecheck && npm test
 
       # Build on an open price PR, otherwise the "first observed" date would move every day.
+      # PRs from forks are ignored: anyone can name a branch like ours.
       - name: Reuse open price PR
         run: |
-          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
-            git fetch --depth=1 origin "$BRANCH"
-            git show FETCH_HEAD:data/tariffs.json > data/tariffs.json
-          fi
+          pr=$(gh pr list --head "$BRANCH" --state open --json number,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | .number')
+          [ -n "$pr" ] || exit 0
+          git fetch --depth=1 origin "$BRANCH"
+          git show FETCH_HEAD:data/tariffs.json > data/tariffs.json
+          edited=$(gh pr view "$pr" --json commits --jq "any(.commits[].authors[]; .email != \"$BOT_EMAIL\")")
+          { echo "PR=$pr"; echo "PR_SHA=$(git rev-parse FETCH_HEAD)"; echo "PR_EDITED=$edited"; } >> "$GITHUB_ENV"
 
       - run: npm run update
 
       - name: Commit status, open PR for prices
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "$BOT_EMAIL"
           cp data/tariffs.json "$RUNNER_TEMP/tariffs.json"
           git restore data/tariffs.json
           git add data
           git diff --cached --quiet || { git commit -m "Status $(date -u +%F)"; git push; }
 
+          if [ "$PR_EDITED" = true ]; then echo "PR #$PR contains manual commits, leaving it alone"; exit 0; fi
+
           cp "$RUNNER_TEMP/tariffs.json" data/tariffs.json
-          if git diff --quiet; then echo "No price change"; exit 0; fi
+          if git diff --quiet; then
+            echo "No price change"
+            # The change was withdrawn: an open price PR would now propose outdated prices.
+            if [ -n "$PR" ]; then
+              gh pr close "$PR" --comment "The price change is no longer there, prices match main again."
+              git push origin --delete "$BRANCH"
+            fi
+            exit 0
+          fi
           git switch -C "$BRANCH"
           git commit -am "Price change $(date -u +%F)"
-          git push --force origin "$BRANCH"
-          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+          if [ -n "$PR" ]; then
+            # The lease keeps commits that were pushed to the PR while this job was running.
+            git push --force-with-lease="$BRANCH:$PR_SHA" origin "$BRANCH"
+          else
+            git push --force origin "$BRANCH"
             gh pr create --head "$BRANCH" --title "Review price change" \
               --body "Detected automatically. Please compare the diff of data/tariffs.json with the respective source.url."
           fi
@@ -62,5 +79,11 @@ jobs:
           problems=$(jq -r '.providers | to_entries[] | select(.value.status != "ok") | "- **\(.key)** (\(.value.status)): \(.value.message)"' data/status.json)
           [ -n "$problems" ] || exit 0
           title="Check price source"
-          open=$(gh issue list --state open --limit 200 --json title --jq "map(select(.title == \"$title\")) | length")
-          [ "$open" != 0 ] || gh issue create --title "$title" --body "$problems"
+          open=$(gh issue list --state open --limit 200 --json number,title --jq "map(select(.title == \"$title\"))[0].number // empty")
+          if [ -z "$open" ]; then
+            gh issue create --title "$title" --body "$problems"
+          elif [ "$(gh issue view "$open" --json body --jq .body | tr -d '\r')" != "$problems" ]; then
+            gh issue edit "$open" --body "$problems"
+            gh issue comment "$open" --body "The list of problems changed:
+          $problems"
+          fi

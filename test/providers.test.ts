@@ -32,6 +32,9 @@ test("Aral: current and announced prices", () => {
   });
   assert.deepEqual(prices(t, 1)["aral-extra"], [0.51, 0.43, 0.38]);
   assert.deepEqual(t[2]!.versions[0]!.base_fee, { amount: 2.99, per: "month" });
+  assert.deepEqual(t[0]!.versions[0]!.blocking_fee, { status: "none" }); // the fee on the page is for third-party stations
+  assert.throws(() => parseAral(html("aral").replace("fällt keine Standzeitgebühr an", "fällt eine Standzeitgebühr an")), /blocking fee/);
+  assert.throws(() => parseAral(html("aral").replace("ab 01.01.2027", "ab 1. Januar 2027")), /cannot read date/);
 });
 
 test("Ionity: German prices, annual discount only with a valid end date", () => {
@@ -121,6 +124,7 @@ test("Electra: German prices, subscriptions as a discount on the app price", () 
   });
   assert.deepEqual(t.slice(2).map((x) => x.versions[0]!.base_fee!.amount), [1.99, 19.99, 4.99, 49.99]);
   assert.throws(() => parseElectra(json("price"), json("electra-plus").replaceAll("Sparen Sie", "Nur")), /discount/);
+  assert.throws(() => parseElectra(json("price").replaceAll('"pricePrefix": ""', '"pricePrefix": "Ab"'), json("electra-plus")), /prefix/);
 });
 
 test("manual providers ask for a review once their data is old", async () => {
@@ -139,10 +143,11 @@ test("provider ids are unique", () => {
 test("parseAmount rejects ambiguous input", () => {
   assert.equal(parseAmount(" 0,54 €/kWh"), 0.54);
   assert.equal(parseAmount("€11.99"), 11.99);
-  for (const bad of ["-", "0,54–0,89 €/kWh", "14,49 CZK/kWh"]) assert.throws(() => parseAmount(bad));
+  for (const bad of ["-", "0,54–0,89 €/kWh", "14,49 CZK/kWh", "0,44", "ab 0,44 €", "0,44 €/min", "-0.20€"]) assert.throws(() => parseAmount(bad), bad);
   assert.equal(parseAmount("0,29 Euro je kWh"), 0.29);
   assert.equal(parseAmount("58 Cent/kWh"), 0.58);
   assert.throws(() => parseAmount("58 Cent/kWh (€)"));
   assert.deepEqual(parsePrice("0,48 – 0,60 €/kWh"), { price: 0.48, price_max: 0.6, precision: "range" });
-  assert.throws(() => parsePrice("0,48 – 0,60 – 0,70 €"));
+  assert.deepEqual(parsePrice("ab 0,44 €/kWh"), { price: 0.44, precision: "from" });
+  for (const bad of ["0,48 – 0,60 – 0,70 €", "0,48 – 0,60 CHF/kWh", "0,50 – 0,70", "ab 0,44 €/min"]) assert.throws(() => parsePrice(bad), bad);
 });

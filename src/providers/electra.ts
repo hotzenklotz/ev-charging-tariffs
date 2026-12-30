@@ -36,8 +36,10 @@ export function parseElectra(priceJson: string, plusJson: string): ParsedTariff[
     return item[0]!;
   };
   // Subscription prices are published as a discount on the app price, so this must be a single amount.
-  const app = parseAmount(standard("Mit App").price);
-  const adhoc = standard("Ohne App");
+  const appItem = standard("Mit App"), adhoc = standard("Ohne App");
+  const adhocPrefix = adhoc.pricePrefix?.trim() ?? "";
+  if (appItem.pricePrefix?.trim() || !["", "Ab"].includes(adhocPrefix)) throw new Error("Electra: unexpected price prefix");
+  const app = parseAmount(appItem.price);
 
   const tariff = (
     id: string, name: string, kind: ParsedTariff["kind"], price: number,
@@ -69,7 +71,7 @@ export function parseElectra(priceJson: string, plusJson: string): ParsedTariff[
     ];
   });
   return [
-    tariff("electra-adhoc", "Bank card", "adhoc", parseAmount(adhoc.price), adhoc.pricePrefix?.trim() === "Ab" ? "from" : "exact"),
+    tariff("electra-adhoc", "Bank card", "adhoc", parseAmount(adhoc.price), adhocPrefix === "Ab" ? "from" : "exact"),
     tariff("electra-app", "Electra app", "registered", app),
     ...subscriptions,
   ];

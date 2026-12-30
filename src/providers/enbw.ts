@@ -1,7 +1,7 @@
 import * as cheerio from "cheerio";
 import { z } from "zod";
 import reviewedJson from "../../manual/enbw-tiles.json" with { type: "json" };
-import type { ParsedTariff } from "../schema.ts";
+import { isoDate, type ParsedTariff } from "../schema.ts";
 import { NeedsReview, squash, type Provider } from "../util.ts";
 
 const url = "https://www.enbw.com/elektromobilitaet/produkte/ladetarife";
@@ -14,7 +14,7 @@ const Tile = z.strictObject({
   monthly_fee: z.number(),
 });
 const Reviewed = z.strictObject({
-  valid_from: z.string(),
+  valid_from: isoDate,
   customer_tile_src: z.url(),
   tiles: z.strictObject({ S: Tile, M: Tile, L: Tile }),
 });

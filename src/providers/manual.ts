@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ParsedTariff } from "../schema.ts";
+import { isoDate, ParsedTariff } from "../schema.ts";
 import { addDays, NeedsReview, type Provider } from "../util.ts";
 
 const Manual = z.strictObject({
@@ -8,7 +8,7 @@ const Manual = z.strictObject({
   url: z.url(),
   /** Why this provider cannot be scraped */
   reason: z.string(),
-  verified_on: z.string(),
+  verified_on: isoDate,
   review_after_days: z.int().positive(),
   tariffs: z.array(ParsedTariff),
 });

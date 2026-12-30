@@ -31,22 +31,27 @@ export const fetchText: FetchText = async (url) => {
   }
 };
 
-/** Reads exactly one amount from "0,54 €/kWh", "€11.99", "58 Cent/kWh" etc.; anything else is an error. Returns EUR. */
+/**
+ * Reads "0,54 €/kWh", "€11.99", "0,29 Euro", "58 Cent" and returns EUR. Anything else is an error,
+ * including qualifiers such as "ab" or other units, so that they are never dropped silently.
+ */
 export function parseAmount(text: string): number {
-  const found = text.match(/\d+(?:[.,]\d+)?/g);
-  const cents = /\bCent\b/.test(text);
-  if (found?.length !== 1 || cents === /€|EUR|Euro/.test(text)) throw new Error(`No unambiguous euro amount: "${text.trim()}"`);
-  const value = Number(found[0].replace(",", "."));
-  return cents ? value / 100 : value;
+  const m = squash(text).match(/^(€ ?)?(\d+(?:[.,]\d+)?) ?(€|Euro|Cent)?(?: ?(?:\/|je) ?kWh)?$/);
+  if (!m || !m[1] === !m[3]) throw new Error(`No unambiguous euro amount: "${squash(text)}"`);
+  const value = Number(m[2]!.replace(",", "."));
+  return m[3] === "Cent" ? value / 100 : value;
 }
 
-/** Like parseAmount, but also accepts two amounts such as "0,48 – 0,60 €/kWh" or "0,44 € oder 0,49 €". */
+/** Like parseAmount, but also accepts "ab 0,44 €", "0,48 – 0,60 €/kWh" and "0,44 € oder 0,49 €". */
 export function parsePrice(text: string): Pick<EnergyPrice, "price" | "price_max" | "precision"> {
-  const parts = text.split(/\s*(?:–|oder)\s*/);
-  if (parts.length === 1) return { price: parseAmount(text), precision: "exact" };
-  if (parts.length !== 2) throw new Error(`No unambiguous price range: "${text.trim()}"`);
-  const [price, price_max] = parts.map((p) => parseAmount(/€|EUR/.test(p) ? p : `${p} €`));
-  return { price: price!, price_max: price_max!, precision: "range" };
+  const from = squash(text).match(/^ab (.*)$/i);
+  if (from) return { price: parseAmount(from[1]!), precision: "from" };
+  const [low, high, ...rest] = squash(text).split(/ ?(?:–|oder) ?/);
+  if (high === undefined) return { price: parseAmount(low!), precision: "exact" };
+  if (rest.length) throw new Error(`No unambiguous price range: "${squash(text)}"`);
+  // In "0,48 – 0,60 €" the currency of the second amount also applies to the first.
+  const price = parseAmount(/^[\d.,]+$/.test(low!) ? `${low} €` : low!);
+  return { price, price_max: parseAmount(high), precision: "range" };
 }
 
 export const AC = { current: "AC", power_kw: { up_to: 22 } } as const;

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { inWindow, priceAt } from "../src/resolve.ts";
-import { Dataset, EnergyPrice, type Tariff } from "../src/schema.ts";
+import { Dataset, EnergyPrice, isoDate, type Tariff } from "../src/schema.ts";
 import { parseAral } from "../src/providers/aral.ts";
 import { parseKaufland } from "../src/providers/kaufland.ts";
 import { mergeTariff } from "../src/merge.ts";
@@ -50,6 +50,11 @@ test("price_max is required for ranges only", () => {
   assert.throws(() => EnergyPrice.parse({ price: 0.4, precision: "range" }));
   assert.throws(() => EnergyPrice.parse({ price: 0.4, price_max: 0.5, precision: "exact" }));
   assert.throws(() => EnergyPrice.parse({ price: 0.5, price_max: 0.4, precision: "range" }));
+});
+
+test("impossible dates are rejected", () => {
+  assert.throws(() => isoDate.parse("2027-02-30"));
+  assert.throws(() => isoDate.parse("30.12.2026"));
 });
 
 test("weekday refers to the start of the window", () => {

@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { z } from "zod";
-import { mergeTariff } from "./merge.ts";
+import { endTariff, mergeTariff } from "./merge.ts";
 import { providers } from "./providers/index.ts";
 import { Dataset, ParsedTariff, Status, type Tariff } from "./schema.ts";
 import { berlinDate, fetchText, NeedsReview } from "./util.ts";
@@ -28,6 +28,10 @@ const results = await Promise.all(providers.map(async (p) => {
   try {
     const parsed = z.array(ParsedTariff).parse(await p.load(fetchText, today));
     const tariffs = parsed.map((t) => mergeTariff(old.find((o) => o.id === t.id), t, today));
+    for (const o of old) {
+      const ended = parsed.some((t) => t.id === o.id) ? undefined : endTariff(o, today);
+      if (ended) tariffs.push(ended);
+    }
     return { p, tariffs, status: { status: "ok" as const, last_success: today } };
   } catch (err) {
     // A broken provider must not block the others: its last known state is kept.
