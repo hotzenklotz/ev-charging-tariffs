@@ -6,12 +6,473 @@
   "timezone": "Europe/Riga",
   "providers": [
     {
+      "id": "elektrum",
+      "name": "Elektrum Drive",
+      "url": "https://cenotava.lv/elektroauto-uzlade/elektrum-drive"
+    },
+    {
+      "id": "ignitis-on",
+      "name": "Ignitis ON",
+      "url": "https://ignitison.lv/cenas"
+    },
+    {
+      "id": "eleport",
+      "name": "Eleport",
+      "url": "https://eleport.com/lv/uzlade/"
+    },
+    {
+      "id": "enefit",
+      "name": "Enefit",
+      "url": "https://cenotava.lv/elektroauto-uzlade/enefit"
+    },
+    {
+      "id": "virsi",
+      "name": "Virši",
+      "url": "https://cenotava.lv/elektroauto-uzlade/virsi"
+    },
+    {
       "id": "ionity",
       "name": "IONITY",
       "url": "https://www.ionity.eu/de/abonnements"
     }
   ],
   "tariffs": [
+    {
+      "id": "elektrum-app",
+      "provider": "elektrum",
+      "name": "Elektrum Drive",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.4,
+              "price_max": 0.44,
+              "precision": "range",
+              "current": "AC"
+            },
+            {
+              "price": 0.4,
+              "price_max": 0.55,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.44,
+              "price_max": 0.66,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://cenotava.lv/elektroauto-uzlade/elektrum-drive",
+            "method": "third_party"
+          },
+          "notes": "At most stations: AC 0,40, DC 0,44, from 150 kW 0,51 €/kWh. The source does not distinguish between app and payment card. Source: Cenotava.lv.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "elektrum-postpaid",
+      "provider": "elektrum",
+      "name": "Uzlāde ar pēcapmaksu",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.38,
+              "price_max": 0.42,
+              "precision": "range",
+              "current": "AC"
+            },
+            {
+              "price": 0.38,
+              "price_max": 0.52,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.42,
+              "price_max": 0.63,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://cenotava.lv/elektroauto-uzlade/elektrum-drive",
+            "method": "third_party"
+          },
+          "notes": "Contract with a monthly bill, 5 % off the normal price, rounded. According to Elektrum only after a charging session in the previous month. At most stations before the discount: AC 0,40, DC 0,44, from 150 kW 0,51 €/kWh. Source: Cenotava.lv.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ignitis-on-adhoc",
+      "provider": "ignitis-on",
+      "name": "Ignitis ON",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.28,
+              "price_max": 0.32,
+              "precision": "range",
+              "power_kw": {
+                "up_to": 44
+              }
+            },
+            {
+              "price": 0.33,
+              "price_max": 0.39,
+              "precision": "range",
+              "power_kw": {
+                "at_least": 45,
+                "below": 150
+              }
+            },
+            {
+              "price": 0.4,
+              "price_max": 0.44,
+              "precision": "range",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.1,
+                "after_minutes": 20,
+                "after_charging": true,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://ignitison.lv/cenas",
+            "method": "scraped"
+          },
+          "notes": "The page does not distinguish between app and payment without registration. The power is that of the station. Partner stations have other prices.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eleport-app",
+      "provider": "eleport",
+      "name": "Eleport App",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.46,
+              "price_max": 0.49,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "per_minute": 0.05,
+                "after_minutes": 60,
+                "after_charging": true,
+                "max": null,
+                "time": {
+                  "from": "09:00",
+                  "to": "19:00"
+                }
+              }
+            ]
+          },
+          "source": {
+            "url": "https://eleport.com/lv/uzlade/",
+            "method": "scraped"
+          },
+          "notes": "The page does not state a separate price without registration. DC costs 0.46 €/kWh except at some listed stations.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "enefit-app",
+      "provider": "enefit",
+      "name": "Enefit",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "from",
+              "current": "AC",
+              "time": {
+                "from": "08:00",
+                "to": "21:00"
+              }
+            },
+            {
+              "price": 0.36,
+              "precision": "from",
+              "current": "AC",
+              "time": {
+                "from": "21:00",
+                "to": "08:00"
+              }
+            },
+            {
+              "price": 0.39,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              },
+              "time": {
+                "from": "08:00",
+                "to": "21:00"
+              }
+            },
+            {
+              "price": 0.36,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              },
+              "time": {
+                "from": "21:00",
+                "to": "08:00"
+              }
+            },
+            {
+              "price": 0.47,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              },
+              "time": {
+                "from": "08:00",
+                "to": "21:00"
+              }
+            },
+            {
+              "price": 0.43,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              },
+              "time": {
+                "from": "21:00",
+                "to": "08:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://cenotava.lv/elektroauto-uzlade/enefit",
+            "method": "third_party"
+          },
+          "notes": "At least 0,50 € per session. Some stations have other prices, chargers between 100 and 150 kW partly the one from 150 kW. Source: Cenotava.lv.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "enefit-energy-customer",
+      "provider": "enefit",
+      "name": "Enefit elektrības klientiem",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "energy_contract",
+        "description": "Private electricity customers of Enefit"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.35,
+              "precision": "from",
+              "current": "AC",
+              "time": {
+                "from": "08:00",
+                "to": "21:00"
+              }
+            },
+            {
+              "price": 0.32,
+              "precision": "from",
+              "current": "AC",
+              "time": {
+                "from": "21:00",
+                "to": "08:00"
+              }
+            },
+            {
+              "price": 0.35,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              },
+              "time": {
+                "from": "08:00",
+                "to": "21:00"
+              }
+            },
+            {
+              "price": 0.32,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              },
+              "time": {
+                "from": "21:00",
+                "to": "08:00"
+              }
+            },
+            {
+              "price": 0.42,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              },
+              "time": {
+                "from": "08:00",
+                "to": "21:00"
+              }
+            },
+            {
+              "price": 0.39,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              },
+              "time": {
+                "from": "21:00",
+                "to": "08:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://cenotava.lv/elektroauto-uzlade/enefit",
+            "method": "third_party"
+          },
+          "notes": "10 % off the normal price, rounded. At least 0,50 € per session. Some stations have other prices, chargers between 100 and 150 kW partly the one from 150 kW. Source: Cenotava.lv.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "virsi-app",
+      "provider": "virsi",
+      "name": "Virši",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.34,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.38,
+              "price_max": 0.42,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://cenotava.lv/elektroauto-uzlade/virsi",
+            "method": "third_party"
+          },
+          "notes": "Paid in the app of Virši or Mobilly. No price for AC is published. Source: Cenotava.lv.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
     {
       "id": "ionity-direct",
       "provider": "ionity",
