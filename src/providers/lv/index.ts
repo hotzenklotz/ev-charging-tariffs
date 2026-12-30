@@ -1,7 +1,10 @@
 import { ionity } from "../../operators/ionity.ts";
 import type { Provider } from "../../util.ts";
+import { elektrum, enefit, virsi } from "./cenotava.ts";
+import { eleport } from "./eleport.ts";
+import { ignitis } from "./ignitis.ts";
 
 /** Large operators first */
 export const providers: Provider[] = [
-  ionity("lv"),
+  elektrum, ignitis, eleport, enefit, virsi, ionity("lv"),
 ];
