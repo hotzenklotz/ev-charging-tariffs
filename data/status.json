@@ -1350,5 +1350,34 @@
         "last_success": "2026-12-30"
       }
     }
+  },
+  "bg": {
+    "checked_on": "2026-12-30",
+    "providers": {
+      "eldrive": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "fines": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "wink": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "electrocharge": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "omv": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "kaufland": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      }
+    }
   }
 }

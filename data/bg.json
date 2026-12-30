@@ -1,0 +1,502 @@
+{
+  "schema_version": 1,
+  "country": "BG",
+  "currency": "EUR",
+  "vat_included": true,
+  "timezone": "Europe/Sofia",
+  "providers": [
+    {
+      "id": "eldrive",
+      "name": "Eldrive",
+      "url": "https://www.eldrive.eu/bg-bg/pricing"
+    },
+    {
+      "id": "fines",
+      "name": "Fines Charging",
+      "url": "https://finescharging.com/public-api"
+    },
+    {
+      "id": "wink",
+      "name": "Wink Charging",
+      "url": "https://www.winkcharging.com/bg/charging"
+    },
+    {
+      "id": "electrocharge",
+      "name": "Electrocharge (Electrohold)",
+      "url": "https://electrocharge.bg/bg/ceni/"
+    },
+    {
+      "id": "omv",
+      "name": "OMV eMotion",
+      "url": "https://www.omv.bg/bg/mobilnost-i-zarezhdane/elektricheski-zariadni-stantcii/omv-emotion-tarifi"
+    },
+    {
+      "id": "kaufland",
+      "name": "Kaufland",
+      "url": "https://zanas.kaufland.bg/strategiya-za-ustoichivost/ustoichivost-v-kaufland/elektromobilnost-kaufland.html"
+    }
+  ],
+  "tariffs": [
+    {
+      "id": "eldrive-adhoc",
+      "provider": "eldrive",
+      "name": "Без абонамент",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "at_least": 7,
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.5,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 24,
+                "up_to": 500
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 15,
+                "after_charging": true,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.1,
+                "after_minutes": 15,
+                "after_charging": true,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.eldrive.eu/bg-bg/pricing",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eldrive-smart",
+      "provider": "eldrive",
+      "name": "Eldrive SMART",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 4.6,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.33,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.38,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 15,
+                "after_charging": true,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.1,
+                "after_minutes": 15,
+                "after_charging": true,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.eldrive.eu/bg-bg/pricing",
+            "method": "scraped"
+          },
+          "notes": "Only for private customers.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eldrive-pro",
+      "provider": "eldrive",
+      "name": "Eldrive PRO",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.71,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.3,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.3,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.1,
+                "after_minutes": 15,
+                "after_charging": true,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "per_minute": 0.1,
+                "after_minutes": 15,
+                "after_charging": true,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.eldrive.eu/bg-bg/pricing",
+            "method": "scraped"
+          },
+          "notes": "Only for private customers.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "fines-adhoc",
+      "provider": "fines",
+      "name": "Fines Charging",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.22,
+              "price_max": 0.61,
+              "precision": "range",
+              "current": "AC"
+            },
+            {
+              "price": 0.3,
+              "price_max": 0.55,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "possible",
+            "rules": [
+              {
+                "per_minute": 0.37,
+                "after_minutes": 5,
+                "after_charging": true,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://finescharging.com/public-api",
+            "method": "scraped"
+          },
+          "notes": "Every location has its own price. Most common: AC 0.45, DC 0.45 EUR/kWh. Locations with restricted access and those with AC and DC at different prices are not part of the range.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "wink-app",
+      "provider": "wink",
+      "name": "WINK CHARGING",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.41,
+              "price_max": 0.44,
+              "precision": "range",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.winkcharging.com/bg/charging",
+            "method": "scraped"
+          },
+          "notes": "The general price list states AC 0.41 and DC 0.49 EUR/kWh, the list of stations has the price of each one. The pages do not mention VAT.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "electrocharge-adhoc",
+      "provider": "electrocharge",
+      "name": "Electrocharge",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.35,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://electrocharge.bg/bg/ceni/",
+            "method": "scraped"
+          },
+          "notes": "There is an idle fee from 10 minutes after the vehicle is fully charged. Its amount is only shown in the app.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "omv-boost",
+      "provider": "omv",
+      "name": "eMotion Boost",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 3.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.29,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.31,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.07,
+                "after_minutes": 120,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.omv.bg/bg/mobilnost-i-zarezhdane/elektricheski-zariadni-stantcii/omv-emotion-tarifi",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "omv-flow",
+      "provider": "omv",
+      "name": "eMotion Flow",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.32,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.35,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.07,
+                "after_minutes": 120,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.omv.bg/bg/mobilnost-i-zarezhdane/elektricheski-zariadni-stantcii/omv-emotion-tarifi",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "omv-adhoc",
+      "provider": "omv",
+      "name": "eMotion Start",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.37,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.41,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.07,
+                "after_minutes": 120,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.omv.bg/bg/mobilnost-i-zarezhdane/elektricheski-zariadni-stantcii/omv-emotion-tarifi",
+            "method": "scraped"
+          },
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "kaufland-adhoc",
+      "provider": "kaufland",
+      "name": "Kaufland",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.35,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://zanas.kaufland.bg/strategiya-za-ustoichivost/ustoichivost-v-kaufland/elektromobilnost-kaufland.html",
+            "method": "scraped"
+          },
+          "notes": "Same price for AC and DC, paid by card via the QR code at the charger. The page does not mention VAT.",
+          "valid_from": "2025-08-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    }
+  ]
+}
