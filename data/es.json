@@ -6,6 +6,11 @@
   "timezone": "Europe/Madrid",
   "providers": [
     {
+      "id": "iberdrola",
+      "name": "Iberdrola / bp pulse",
+      "url": "https://www.iberdrola.es/movilidad-electrica/recarga-publica"
+    },
+    {
       "id": "endesa",
       "name": "Endesa X Way",
       "url": "https://www.endesaxway.com/es/es/nuestra-oferta/app-endesaxway-servicio-recarga/tarifas"
@@ -16,9 +21,24 @@
       "url": "https://www.repsol.es/particulares/vehiculos/movilidad-electrica/pago-por-recarga/"
     },
     {
+      "id": "tesla",
+      "name": "Tesla Supercharger",
+      "url": "https://www.tesla.com/es_es/supercharger"
+    },
+    {
       "id": "zunder",
       "name": "Zunder",
       "url": "https://www.zunder.com/suscripciones/"
+    },
+    {
+      "id": "moeve",
+      "name": "Moeve",
+      "url": "https://www.moeve.es/es/particular/movilidad-electrica"
+    },
+    {
+      "id": "powerdot",
+      "name": "Powerdot",
+      "url": "https://powerdot.eu/es"
     },
     {
       "id": "wenea",
@@ -59,9 +79,200 @@
       "id": "electra",
       "name": "Electra",
       "url": "https://www.go-electra.com/de/price/"
+    },
+    {
+      "id": "atlante",
+      "name": "Atlante",
+      "url": "https://atlante.energy/es/myatlante-app/"
     }
   ],
   "tariffs": [
+    {
+      "id": "iberdrola-standard",
+      "provider": "iberdrola",
+      "name": "Recarga Pública (sin suscripción)",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.39,
+              "price_max": 0.45,
+              "precision": "range",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.45,
+              "price_max": 0.5,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "over": 22,
+                "up_to": 60
+              }
+            },
+            {
+              "price": 0.6,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 60,
+                "up_to": 200
+              }
+            },
+            {
+              "price": 0.67,
+              "price_max": 0.79,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "over": 200
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.iberdrola.es/movilidad-electrica/recarga-publica",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). Covers Iberdrola and Iberdrola | bp pulse in Spain; websites reject automated requests (403). Check the Recarga Pública Iberdrola / bp pulse app for exact station prices.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "iberdrola-plan-recarga",
+      "provider": "iberdrola",
+      "name": "Plan Recarga",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 2.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.35,
+              "precision": "from",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.4,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "over": 22,
+                "up_to": 60
+              }
+            },
+            {
+              "price": 0.54,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "over": 60,
+                "up_to": 200
+              }
+            },
+            {
+              "price": 0.6,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "over": 200
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.iberdrola.es/movilidad-electrica/recarga-publica",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). Covers Iberdrola and Iberdrola | bp pulse in Spain; websites reject automated requests (403). Check the app for exact station prices.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "iberdrola-plan-recarga-plus",
+      "provider": "iberdrola",
+      "name": "Plan Recarga+",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.31,
+              "precision": "from",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.36,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "over": 22,
+                "up_to": 60
+              }
+            },
+            {
+              "price": 0.48,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "over": 60,
+                "up_to": 200
+              }
+            },
+            {
+              "price": 0.54,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "over": 200
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.iberdrola.es/movilidad-electrica/recarga-publica",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). Covers Iberdrola and Iberdrola | bp pulse in Spain; websites reject automated requests (403). Check the app for exact station prices.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
     {
       "id": "endesa-e-smart",
       "provider": "endesa",
@@ -140,6 +351,114 @@
       ]
     },
     {
+      "id": "tesla-driver",
+      "provider": "tesla",
+      "name": "Supercharger for Tesla vehicles",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "vehicle",
+        "description": "Tesla vehicles"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.35,
+              "price_max": 0.5,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.tesla.com/es_es/supercharger",
+            "method": "manual"
+          },
+          "notes": "Typical range across locations and peak/off-peak windows. Manual entry (checked 2026-12-30). tesla.com rejects automated requests (403) and Supercharger prices vary dynamically by station and time of day. The Tesla app is authoritative.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "tesla-adhoc",
+      "provider": "tesla",
+      "name": "Supercharger for other brands",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "vehicle",
+        "description": "Vehicles of other brands at open Superchargers"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.46,
+              "price_max": 0.65,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.tesla.com/es_es/supercharger",
+            "method": "manual"
+          },
+          "notes": "Typical non-member range at locations open to other brands. Manual entry (checked 2026-12-30). tesla.com rejects automated requests (403) and Supercharger prices vary dynamically by station and time of day. The Tesla app is authoritative.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "tesla-membership",
+      "provider": "tesla",
+      "name": "Supercharging membership",
+      "kind": "subscription",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "vehicle",
+        "description": "Vehicles of other brands"
+      },
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.35,
+              "price_max": 0.5,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.tesla.com/es_es/supercharger",
+            "method": "manual"
+          },
+          "notes": "Unlocks Tesla vehicle rates at locations open to other brands. Manual entry (checked 2026-12-30). tesla.com rejects automated requests (403) and Supercharger prices vary dynamically by station and time of day. The Tesla app is authoritative.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
       "id": "zunder-easy",
       "provider": "zunder",
       "name": "Easy",
@@ -187,6 +506,104 @@
             "method": "scraped"
           },
           "notes": "Reduced prices per kWh that differ per station and are only shown in the app, plus 5 % of each payment as credit.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "moeve-standard",
+      "provider": "moeve",
+      "name": "Pago por uso",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.45,
+              "price_max": 0.6,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.moeve.es/es/particular/movilidad-electrica",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). moeve.es returns HTTP 403 to automated requests; standard rate is typically 0.60 €/kWh (select stations from 0.45 €/kWh). Check the Moeve gow app.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "moeve-electric-plan",
+      "provider": "moeve",
+      "name": "Electric Plan",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 1.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.48,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.moeve.es/es/particular/movilidad-electrica",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). moeve.es returns HTTP 403 to automated requests; incl. VAT on Moeve ultra-fast chargers via Moeve gow app.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "powerdot-adhoc",
+      "provider": "powerdot",
+      "name": "Powerdot",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.45,
+              "price_max": 0.65,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://powerdot.eu/es",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). Powerdot's robots.txt disallows /*/tariffs; prices vary by retail site and payment method. Check the station terminal or mobility app.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null

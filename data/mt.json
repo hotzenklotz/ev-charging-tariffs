@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "country": "MT",
+  "currency": "EUR",
+  "vat_included": true,
+  "timezone": "Europe/Malta",
+  "providers": [
+    {
+      "id": "chargemyride",
+      "name": "Charge My Ride",
+      "url": "https://chargemyride.mt/"
+    }
+  ],
+  "tariffs": [
+    {
+      "id": "chargemyride-standard",
+      "provider": "chargemyride",
+      "name": "Public Charging Pillars",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.1885,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.1698,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "time": {
+                "from": "00:00",
+                "to": "06:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ]
+              }
+            },
+            {
+              "price": 0.1698,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "time": {
+                "from": "12:00",
+                "to": "16:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ]
+              }
+            },
+            {
+              "price": 0.1698,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "time": {
+                "from": "00:00",
+                "to": "00:00",
+                "days": [
+                  7
+                ]
+              }
+            },
+            {
+              "price": 0.1985,
+              "precision": "exact",
+              "power_kw": {
+                "over": 22
+              }
+            },
+            {
+              "price": 0.1798,
+              "precision": "exact",
+              "power_kw": {
+                "over": 22
+              },
+              "time": {
+                "from": "00:00",
+                "to": "06:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ]
+              }
+            },
+            {
+              "price": 0.1798,
+              "precision": "exact",
+              "power_kw": {
+                "over": 22
+              },
+              "time": {
+                "from": "12:00",
+                "to": "16:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ]
+              }
+            },
+            {
+              "price": 0.1798,
+              "precision": "exact",
+              "power_kw": {
+                "over": 22
+              },
+              "time": {
+                "from": "00:00",
+                "to": "00:00",
+                "days": [
+                  7
+                ]
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://chargemyride.mt/",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). chargemyride.mt terms forbid automated scraping. Medium pillars (7.4-22 kW AC) and fast pillars (>22 kW); off-peak hours are Mon-Sat 00:00-06:00, Mon-Sat 12:00-16:00, and all day Sunday. Overstay fines apply after 30 minutes past charging completion between 07:00 and 22:00.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    }
+  ]
+}

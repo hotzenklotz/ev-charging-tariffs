@@ -6,6 +6,16 @@
   "timezone": "Europe/Paris",
   "providers": [
     {
+      "id": "tesla",
+      "name": "Tesla Supercharger",
+      "url": "https://www.tesla.com/fr_fr/supercharger"
+    },
+    {
+      "id": "powerdot",
+      "name": "Powerdot",
+      "url": "https://powerdot.eu/fr"
+    },
+    {
       "id": "engie-vianeo",
       "name": "ENGIE Vianeo",
       "url": "https://www.engie-vianeo.com/tarifs-recharge-voiture-electrique/"
@@ -19,6 +29,21 @@
       "id": "totalenergies",
       "name": "TotalEnergies",
       "url": "https://services.totalenergies.fr/particuliers/energies-vehicules/electrique-rechargeable/pourquoi-choisir-electrique-totalenergies"
+    },
+    {
+      "id": "driveco",
+      "name": "Driveco",
+      "url": "https://driveco.com/"
+    },
+    {
+      "id": "eleclerc",
+      "name": "E.Leclerc (Charge E-Lec)",
+      "url": "https://charge-elec.leclerc/"
+    },
+    {
+      "id": "freshmile",
+      "name": "Freshmile",
+      "url": "https://www.freshmile.com/nos-solutions/cartes-de-recharge/cartes-de-recharge-particuliers/"
     },
     {
       "id": "electra",
@@ -46,6 +71,11 @@
       "url": "https://www.fastnedcharging.com/de/laden/tarife"
     },
     {
+      "id": "atlante",
+      "name": "Atlante",
+      "url": "https://atlante.energy/fr/myatlante-app/"
+    },
+    {
       "id": "le-plein",
       "name": "Le Plein (Auchan, Decathlon, Leroy Merlin)",
       "url": "https://leplein.fr/"
@@ -59,6 +89,11 @@
       "id": "izivia-express",
       "name": "IZIVIA Express",
       "url": "https://izivia.com/installation-bornes-de-recharge/izivia-express"
+    },
+    {
+      "id": "belib",
+      "name": "Belib'",
+      "url": "https://belib.paris/"
     },
     {
       "id": "eborn",
@@ -87,6 +122,145 @@
     }
   ],
   "tariffs": [
+    {
+      "id": "tesla-driver",
+      "provider": "tesla",
+      "name": "Supercharger for Tesla vehicles",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "vehicle",
+        "description": "Tesla vehicles"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.32,
+              "price_max": 0.48,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.tesla.com/fr_fr/supercharger",
+            "method": "manual"
+          },
+          "notes": "Typical range across locations and peak/off-peak windows. Manual entry (checked 2026-12-30). tesla.com rejects automated requests (403) and Supercharger prices vary dynamically by station and time of day. The Tesla app is authoritative.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "tesla-adhoc",
+      "provider": "tesla",
+      "name": "Supercharger for other brands",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "vehicle",
+        "description": "Vehicles of other brands at open Superchargers"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.43,
+              "price_max": 0.62,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.tesla.com/fr_fr/supercharger",
+            "method": "manual"
+          },
+          "notes": "Typical non-member range at locations open to other brands. Manual entry (checked 2026-12-30). tesla.com rejects automated requests (403) and Supercharger prices vary dynamically by station and time of day. The Tesla app is authoritative.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "tesla-membership",
+      "provider": "tesla",
+      "name": "Supercharging membership",
+      "kind": "subscription",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "vehicle",
+        "description": "Vehicles of other brands"
+      },
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.32,
+              "price_max": 0.48,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.tesla.com/fr_fr/supercharger",
+            "method": "manual"
+          },
+          "notes": "Unlocks Tesla vehicle rates at locations open to other brands. Manual entry (checked 2026-12-30). tesla.com rejects automated requests (403) and Supercharger prices vary dynamically by station and time of day. The Tesla app is authoritative.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "powerdot-adhoc",
+      "provider": "powerdot",
+      "name": "Powerdot",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.4,
+              "price_max": 0.65,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://powerdot.eu/fr",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). Powerdot's robots.txt disallows /*/tariffs; prices vary by retail site and payment method. Check the station terminal or mobility app.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
     {
       "id": "engie-vianeo-adhoc",
       "provider": "engie-vianeo",
@@ -345,6 +519,193 @@
             "method": "scraped"
           },
           "notes": "15 % off the public price at high power chargers, rounded. Also applies at exactly 50 kW. Not in Corsica.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "driveco-app",
+      "provider": "driveco",
+      "name": "Application Driveco",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.35,
+              "precision": "from",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.5,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 50,
+                "below": 150
+              }
+            },
+            {
+              "price": 0.53,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150,
+                "up_to": 200
+              }
+            },
+            {
+              "price": 0.58,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "over": 200
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://driveco.com/",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). Driveco does not publish a tariff table on its website; prices vary by site (select hubs have discounted night rates from 0.39 €/kWh). Check the Driveco app.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "driveco-adhoc",
+      "provider": "driveco",
+      "name": "Paiement direct",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "from",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.56,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 50,
+                "below": 150
+              }
+            },
+            {
+              "price": 0.59,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150,
+                "up_to": 200
+              }
+            },
+            {
+              "price": 0.64,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "over": 200
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://driveco.com/",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). Driveco does not publish a tariff table on its website; ad hoc prices vary by station. Check the terminal or QR code.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eleclerc-app",
+      "provider": "eleclerc",
+      "name": "Charge E-Lec",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.17,
+              "precision": "from",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.28,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://charge-elec.leclerc/",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). charge-elec.leclerc requires human CAPTCHA verification. Prices can vary by E.Leclerc store; check the Charge E-Lec app.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "freshmile-pass",
+      "provider": "freshmile",
+      "name": "Pass Freshmile",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.4,
+              "price_max": 0.55,
+              "precision": "range",
+              "current": "AC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.freshmile.com/nos-solutions/cartes-de-recharge/cartes-de-recharge-particuliers/",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). One-time Pass fee of 4.99 € (no monthly subscription). Freshmile does not publish a uniform tariff table; prices depend on the host network/station and may include per-minute fees. Check the Freshmile app.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -1097,6 +1458,38 @@
       ]
     },
     {
+      "id": "atlante-go",
+      "provider": "atlante",
+      "name": "AtlanteGo",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.29,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://atlante.energy/fr/myatlante-app/",
+            "method": "scraped"
+          },
+          "notes": "AtlanteGo subscription at Atlante stations in France (GreenGems ChargeBack not deducted). Prices without a subscription depend on the station and are only shown in the myAtlante app. The page does not mention VAT; consumer prices are taken as incl. VAT.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
       "id": "le-plein-adhoc",
       "provider": "le-plein",
       "name": "Le Plein",
@@ -1294,6 +1687,87 @@
           "notes": "Depends on the power of the charger.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "belib-visitor",
+      "provider": "belib",
+      "name": "Visiteur",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.35,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 7
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://belib.paris/",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). belib.paris rejects automated requests. Flex (3.7-7 kW) adds 0.58 €/15 min (Moto 3.7 kW: 0.23 €/15 min); Boost (22 kW) and Boost+ (50 kW) are billed per time block (2.30 €/15 min and 0.42 €/min). Penalty of 10 €/h applies after 14 hours.",
+          "valid_from": "2026-12-07",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "belib-abonnement",
+      "provider": "belib",
+      "name": "Abonné (résident / non-résident)",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 7,
+            "per": "year"
+          },
+          "energy": [
+            {
+              "price": 0.35,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 7
+              }
+            },
+            {
+              "price": 0.25,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 7
+              },
+              "time": {
+                "from": "23:00",
+                "to": "08:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://belib.paris/",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). belib.paris rejects automated requests. Daytime Flex (08:00-20:00) adds 0.37 €/15 min (Moto: 0.17 €/15 min). Night rate (0.25 €/kWh, 23:00-08:00) and evening no-time-fee window (20:00-23:00) apply to Paris resident subscribers. Penalty of 10 €/h after 14 hours.",
+          "valid_from": "2026-12-07",
+          "valid_from_basis": "published",
           "valid_until": null
         }
       ]

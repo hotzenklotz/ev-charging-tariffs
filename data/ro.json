@@ -6,6 +6,16 @@
   "timezone": "Europe/Bucharest",
   "providers": [
     {
+      "id": "echarge",
+      "name": "e-charge (Renovatio)",
+      "url": "https://www.e-charge.ro/"
+    },
+    {
+      "id": "ppcblue",
+      "name": "PPC blue",
+      "url": "https://www.ppcblue.ro/"
+    },
+    {
       "id": "omv",
       "name": "OMV eMotion",
       "url": "https://www.omv.ro/ro/mobilitate/mobilitate-electrica/abonamente-si-tarife"
@@ -46,12 +56,130 @@
       "url": "https://www.rompetrol.ro/ev-charge"
     },
     {
+      "id": "tesla",
+      "name": "Tesla Supercharger",
+      "url": "https://www.tesla.com/ro_ro/supercharger"
+    },
+    {
       "id": "sibiu",
       "name": "Municipiul Sibiu (SPADPP)",
       "url": "https://spadpp.sibiu.ro/Statie_incarcare"
     }
   ],
   "tariffs": [
+    {
+      "id": "echarge-app",
+      "provider": "echarge",
+      "name": "e-charge",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 1.99,
+              "price_max": 2.09,
+              "precision": "range",
+              "current": "AC"
+            },
+            {
+              "price": 2.49,
+              "price_max": 2.79,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.e-charge.ro/",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). e-charge.ro rejects automated requests (403). Formerly Renovatio, now part of OMV Petrom. Prices vary by station and power; check the e-charge / OMV eMotion app.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ppcblue-app",
+      "provider": "ppcblue",
+      "name": "Charge & Pay",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 1.99,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 2.5,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.ppcblue.ro/",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). ppcblue.ro uses cookie-based bot protection. Standard app prices incl. VAT; check the PPC blue app.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ppcblue-adhoc",
+      "provider": "ppcblue",
+      "name": "Charge & Pay Guest",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 2.19,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 2.69,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.ppcblue.ro/",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). ppcblue.ro uses cookie-based bot protection. Guest/ad hoc prices incl. VAT; check the PPC blue app or terminal.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
     {
       "id": "omv-premium-plus",
       "provider": "omv",
@@ -744,6 +872,114 @@
             "method": "scraped"
           },
           "notes": "On motorways (up to 300 kW): AC 2.19, DC 2.99 RON/kWh. Elsewhere (up to 150 kW): AC 2.19, DC 2.69 RON/kWh.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "tesla-driver",
+      "provider": "tesla",
+      "name": "Supercharger for Tesla vehicles",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "vehicle",
+        "description": "Tesla vehicles"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 1.65,
+              "price_max": 2.5,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.tesla.com/ro_ro/supercharger",
+            "method": "manual"
+          },
+          "notes": "Typical range across locations and peak/off-peak windows. Manual entry (checked 2026-12-30). tesla.com rejects automated requests (403) and Supercharger prices vary dynamically by station and time of day. The Tesla app is authoritative.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "tesla-adhoc",
+      "provider": "tesla",
+      "name": "Supercharger for other brands",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "vehicle",
+        "description": "Vehicles of other brands at open Superchargers"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 2.2,
+              "price_max": 3.2,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.tesla.com/ro_ro/supercharger",
+            "method": "manual"
+          },
+          "notes": "Typical non-member range at locations open to other brands. Manual entry (checked 2026-12-30). tesla.com rejects automated requests (403) and Supercharger prices vary dynamically by station and time of day. The Tesla app is authoritative.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "tesla-membership",
+      "provider": "tesla",
+      "name": "Supercharging membership",
+      "kind": "subscription",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "vehicle",
+        "description": "Vehicles of other brands"
+      },
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 50,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 1.65,
+              "price_max": 2.5,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.tesla.com/ro_ro/supercharger",
+            "method": "manual"
+          },
+          "notes": "Unlocks Tesla vehicle rates at locations open to other brands. Manual entry (checked 2026-12-30). tesla.com rejects automated requests (403) and Supercharger prices vary dynamically by station and time of day. The Tesla app is authoritative.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null

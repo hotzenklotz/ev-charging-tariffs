@@ -416,6 +416,12 @@
           "base_fee": null,
           "energy": [
             {
+              "price": 0.37,
+              "price_max": 0.55,
+              "precision": "range",
+              "current": "DC"
+            },
+            {
               "price": 0.2,
               "precision": "exact",
               "current": "DC",
@@ -449,7 +455,42 @@
             "url": "https://www.auto-motor-und-sport.de/verkehr/tesla-senkt-supercharger-preise-ladekosten-auf-wallbox-niveau-aber-nicht-ueberall/",
             "method": "manual"
           },
-          "notes": "Example location, press report of 2026-09-14. The Tesla app is authoritative.",
+          "notes": "Typical national range (checked 2026-12-30) plus example location from press report of 2026-09-14. The Tesla app is authoritative.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "tesla-adhoc",
+      "provider": "tesla",
+      "name": "Supercharger for other brands",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "vehicle",
+        "description": "Vehicles of other brands at open Superchargers"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.48,
+              "price_max": 0.69,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.tesla.com/de_de/supercharger",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). Typical non-member range at locations open to other brands. The Tesla app is authoritative.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null

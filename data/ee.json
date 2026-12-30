@@ -11,6 +11,11 @@
       "url": "https://www.enefit.ee/et/era/avalik-laadimine"
     },
     {
+      "id": "elektrum",
+      "name": "Elektrum Drive",
+      "url": "https://www.elektrum.ee/ee/eraklient/elektriauto-laadimine"
+    },
+    {
       "id": "eleport",
       "name": "Eleport",
       "url": "https://eleport.com/et/laadimine/"
@@ -279,6 +284,70 @@
             "method": "scraped"
           },
           "notes": "At least 0.5 € per session.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "elektrum-app",
+      "provider": "elektrum",
+      "name": "Elektrum Drive",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.32,
+              "price_max": 0.47,
+              "precision": "range"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.elektrum.ee/ee/eraklient/elektriauto-laadimine",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). Elektrum Drive does not publish prices on its Estonian website; prices depend on station and charger type (AC/DC/HPC) and are shown in the Elektrum Drive app.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "elektrum-customer",
+      "provider": "elektrum",
+      "name": "Elektrum Drive (elektrilepinguga)",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "energy_contract",
+        "description": "Private Elektrum electricity customers with a collective invoice contract"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.29,
+              "price_max": 0.42,
+              "precision": "range"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.elektrum.ee/ee/eraklient/elektriauto-laadimine",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). 10 % discount off Elektrum Drive app prices (rounded) for Elektrum electricity customers with a collective invoice. Check the Elektrum Drive app.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null

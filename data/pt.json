@@ -6,9 +6,24 @@
   "timezone": "Europe/Lisbon",
   "providers": [
     {
+      "id": "galp",
+      "name": "Galp",
+      "url": "https://www.galp.com/pt/pt/particulares/estrada/mobilidade-eletrica"
+    },
+    {
       "id": "edp",
       "name": "EDP",
       "url": "https://www.uve.pt/page/protocolo-edp-uve-preco-fixo/"
+    },
+    {
+      "id": "powerdot",
+      "name": "Powerdot",
+      "url": "https://powerdot.eu/pt"
+    },
+    {
+      "id": "iberdrola",
+      "name": "Iberdrola / bp pulse",
+      "url": "https://www.iberdrola.pt/mobilidade-eletrica"
     },
     {
       "id": "atlante",
@@ -19,6 +34,16 @@
       "id": "continente",
       "name": "Continente",
       "url": "https://plugnow.pt/continente-plug-charge-precos/"
+    },
+    {
+      "id": "moeve",
+      "name": "Moeve",
+      "url": "https://www.moeve.pt/pt/particular/mobilidade-eletrica"
+    },
+    {
+      "id": "tesla",
+      "name": "Tesla Supercharger",
+      "url": "https://www.tesla.com/pt_pt/supercharger"
     },
     {
       "id": "ionity",
@@ -32,6 +57,129 @@
     }
   ],
   "tariffs": [
+    {
+      "id": "galp-adhoc",
+      "provider": "galp",
+      "name": "Ad-hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.6,
+              "price_max": 0.74,
+              "precision": "range"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.galp.com/pt/pt/particulares/estrada/mobilidade-eletrica",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). Galp's website only publishes the CEME energy component; range reflects all-inclusive ad hoc prices incl. VAT (PlugNow Dec 2026 barometer median: 0.738 €/kWh across AC and DC). Check the terminal or Mundo Galp app.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "edp-adhoc",
+      "provider": "edp",
+      "name": "Ad-hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.55,
+              "price_max": 0.67,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.edp.pt/particulares/servicos/mobilidade-eletrica/",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). EDP's website only publishes the CEME energy component; range reflects typical all-inclusive DC ad hoc prices incl. VAT (approx. 0.55 €/kWh below 150 kW, 0.67 €/kWh from 150 kW). Check the terminal or EDP Charge app.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "powerdot-adhoc",
+      "provider": "powerdot",
+      "name": "Powerdot",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.5,
+              "price_max": 0.75,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://powerdot.eu/pt",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). Powerdot's robots.txt disallows /*/tariffs; prices vary by location and payment method (ad hoc vs. MOBI.E CEME). Check the station terminal or mobility app.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "iberdrola-adhoc",
+      "provider": "iberdrola",
+      "name": "Ad-hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.46,
+              "price_max": 0.58,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.iberdrola.pt/mobilidade-eletrica",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). Covers Iberdrola | bp pulse in Portugal; websites reject automated requests (403). Prices vary by station and payment method (ad hoc vs. MOBI.E CEME).",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
     {
       "id": "atlante-adhoc",
       "provider": "atlante",
@@ -181,6 +329,145 @@
             "method": "third_party"
           },
           "notes": "Bank card, only at the chargers with universal access in some stores.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "moeve-adhoc",
+      "provider": "moeve",
+      "name": "Carregamento ultrarrápido",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.5,
+              "price_max": 0.65,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.moeve.pt/pt/particular/mobilidade-eletrica",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). 0.50 €/kWh all-inclusive campaign applied until 2026-12-31; regular post-2026 prices vary by station and payment method. Check the Moeve gow app or station terminal.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "tesla-driver",
+      "provider": "tesla",
+      "name": "Supercharger for Tesla vehicles",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "vehicle",
+        "description": "Tesla vehicles"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.34,
+              "price_max": 0.5,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.tesla.com/pt_pt/supercharger",
+            "method": "manual"
+          },
+          "notes": "Typical range across locations and peak/off-peak windows. Manual entry (checked 2026-12-30). tesla.com rejects automated requests (403) and Supercharger prices vary dynamically by station and time of day. The Tesla app is authoritative.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "tesla-adhoc",
+      "provider": "tesla",
+      "name": "Supercharger for other brands",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "vehicle",
+        "description": "Vehicles of other brands at open Superchargers"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.45,
+              "price_max": 0.65,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.tesla.com/pt_pt/supercharger",
+            "method": "manual"
+          },
+          "notes": "Typical non-member range at locations open to other brands. Manual entry (checked 2026-12-30). tesla.com rejects automated requests (403) and Supercharger prices vary dynamically by station and time of day. The Tesla app is authoritative.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "tesla-membership",
+      "provider": "tesla",
+      "name": "Supercharging membership",
+      "kind": "subscription",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "vehicle",
+        "description": "Vehicles of other brands"
+      },
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.34,
+              "price_max": 0.5,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.tesla.com/pt_pt/supercharger",
+            "method": "manual"
+          },
+          "notes": "Unlocks Tesla vehicle rates at locations open to other brands. Manual entry (checked 2026-12-30). tesla.com rejects automated requests (403) and Supercharger prices vary dynamically by station and time of day. The Tesla app is authoritative.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null

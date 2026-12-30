@@ -11,6 +11,21 @@
       "url": "https://www.on.is/verdskrar"
     },
     {
+      "id": "isorka",
+      "name": "Ísorka",
+      "url": "https://isorka.is/"
+    },
+    {
+      "id": "n1",
+      "name": "N1",
+      "url": "https://www.n1.is/"
+    },
+    {
+      "id": "tesla",
+      "name": "Tesla Supercharger",
+      "url": "https://www.tesla.com/is_is/supercharger"
+    },
+    {
       "id": "orkusalan",
       "name": "Orkusalan",
       "url": "https://www.orkusalan.is/verdskra"
@@ -123,6 +138,181 @@
             "method": "scraped"
           },
           "notes": "AC costs 27,06 kr/kWh at Hverfahleðsla (neighbourhood) and 38,88 kr/kWh at Ferðahleðsla (travel) stations. AC also has a time fee, the page states no free minutes.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "isorka-app",
+      "provider": "isorka",
+      "name": "Ísorka",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 20,
+              "price_max": 30,
+              "precision": "range",
+              "current": "AC"
+            },
+            {
+              "price": 73.73,
+              "price_max": 78.78,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://isorka.is/",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). Ísorka only displays exact per-station prices in its app. Incl. VAT; home-charging customers may receive up to 20 % off.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "n1-app",
+      "provider": "n1",
+      "name": "N1 Rafbílahleðsla",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 50,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.n1.is/",
+            "method": "manual"
+          },
+          "notes": "Manual entry (checked 2026-12-30). n1.is rejects automated requests (403). Typical fast charging price via the N1 app; check the app for exact station prices.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "tesla-driver",
+      "provider": "tesla",
+      "name": "Supercharger for Tesla vehicles",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "vehicle",
+        "description": "Tesla vehicles"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 45,
+              "price_max": 65,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.tesla.com/is_is/supercharger",
+            "method": "manual"
+          },
+          "notes": "Typical range across locations and peak/off-peak windows. Manual entry (checked 2026-12-30). tesla.com rejects automated requests (403) and Supercharger prices vary dynamically by station and time of day. The Tesla app is authoritative.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "tesla-adhoc",
+      "provider": "tesla",
+      "name": "Supercharger for other brands",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "vehicle",
+        "description": "Vehicles of other brands at open Superchargers"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 60,
+              "price_max": 85,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.tesla.com/is_is/supercharger",
+            "method": "manual"
+          },
+          "notes": "Typical non-member range at locations open to other brands. Manual entry (checked 2026-12-30). tesla.com rejects automated requests (403) and Supercharger prices vary dynamically by station and time of day. The Tesla app is authoritative.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "tesla-membership",
+      "provider": "tesla",
+      "name": "Supercharging membership",
+      "kind": "subscription",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "vehicle",
+        "description": "Vehicles of other brands"
+      },
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 1490,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 45,
+              "price_max": 65,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.tesla.com/is_is/supercharger",
+            "method": "manual"
+          },
+          "notes": "Unlocks Tesla vehicle rates at locations open to other brands. Manual entry (checked 2026-12-30). tesla.com rejects automated requests (403) and Supercharger prices vary dynamically by station and time of day. The Tesla app is authoritative.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
