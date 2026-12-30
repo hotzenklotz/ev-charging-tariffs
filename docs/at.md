@@ -25,7 +25,7 @@ All prices are in EUR incl. 20 % VAT, as the pages state. Allego, Electra and IO
 
 - Discounts and reduced base fees for energy customers of the operator are in `notes`, the base fee is the one everybody pays.
 - Temporary promotions are not applied: the discount of vkw and the waived base fees of Energie Steiermark are only in `notes`.
-- EVN charges its idle fee from the end of charging. The schema counts from the start of the session, so the status is `unknown`.
+- EVN charges its idle fee from the end of charging. The page does not state the amount, so the status is `unknown`.
 
 ## Missing
 

@@ -30,6 +30,14 @@ export function parseAllego(html: string, feeHtml: string, country: Country): Pa
   const rate = listed?.[1] ?? (general?.[2]!.includes(german_name) ? general[1] : undefined);
   if (!fee || !rate) throw new Error("Allego: blocking fee not found");
 
+  // In the Netherlands there is also a fee for AC, partly stated in English.
+  const ac = feeText.match(/Ladegerät-Typ: AC \(NL\) Beginn: (\d+) Stunden nach Beginn des Ladevorgangs\* Fee: (€\d+,\d+) per minute\*\* .{0,30}\*Diese Gebühr wird nur zwischen (\d+:\d\d) und (\d+:\d\d) Uhr/);
+  if (country === "nl" && !ac) throw new Error("Allego: AC blocking fee not found");
+  const acRules = country !== "nl" ? [] : [{
+    current: "AC" as const, per_minute: parseAmount(ac![2]!), after_minutes: Number(ac![1]) * 60, max: null,
+    time: { from: ac![3]!.padStart(5, "0"), to: ac![4]!.padStart(5, "0") },
+  }];
+
   const $ = cheerio.load(html);
   const link = $('a[href^="#pricing-"]').filter((_, el) => squash($(el).text()).includes(german_name));
   if (link.length !== 1) throw new Error(`Allego: prices for ${german_name} not found unambiguously`);
@@ -56,10 +64,11 @@ export function parseAllego(html: string, feeHtml: string, country: Country): Pa
           return { ...parsePrice($(cell).find("h4").text(), currency), ...rule };
         }),
         blocking_fee: {
-          status: "possible", rules: [{ current: "DC", per_minute: parseAmount(rate, currency), after_minutes: Number(fee[1]), max: null }],
+          status: "possible", rules: [{ current: "DC", per_minute: parseAmount(rate, currency), after_minutes: Number(fee[1]), max: null }, ...acRules],
         },
         source: { url, method: "scraped" },
-        notes: "Blocking fee only at high power chargers and only for minutes without charging.",
+        notes: "The DC blocking fee only applies at high power chargers and only for minutes without charging."
+          + (acRules.length ? " The AC blocking fee does not apply in some public tenders, e.g. Groningen, Drenthe, Overijssel and Gelderland." : ""),
       }],
     };
   });

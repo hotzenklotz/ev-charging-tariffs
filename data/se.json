@@ -71,7 +71,7 @@
             "url": "https://www.allego.eu/de/preisgestaltung/",
             "method": "scraped"
           },
-          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -128,7 +128,7 @@
             "url": "https://www.allego.eu/de/preisgestaltung/",
             "method": "scraped"
           },
-          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -185,7 +185,7 @@
             "url": "https://www.allego.eu/de/preisgestaltung/",
             "method": "scraped"
           },
-          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null

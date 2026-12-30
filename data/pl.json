@@ -1152,6 +1152,7 @@
                 "current": "AC",
                 "per_minute": 0.1667,
                 "after_minutes": 300,
+                "after_charging": true,
                 "max": null
               },
               {
@@ -1161,6 +1162,7 @@
                 },
                 "per_minute": 0.3333,
                 "after_minutes": 30,
+                "after_charging": true,
                 "max": null
               },
               {
@@ -1170,6 +1172,7 @@
                 },
                 "per_minute": 0.3333,
                 "after_minutes": 30,
+                "after_charging": true,
                 "max": null
               }
             ]
@@ -1178,7 +1181,7 @@
             "url": "https://www.enefit.pl/pl/ladowanie-samochodow-elektrycznych/laduj-sie-z-enefit",
             "method": "scraped"
           },
-          "notes": "Some stations are cheaper. The free minutes of the blocking fee start when charging ends, the fee is stated per hour.",
+          "notes": "Some stations are cheaper. The blocking fee is stated per hour.",
           "valid_from": "2026-11-01",
           "valid_from_basis": "published",
           "valid_until": null
@@ -1224,6 +1227,7 @@
                 "current": "AC",
                 "per_minute": 0.1667,
                 "after_minutes": 300,
+                "after_charging": true,
                 "max": null
               },
               {
@@ -1233,6 +1237,7 @@
                 },
                 "per_minute": 0.3333,
                 "after_minutes": 30,
+                "after_charging": true,
                 "max": null
               },
               {
@@ -1242,6 +1247,7 @@
                 },
                 "per_minute": 0.3333,
                 "after_minutes": 30,
+                "after_charging": true,
                 "max": null
               }
             ]
@@ -1250,7 +1256,7 @@
             "url": "https://www.enefit.pl/pl/ladowanie-samochodow-elektrycznych/laduj-sie-z-enefit",
             "method": "scraped"
           },
-          "notes": "20 % on top of the price in the app, rounded. Some stations are cheaper. The free minutes of the blocking fee start when charging ends, the fee is stated per hour.",
+          "notes": "20 % on top of the price in the app, rounded. Some stations are cheaper. The blocking fee is stated per hour.",
           "valid_from": "2026-11-01",
           "valid_from_basis": "published",
           "valid_until": null
@@ -1625,7 +1631,7 @@
             "url": "https://www.allego.eu/de/preisgestaltung/",
             "method": "scraped"
           },
-          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -1666,7 +1672,7 @@
             "url": "https://www.allego.eu/de/preisgestaltung/",
             "method": "scraped"
           },
-          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -1707,7 +1713,7 @@
             "url": "https://www.allego.eu/de/preisgestaltung/",
             "method": "scraped"
           },
-          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null

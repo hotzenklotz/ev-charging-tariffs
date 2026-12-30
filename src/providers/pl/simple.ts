@@ -48,11 +48,11 @@ export function parseEnefit(html: string): ParsedTariff[] {
     base_fee: null,
     energy: [exact(cents(pln(ac!) * factor), { current: "AC" }), exact(cents(pln(slow!) * factor), SLOW), exact(cents(pln(fast!) * factor), FAST)],
     blocking_fee: { status: "applies" as const, rules: [
-      { current: "AC" as const, per_minute: perMinute(acFee!), after_minutes: Number(acFree), max: null },
-      { ...SLOW, per_minute: perMinute(slowFee!), after_minutes: Number(slowFree), max: null },
-      { ...FAST, per_minute: perMinute(fastFee!), after_minutes: Number(fastFree), max: null },
+      { current: "AC" as const, per_minute: perMinute(acFee!), after_minutes: Number(acFree), after_charging: true as const, max: null },
+      { ...SLOW, per_minute: perMinute(slowFee!), after_minutes: Number(slowFree), after_charging: true as const, max: null },
+      { ...FAST, per_minute: perMinute(fastFee!), after_minutes: Number(fastFree), after_charging: true as const, max: null },
     ] },
-    notes: `${notes}Some stations are cheaper. The free minutes of the blocking fee start when charging ends, the fee is stated per hour.`,
+    notes: `${notes}Some stations are cheaper. The blocking fee is stated per hour.`,
   });
   return [
     tariff({ id: "enefit-app", provider: "enefit", name: "Enefit Charge Polska", kind: "registered" }, enefitUrl, [version(1, "")]),

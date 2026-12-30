@@ -747,6 +747,16 @@
                 "per_minute": 0.25,
                 "after_minutes": 45,
                 "max": null
+              },
+              {
+                "current": "AC",
+                "per_minute": 0.05,
+                "after_minutes": 300,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "23:00"
+                }
               }
             ]
           },
@@ -754,7 +764,7 @@
             "url": "https://www.allego.eu/de/preisgestaltung/",
             "method": "scraped"
           },
-          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging. The AC blocking fee does not apply in some public tenders, e.g. Groningen, Drenthe, Overijssel and Gelderland.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -805,6 +815,16 @@
                 "per_minute": 0.25,
                 "after_minutes": 45,
                 "max": null
+              },
+              {
+                "current": "AC",
+                "per_minute": 0.05,
+                "after_minutes": 300,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "23:00"
+                }
               }
             ]
           },
@@ -812,7 +832,7 @@
             "url": "https://www.allego.eu/de/preisgestaltung/",
             "method": "scraped"
           },
-          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging. The AC blocking fee does not apply in some public tenders, e.g. Groningen, Drenthe, Overijssel and Gelderland.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
@@ -863,6 +883,16 @@
                 "per_minute": 0.25,
                 "after_minutes": 45,
                 "max": null
+              },
+              {
+                "current": "AC",
+                "per_minute": 0.05,
+                "after_minutes": 300,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "23:00"
+                }
               }
             ]
           },
@@ -870,7 +900,7 @@
             "url": "https://www.allego.eu/de/preisgestaltung/",
             "method": "scraped"
           },
-          "notes": "Blocking fee only at high power chargers and only for minutes without charging.",
+          "notes": "The DC blocking fee only applies at high power chargers and only for minutes without charging. The AC blocking fee does not apply in some public tenders, e.g. Groningen, Drenthe, Overijssel and Gelderland.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null

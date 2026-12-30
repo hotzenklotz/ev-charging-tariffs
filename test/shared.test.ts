@@ -55,6 +55,9 @@ test("Allego: prices per country, with range and blocking fee", () => {
   assert.deepEqual(prices(parseAllego(html, fee, "pl")), { "allego-plus": [2.4], "allego-smart": [3.2], "allego-adhoc": [3.39] });
   const fees = (["es", "gb", "no", "se"] as const).map((c) => parseAllego(html, fee, c)[0]!.versions[0]!.blocking_fee);
   assert.deepEqual(fees.map((f) => "rules" in f && f.rules[0]!.per_minute), [0.25, 0.2178, 1.738, 2.9375]); // Spain: general price
+  const nl = parseAllego(html, fee, "nl")[0]!.versions[0]!.blocking_fee;
+  assert.partialDeepStrictEqual(nl, { rules: [{}, { current: "AC", per_minute: 0.05, after_minutes: 300, time: { from: "07:00", to: "23:00" } }] });
+  assert.throws(() => parseAllego(html, fee.replace("AC (NL)", "AC"), "nl"), /AC blocking fee/);
   assert.throws(() => parseAllego(html, fee.replace("Litauen, Spanien", "Litauen"), "es"), /blocking fee/);
 });
 

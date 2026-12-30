@@ -30,7 +30,7 @@ export function parseEvn(html: string): ParsedTariff[] {
       base_fee,
       energy: [exact(ac!, AC), exact(dc!, DC_BELOW_150), exact(hpc!, DC_FROM_150)],
       blocking_fee: unknown,
-      // after_minutes counts from the start of the session, so this fee cannot be expressed.
+      // The page does not state the amount.
       notes: `No idle fee while charging. After the end of charging and a grace period, a fee per minute applies. Price guaranteed until ${until}.`,
     });
   });

@@ -54,7 +54,7 @@ countries on one page, their parsers are in `src/operators`. The following appli
 | Mer, TotalEnergies | No prices on the website: ad hoc range from einfacheauto.de |
 | Tesla | Website rejects bots: membership fee from ADAC. Energy prices differ per location, `src/providers/de/manual/tesla.json` only holds one example |
 
-Values from ADAC and einfacheauto.de have `source.method: "third_party"`. Both are updated about once a month, so changes
+Values from ADAC, einfacheauto.de and similar sources of other countries have `source.method: "third_party"`. Both are updated about once a month, so changes
 arrive later than from the provider itself. If a source is not updated for about two months, the status becomes `needs_review`.
 
 ### Missing
