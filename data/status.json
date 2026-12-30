@@ -1275,6 +1275,26 @@
   "si": {
     "checked_on": "2026-12-30",
     "providers": {
+      "petrol": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "gremo": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "enertec": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "mol": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "gen-i": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
       "ionity": {
         "status": "ok",
         "last_success": "2026-12-30"

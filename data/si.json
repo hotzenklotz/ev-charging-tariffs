@@ -6,12 +6,1059 @@
   "timezone": "Europe/Ljubljana",
   "providers": [
     {
+      "id": "petrol",
+      "name": "Petrol",
+      "url": "https://www.petrol.si/mobilnost/zasebni-uporabniki/javne-elektricne-polnilnice/cenik-polnjenje"
+    },
+    {
+      "id": "gremo",
+      "name": "Gremo na elektriko (Elektro Ljubljana)",
+      "url": "https://www.gremonaelektriko.si/vozniki"
+    },
+    {
+      "id": "enertec",
+      "name": "Enertec E-charge",
+      "url": "https://enertec.si/e-mobilnost/mreza-polnilnih-postaj-enertec-e-charge/"
+    },
+    {
+      "id": "mol",
+      "name": "MOL Plugee",
+      "url": "https://molplugee.si/si/cene"
+    },
+    {
+      "id": "gen-i",
+      "name": "GEN-I",
+      "url": "https://www.gen-i.si/dom/trajnostne-resitve/e-mobilnost/cenik/redni-cenik-e-polnjenja/"
+    },
+    {
       "id": "ionity",
       "name": "IONITY",
       "url": "https://www.ionity.eu/de/abonnements"
     }
   ],
   "tariffs": [
+    {
+      "id": "petrol-registered",
+      "provider": "petrol",
+      "name": "Registrirani uporabniki",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.37,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.47,
+              "precision": "exact",
+              "power_kw": {
+                "over": 22,
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.66,
+              "precision": "exact",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 22
+                },
+                "per_minute": 0.04,
+                "after_minutes": 180,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "20:00"
+                }
+              },
+              {
+                "power_kw": {
+                  "over": 22,
+                  "up_to": 50
+                },
+                "per_minute": 0.08,
+                "after_minutes": 60,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 50
+                },
+                "per_minute": 0.15,
+                "after_minutes": 40,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.petrol.si/mobilnost/zasebni-uporabniki/javne-elektricne-polnilnice/cenik-polnjenje",
+            "method": "scraped"
+          },
+          "notes": "Also applies to holders of Petrol payment cards. Some locations have other prices, which Petrol lists in a PDF.",
+          "valid_from": "2025-11-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "petrol-adhoc",
+      "provider": "petrol",
+      "name": "Priložnostno polnjenje",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.41,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.51,
+              "precision": "exact",
+              "power_kw": {
+                "over": 22,
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.73,
+              "precision": "exact",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 22
+                },
+                "per_minute": 0.04,
+                "after_minutes": 180,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "20:00"
+                }
+              },
+              {
+                "power_kw": {
+                  "over": 22,
+                  "up_to": 50
+                },
+                "per_minute": 0.08,
+                "after_minutes": 60,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 50
+                },
+                "per_minute": 0.15,
+                "after_minutes": 40,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.petrol.si/mobilnost/zasebni-uporabniki/javne-elektricne-polnilnice/cenik-polnjenje",
+            "method": "scraped"
+          },
+          "notes": "Payment terminal or web app. At the till of the fuel station, packages of 20, 30 or 40 kWh are sold. Some locations have other prices, which Petrol lists in a PDF.",
+          "valid_from": "2025-11-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "petrol-onecharge-m",
+      "provider": "petrol",
+      "name": "OneCharge M",
+      "kind": "subscription",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "membership",
+        "description": "Holders of a Petrol payment card (Petrol klub, Petrol Pay Loyalty or business card)"
+      },
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 2.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.3145,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.3995,
+              "precision": "exact",
+              "power_kw": {
+                "over": 22,
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.561,
+              "precision": "exact",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 22
+                },
+                "per_minute": 0.04,
+                "after_minutes": 180,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "20:00"
+                }
+              },
+              {
+                "power_kw": {
+                  "over": 22,
+                  "up_to": 50
+                },
+                "per_minute": 0.08,
+                "after_minutes": 60,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 50
+                },
+                "per_minute": 0.15,
+                "after_minutes": 40,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.petrol.si/mobilnost/zasebni-uporabniki/paketi-polnjenja",
+            "method": "scraped"
+          },
+          "notes": "Calculated: 15 % off the energy price for registered users. The discount does not apply to the fee per minute. Some locations have other prices, which Petrol lists in a PDF.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "petrol-onecharge-l",
+      "provider": "petrol",
+      "name": "OneCharge L",
+      "kind": "subscription",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "membership",
+        "description": "Holders of a Petrol payment card (Petrol klub, Petrol Pay Loyalty or business card)"
+      },
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 12.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.296,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.376,
+              "precision": "exact",
+              "power_kw": {
+                "over": 22,
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.528,
+              "precision": "exact",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 22
+                },
+                "per_minute": 0.04,
+                "after_minutes": 180,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "20:00"
+                }
+              },
+              {
+                "power_kw": {
+                  "over": 22,
+                  "up_to": 50
+                },
+                "per_minute": 0.08,
+                "after_minutes": 60,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 50
+                },
+                "per_minute": 0.15,
+                "after_minutes": 40,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.petrol.si/mobilnost/zasebni-uporabniki/paketi-polnjenja",
+            "method": "scraped"
+          },
+          "notes": "Calculated: 20 % off the energy price for registered users. The discount does not apply to the fee per minute. Some locations have other prices, which Petrol lists in a PDF.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "petrol-onecharge-xl",
+      "provider": "petrol",
+      "name": "OneCharge XL",
+      "kind": "subscription",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "membership",
+        "description": "Holders of a Petrol payment card (Petrol klub, Petrol Pay Loyalty or business card)"
+      },
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 19.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.2775,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.3525,
+              "precision": "exact",
+              "power_kw": {
+                "over": 22,
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.495,
+              "precision": "exact",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 22
+                },
+                "per_minute": 0.04,
+                "after_minutes": 180,
+                "max": null,
+                "time": {
+                  "from": "07:00",
+                  "to": "20:00"
+                }
+              },
+              {
+                "power_kw": {
+                  "over": 22,
+                  "up_to": 50
+                },
+                "per_minute": 0.08,
+                "after_minutes": 60,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 50
+                },
+                "per_minute": 0.15,
+                "after_minutes": 40,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.petrol.si/mobilnost/zasebni-uporabniki/paketi-polnjenja",
+            "method": "scraped"
+          },
+          "notes": "Calculated: 25 % off the energy price for registered users. The discount does not apply to the fee per minute. Some locations have other prices, which Petrol lists in a PDF.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "gremo-registered",
+      "provider": "gremo",
+      "name": "Registrirani uporabniki",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.35,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "session_fee": 0.5,
+              "location": {
+                "id": "cona-1",
+                "name": "Cona 1"
+              }
+            },
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 40
+              },
+              "session_fee": 1,
+              "location": {
+                "id": "cona-1",
+                "name": "Cona 1"
+              }
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 40
+              },
+              "session_fee": 1,
+              "location": {
+                "id": "cona-1",
+                "name": "Cona 1"
+              }
+            },
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "session_fee": 0.5,
+              "location": {
+                "id": "cona-2",
+                "name": "Cona 2"
+              }
+            },
+            {
+              "price": 0.5,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 40
+              },
+              "session_fee": 1,
+              "location": {
+                "id": "cona-2",
+                "name": "Cona 2"
+              }
+            },
+            {
+              "price": 0.65,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 40
+              },
+              "session_fee": 1,
+              "location": {
+                "id": "cona-2",
+                "name": "Cona 2"
+              }
+            },
+            {
+              "price": 0.19,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "session_fee": 0.5,
+              "location": {
+                "id": "cona-3",
+                "name": "Cona 3"
+              }
+            },
+            {
+              "price": 0.35,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 40
+              },
+              "session_fee": 1,
+              "location": {
+                "id": "cona-3",
+                "name": "Cona 3"
+              }
+            },
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 40
+              },
+              "session_fee": 1,
+              "location": {
+                "id": "cona-3",
+                "name": "Cona 3"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "power_kw": {
+                  "up_to": 22
+                },
+                "per_minute": 0.03,
+                "after_minutes": 180,
+                "max": null,
+                "time": {
+                  "from": "06:00",
+                  "to": "19:00"
+                }
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "up_to": 40
+                },
+                "per_minute": 0.03,
+                "after_minutes": 90,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "over": 40
+                },
+                "per_minute": 0.06,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.gremonaelektriko.si/vozniki",
+            "method": "scraped"
+          },
+          "notes": "Only at the stations of Elektro Ljubljana, which assigns each of them to a zone. Partners in the same app set their own prices.",
+          "valid_from": "2026-12-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "gremo-adhoc",
+      "provider": "gremo",
+      "name": "Neregistrirani uporabniki",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "session_fee": 0.5,
+              "location": {
+                "id": "cona-1",
+                "name": "Cona 1"
+              }
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 40
+              },
+              "session_fee": 1,
+              "location": {
+                "id": "cona-1",
+                "name": "Cona 1"
+              }
+            },
+            {
+              "price": 0.65,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 40
+              },
+              "session_fee": 1,
+              "location": {
+                "id": "cona-1",
+                "name": "Cona 1"
+              }
+            },
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "session_fee": 0.5,
+              "location": {
+                "id": "cona-2",
+                "name": "Cona 2"
+              }
+            },
+            {
+              "price": 0.65,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 40
+              },
+              "session_fee": 1,
+              "location": {
+                "id": "cona-2",
+                "name": "Cona 2"
+              }
+            },
+            {
+              "price": 0.7,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 40
+              },
+              "session_fee": 1,
+              "location": {
+                "id": "cona-2",
+                "name": "Cona 2"
+              }
+            },
+            {
+              "price": 0.19,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "session_fee": 0.5,
+              "location": {
+                "id": "cona-3",
+                "name": "Cona 3"
+              }
+            },
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 40
+              },
+              "session_fee": 1,
+              "location": {
+                "id": "cona-3",
+                "name": "Cona 3"
+              }
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 40
+              },
+              "session_fee": 1,
+              "location": {
+                "id": "cona-3",
+                "name": "Cona 3"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "power_kw": {
+                  "up_to": 22
+                },
+                "per_minute": 0.03,
+                "after_minutes": 180,
+                "max": null,
+                "time": {
+                  "from": "06:00",
+                  "to": "19:00"
+                }
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "up_to": 40
+                },
+                "per_minute": 0.03,
+                "after_minutes": 90,
+                "max": null
+              },
+              {
+                "current": "DC",
+                "power_kw": {
+                  "over": 40
+                },
+                "per_minute": 0.06,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.gremonaelektriko.si/vozniki",
+            "method": "scraped"
+          },
+          "notes": "Only at the stations of Elektro Ljubljana, which assigns each of them to a zone. Partners in the same app set their own prices.",
+          "valid_from": "2026-12-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "gremo-optimised",
+      "provider": "gremo",
+      "name": "Optimizirano polnjenje",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.34,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "session_fee": 0.5,
+              "location": {
+                "id": "cona-2",
+                "name": "Cona 2"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "power_kw": {
+                  "up_to": 22
+                },
+                "per_minute": 0.03,
+                "after_minutes": 180,
+                "max": null,
+                "time": {
+                  "from": "06:00",
+                  "to": "19:00"
+                }
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.gremonaelektriko.si/vozniki",
+            "method": "scraped"
+          },
+          "notes": "Only at selected stations of zone 2. The charging power is limited at peak times and when the grid is under heavy load.",
+          "valid_from": "2026-12-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "enertec-registered",
+      "provider": "enertec",
+      "name": "Enertec E-charge",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.35,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.52,
+              "precision": "exact",
+              "power_kw": {
+                "over": 22,
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.67,
+              "precision": "exact",
+              "power_kw": {
+                "over": 50
+              }
+            },
+            {
+              "price": 0.47,
+              "precision": "exact",
+              "power_kw": {
+                "over": 50
+              },
+              "location": {
+                "id": "hofer",
+                "name": "Hofer"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://enertec.si/e-mobilnost/mreza-polnilnih-postaj-enertec-e-charge/",
+            "method": "scraped"
+          },
+          "notes": "Paid in the app, registration is free. The page announces card terminals and a web app without registration and states no other prices for them. The price at Hofer stores is a promotion until further notice, charging there is limited to 90 minutes.",
+          "valid_from": "2025-02-09",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "mol-registered",
+      "provider": "mol",
+      "name": "Registrirani uporabniki",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.35,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 25
+              }
+            },
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 100
+              }
+            },
+            {
+              "price": 0.7,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.01,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://molplugee.si/si/cene",
+            "method": "scraped"
+          },
+          "notes": "Paid in the app or on the website. At the till of the fuel station, packages of 20 or 40 kWh are sold at other prices. The page does not mention VAT.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "mol-adhoc",
+      "provider": "mol",
+      "name": "Neregistrirani uporabniki",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 25
+              }
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 100
+              }
+            },
+            {
+              "price": 0.8,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.01,
+                "after_minutes": 30,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://molplugee.si/si/cene",
+            "method": "scraped"
+          },
+          "notes": "Paid in the app or on the website. At the till of the fuel station, packages of 20 or 40 kWh are sold at other prices. The page does not mention VAT.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "gen-i-registered",
+      "provider": "gen-i",
+      "name": "Redni cenik E-polnjenja",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "current": "AC",
+              "session_fee": 0.5
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.05,
+                "after_minutes": 300,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.gen-i.si/dom/trajnostne-resitve/e-mobilnost/cenik/redni-cenik-e-polnjenja/",
+            "method": "scraped"
+          },
+          "notes": "Open to all drivers, not only customers of GEN-I. GEN-I's own stations have 11 kW.",
+          "valid_from": "2026-06-22",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
     {
       "id": "ionity-direct",
       "provider": "ionity",
