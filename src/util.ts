@@ -17,15 +17,18 @@ export interface Provider {
 
 export const fetchText: FetchText = async (url, language = "de") => {
   for (let attempt = 1; ; attempt++) {
+    let refused = false;
     try {
       const res = await fetch(url, {
         headers: { "user-agent": "ev-charging-tariffs-bot/0.1", "accept-language": language },
         signal: AbortSignal.timeout(30_000),
       });
+      // The site has answered with a refusal, so asking again is pointless and impolite.
+      refused = res.status >= 400 && res.status < 500;
       if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
       return await res.text();
     } catch (err) {
-      if (attempt === 3) {
+      if (refused || attempt === 3) {
         const cause = err instanceof Error && err.cause instanceof Error ? ` (${err.cause.message})` : "";
         throw new Error(`${err instanceof Error ? err.message : err}${cause}`, { cause: err });
       }

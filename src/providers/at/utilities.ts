@@ -36,35 +36,6 @@ export function parseEvn(html: string): ParsedTariff[] {
   });
 }
 
-const kelagUrl = "https://www.kelag.at/privatkunden/laden-unterwegs.htm";
-
-export function parseKelag(html: string): ParsedTariff[] {
-  const text = pageText(html);
-  find(text, /(DIREKTZAHLUNG Grundpauschale .{0,300}? Alle Preise inkl\. 20 % USt)/, "Kelag: VAT");
-  const amount = String.raw`(\d+,\d+|--,--)`;
-  const parse = (heading: string) => {
-    const [customer, base, session, ac, dc] = find(text, new RegExp(
-      String.raw`${heading} (?:Für \S+ Laden )?Grundpauschale €/Monat mit aktivem Kelag-Stromliefervertrag ${amount} ohne Kelag-Stromliefervertrag ${amount} ` +
-      String.raw`Ansteckgebühr\* €/Ladevorgang ${amount} Ladepreis an Kelag-Stationen ct/kWh AC (\d+,\d+) DC (\d+,\d+) `), `Kelag: tariff ${heading}`);
-    const session_fee = session === "--,--" ? {} : { session_fee: parseAmount(`${session} €`) };
-    return { customer, base, energy: [exact(`${ac} ct`, { ...AC, ...session_fee }), exact(`${dc} ct`, { ...DC, ...session_fee })] };
-  };
-  const feeNote = "The price sheet may add an idle fee.";
-  const direct = parse("DIREKTZAHLUNG");
-  if (direct.base !== "--,--") throw new Error("Kelag: direct payment has a base fee");
-  return [
-    tariff({ id: "kelag-direct", provider: "kelag", name: "Direktzahlung", kind: "adhoc" }, kelagUrl,
-      { base_fee: null, energy: direct.energy, blocking_fee: unknown, notes: feeNote }),
-    ...["eStart", "ePlus", "eMax"].map((name) => {
-      const { customer, base, energy } = parse(`KELAG e${name.slice(1).toUpperCase()}`);
-      return tariff({ id: `kelag-${name.toLowerCase()}`, provider: "kelag", name: `Kelag ${name}`, kind: "subscription" }, kelagUrl, {
-        base_fee: monthly(`${base} €`), energy, blocking_fee: unknown,
-        notes: `With a Kelag electricity contract the base fee is ${customer} € per month. ${feeNote}`,
-      });
-    }),
-  ];
-}
-
 const energieAgUrl = "https://www.energieag.at/privat/elektromobilitaet/unterwegs-laden/ladekarte";
 
 export function parseEnergieAg(html: string): ParsedTariff[] {
@@ -141,52 +112,6 @@ export function parseSalzburgAg(html: string): ParsedTariff[] {
     tariff({ id: "salzburg-ag-pro", provider: "salzburg-ag", name: "Stromladen Pro", kind: "subscription" }, salzburgUrl, {
       base_fee: monthly(base!), energy: [exact(proAc!, AC), exact(proDc!, DC)], blocking_fee,
       notes: `Customers of Salzburg AG pay no base fee. ${notes}`,
-    }),
-  ];
-}
-
-const linzUrl = "https://www.linzag.at/portal/de/privatkunden/unterwegs/e_mobilitaet_1/unterwegs_laden/ladetarife";
-const linzDirectUrl = "https://www.linzag.at/portal/de/privatkunden/unterwegs/e_mobilitaet_1/unterwegs_laden/direktbezahlen";
-const UP_TO_200 = { ...DC, power_kw: { up_to: 200 } };
-const OVER_200 = { ...DC, power_kw: { over: 200 } };
-
-export function parseLinzAg(html: string, directHtml: string): ParsedTariff[] {
-  const text = pageText(html);
-  const [rate, acMin, dcMin] = find(text, new RegExp(
-    String.raw`Infrastrukturbelegung wird mit ${EURO}/Minute ab Minute (\d+) bei AC-Stationen und ab Minute (\d+) bei DC- und HPC-Stationen verrechnet`), "LINZ AG: idle fee");
-  const blocking_fee = applies(fee(AC, rate!, free(acMin!)), fee(DC, rate!, free(dcMin!)));
-  const card = (id: string, name: string, extra: { eligibility?: ParsedTariff["eligibility"]; notes?: string } = {}) => {
-    // The cents are in superscript: 7<sup>50</sup>
-    const m = find(text, new RegExp(
-      String.raw`${name} LINZ STROM GAS WÄRME GmbH (?:(?!StromMOBIL).){0,350}?Grundgebühr pro Karte (\d+) (\d\d) EUR / Monat inkl\. USt ` +
-      String.raw`AC (\d) (\d\d) EUR ?/ ?kWh AC \(3,7 kW bis 43 kW\) DC (\d) (\d\d) EUR ?/ ?kWh DC \(bis 200 kW\) DC\+ (\d) (\d\d) EUR ?/ ?kWh DC\+ \(ab 201 kW\)`),
-      `LINZ AG: tariff ${name}`);
-    const [base, ac, dc, hpc] = [0, 2, 4, 6].map((i) => `${m[i]},${m[i + 1]} EUR`);
-    const base_fee = monthly(base!);
-    return tariff({ id, provider: "linz-ag", name, kind: base_fee ? "subscription" : "registered", ...(extra.eligibility ? { eligibility: extra.eligibility } : {}) }, linzUrl, {
-      base_fee,
-      energy: [exact(ac!, { ...AC, power_kw: { up_to: 43 } }), exact(dc!, UP_TO_200), exact(hpc!, OVER_200)],
-      blocking_fee,
-      ...(extra.notes ? { notes: extra.notes } : {}),
-    });
-  };
-  find(text, /Optimal für LINZ AG-Stromkund\*innen – (die Grundgebühr entfällt) auf die erste Ladekarte/, "LINZ AG: customer benefit");
-
-  const [ac, dc, hpc, directRate, directAcMin, directDcMin, since] = find(pageText(directHtml), new RegExp(
-    String.raw`Ad hoc-Ladetarife ohne LINZ AG-Ladekarte Leistung Preis in EUR / kWh AC bis 22 kW (\d,\d\d)\* DC bis 200 kW (\d,\d\d)\* DC\+ ab 201 kW (\d,\d\d)\* ` +
-    String.raw`Infrastrukturbelegung\*: ${EURO}/Minute ab Minute (\d+) bei AC-Stationen und ab Minute (\d+) bei DC und DC\+ Stationen\. ` +
-    String.raw`Die Ladung wird nach kWh abgerechnet\. Alle Preise verstehen sich inkl\. 20 % MwSt\. und sind ab (\d+\.\d+\.\d{4}) gültig`), "LINZ AG: ad hoc price");
-  return [
-    tariff({ id: "linz-ag-adhoc", provider: "linz-ag", name: "Direktbezahlen", kind: "adhoc" }, linzDirectUrl, {
-      valid_from: germanDate(since!),
-      base_fee: null,
-      energy: [exact(`${ac} EUR`, { ...AC, power_kw: { up_to: 22 } }), exact(`${dc} EUR`, UP_TO_200), exact(`${hpc} EUR`, OVER_200)],
-      blocking_fee: applies(fee(AC, directRate!, free(directAcMin!)), fee(DC, directRate!, free(directDcMin!))),
-    }),
-    card("linz-ag-easy-power", "StromMOBIL EASY POWER"),
-    card("linz-ag-more-power", "StromMOBIL MORE POWER", { notes: "Electricity customers of LINZ AG pay no base fee for the first card." }),
-    card("linz-ag-partner", "StromMOBIL Partner", {
-      eligibility: { type: "membership", description: "Customers of Business Solution Home, members and employees of partner companies" },
     }),
   ];
 }
@@ -271,14 +196,9 @@ export function parseBurgenlandEnergie(html: string): ParsedTariff[] {
 
 export const wienEnergie = simple("wien-energie", "Wien Energie", wienUrl, parseWienEnergie);
 export const evn = simple("evn", "EVN", evnUrl, parseEvn);
-export const kelag = simple("kelag", "Kelag", kelagUrl, parseKelag);
 export const energieAg = simple("energie-ag", "Energie AG Oberösterreich", energieAgUrl, parseEnergieAg);
 export const energieSteiermark = simple("energie-steiermark", "Energie Steiermark", steiermarkUrl, parseEnergieSteiermark);
 export const salzburgAg = simple("salzburg-ag", "Salzburg AG", salzburgUrl, parseSalzburgAg);
-export const linzAg: Provider = {
-  id: "linz-ag", name: "LINZ AG", url: linzUrl,
-  load: async (fetchText) => parseLinzAg(await fetchText(linzUrl), await fetchText(linzDirectUrl)),
-};
 export const tiwag = simple("tiwag", "TIWAG", tiwagUrl, parseTiwag);
 export const ikb = simple("ikb", "IKB", ikbUrl, parseIkb);
 export const vkw = simple("vkw", "illwerke vkw", vkwUrl, parseVkw);

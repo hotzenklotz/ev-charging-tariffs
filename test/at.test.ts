@@ -5,7 +5,7 @@ import { parseDaEmobil, parseOeamtc, parseOmv } from "../src/providers/at/networ
 import { parseShell } from "../src/providers/at/shell.ts";
 import { parseSmatrics } from "../src/providers/at/smatrics.ts";
 import {
-  parseBurgenlandEnergie, parseEnergieAg, parseEnergieSteiermark, parseEvn, parseIkb, parseKelag, parseLinzAg, parseSalzburgAg,
+  parseBurgenlandEnergie, parseEnergieAg, parseEnergieSteiermark, parseEvn, parseIkb, parseSalzburgAg,
   parseTiwag, parseVkw, parseWienEnergie,
 } from "../src/providers/at/utilities.ts";
 import type { ParsedTariff } from "../src/schema.ts";
@@ -57,16 +57,6 @@ test("EVN: own network, not the partner network", () => {
   assert.throws(() => parseEvn(change(page, "Grundgebühr 4,95", "Grundgebühr ab 4,95")), /tariff Smart/);
 });
 
-test("Kelag: base fee without electricity contract, session fee only for eStart", () => {
-  const page = html("kelag");
-  const t = parseKelag(page);
-  assert.deepEqual(prices(t), { "kelag-direct": [0.6, 0.67], "kelag-estart": [0.5, 0.6], "kelag-eplus": [0.45, 0.55], "kelag-emax": [0.4, 0.5] });
-  assert.deepEqual(baseFees(t), [null, 1.98, 9.98, 19.98]);
-  assert.deepEqual(t.map((x) => x.versions[0]!.energy[0]!.session_fee), [undefined, 0.99, undefined, undefined]);
-  assert.throws(() => parseKelag(change(page, "inkl. 20 % USt", "exkl. USt")), /VAT/);
-  assert.throws(() => parseKelag(change(page, "ct/kWh", "ct/min")), /tariff/);
-});
-
 test("Energie AG: both tariffs with blocking fee", () => {
   const page = html("energie-ag");
   const t = parseEnergieAg(page);
@@ -101,21 +91,6 @@ test("Salzburg AG: tariffs and idle fee by power", () => {
   assert.deepEqual(fees(t[0]), [["AC", 0.15, 360, 24], ["DC", 0.12, 120, 24], ["DC", 0.1, 60, 24]]);
   assert.throws(() => parseSalzburgAg(change(page, "Monatliche Grundgebühr", "Jährliche Grundgebühr")), /tariffs/);
   assert.throws(() => parseSalzburgAg(change(page, "Deckelung", "")), /idle fee/);
-});
-
-test("LINZ AG: cents in superscript, separate fee for ad hoc", () => {
-  const [cards, direct] = [html("linz-ag"), html("linz-ag-direct")];
-  const t = parseLinzAg(cards, direct);
-  assert.deepEqual(prices(t), {
-    "linz-ag-adhoc": [0.62, 0.72, 0.89], "linz-ag-easy-power": [0.54, 0.64, 0.89],
-    "linz-ag-more-power": [0.39, 0.49, 0.74], "linz-ag-partner": [0.51, 0.61, 0.86],
-  });
-  assert.deepEqual(baseFees(t), [null, null, 7.5, null]);
-  assert.deepEqual(fees(t[0]), [["AC", 0.12, 180, null], ["DC", 0.12, 60, null]]);
-  assert.deepEqual(fees(t[1]), [["AC", 0.12, 240, null], ["DC", 0.12, 90, null]]);
-  assert.equal(t[0]!.versions[0]!.valid_from, "2026-11-01");
-  assert.throws(() => parseLinzAg(change(cards, "ab 201 kW", "ab 301 kW"), direct), /EASY POWER/);
-  assert.throws(() => parseLinzAg(cards, change(direct, "EUR / kWh", "EUR / Minute")), /ad hoc/);
 });
 
 test("TIWAG: fee per minute for DC only", () => {

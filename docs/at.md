@@ -9,11 +9,9 @@ All prices are in EUR incl. 20 % VAT, as the pages state. Allego, Electra and IO
 | SMATRICS EnBW | [Tarife](https://smatrics.com/de/laden/tarife), [Direct-Tarife](https://smatrics.com/de/laden/direct-tarife) | HTML |
 | OMV eMotion | [eMotion Tarife](https://www.omv.at/de/mobilitaet/e-mobilitaet/omv-emotion-tarife) | HTML |
 | Shell Recharge | [Ladetarife](https://www.shell.at/laden/ladetarife-fuer-ihr-elektroauto.html), [e-Deal](https://www.shell.at/laden/shell-recharge-e-deal-e-auto-gnstiger-laden.html) | Data file behind the page |
-| Kelag | [Laden unterwegs](https://www.kelag.at/privatkunden/laden-unterwegs.htm) | HTML |
 | Energie AG Oberösterreich | [Ladekarte](https://www.energieag.at/privat/elektromobilitaet/unterwegs-laden/ladekarte) | HTML |
 | Energie Steiermark | [Mobilitätskarte](https://www.e-steiermark.com/privat/produkte/e-mobility/lade-app/) | HTML |
 | Salzburg AG | [Ladetarife](https://www.salzburg-ag.at/e-mobilitaet/ladeloesungen/ladestationen/ladetarife.html) | HTML |
-| LINZ AG | [Ladetarife](https://www.linzag.at/portal/de/privatkunden/unterwegs/e_mobilitaet_1/unterwegs_laden/ladetarife), [Direktbezahlen](https://www.linzag.at/portal/de/privatkunden/unterwegs/e_mobilitaet_1/unterwegs_laden/direktbezahlen) | HTML |
 | TIWAG | [TIWAG mobil](https://www.tiwag.at/privat/e-mobilitaet/produkt/tiwag-mobil/) | HTML |
 | IKB (stations of e-laden Tirol) | [Tarife](https://www.ikb.at/energie/e-mobilitaet/e-ladekarte-e-lade-app-e-tarife) | HTML |
 | illwerke vkw | [Ladetarife](https://www.vkw.at/ladetarife) | HTML |
@@ -34,6 +32,7 @@ Operators:
 - **Lidl:** the page of lidl.at gives "ab 0,35 €" for DC, while a press release of Lidl from April 2026 gives 0.29 €. AC is missing on the page. It is unclear which one is right.
 - **Hofer:** no page about charging found in the sitemap. Regional energy suppliers take part in building the stations.
 - **SPAR, Tesla, bp pulse:** the websites reject automated requests (403).
+- **Kelag, LINZ AG:** the websites have prices, but do not accept connections from GitHub Actions.
 - **Mer:** no prices on the charging pages of the website.
 - **MOON:** no page with prices found.
 - **Fastned:** its shared page has no prices for Austria.

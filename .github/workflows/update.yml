@@ -41,8 +41,10 @@ jobs:
           git pull --rebase && git push
 
       - name: Open or close issue on problems
+        # Some sites reject some of GitHub's addresses, so errors only count once a source has failed for three days.
         run: |
-          problems=$(jq -r 'to_entries[] | .key as $country | .value.providers | to_entries[] | select(.value.status != "ok") | "- **\($country)/\(.key)** (\(.value.status)): \(.value.message)"' data/status.json)
+          problems=$(jq -r '(now - 3 * 86400 | strftime("%F")) as $limit | to_entries[] | .key as $country | .value.providers | to_entries[]
+            | select(.value.status == "needs_review" or (.value.status == "error" and .value.last_success < $limit)) | "- **\($country)/\(.key)** (\(.value.status)): \(.value.message)"' data/status.json)
           title="Check price source"
           open=$(gh issue list --state open --limit 200 --json number,title --jq "map(select(.title == \"$title\"))[0].number // empty")
           if [ -z "$problems" ]; then

@@ -72,7 +72,7 @@ arrive later than from the provider itself. If a source is not updated for about
 `npm ci && npm run update` (Node 24 or later), only some countries with `npm run update -- at ch`, tests with `npm test`.
 
 The workflow runs daily and commits changes straight to `main`, there is nothing to approve. Parsers fail rather than guess, and
-amounts outside a plausible range are rejected. In both cases the last known price stays and an issue lists the problem.
+amounts outside a plausible range are rejected. In both cases the last known price stays. An issue lists sources that need a review or have failed for three days.
 The git history of `data/` shows every change.
 
 To add a provider, put it in `src/providers/<country>/` and list it in the `index.ts` there.
