@@ -1,0 +1,14 @@
+{
+  "children": [
+    {
+      "model": {
+        "text": "<p>Az eseti töltés díja a Shell Hungary zRt. által üzemeltetett Shell Recharge töltőpontokon bankkártyás és QR-kódos fizetési mód esetén:</p>\r\n<table cellpadding=\"1\" cellspacing=\"0\" border=\"1\">\r\n<tbody><tr><th>AC* töltés</th>\r\n<th>DC** gyorstöltés - legfeljebb 100 kW</th>\r\n<th>DC** gyorstöltés - legalább 150 kW</th>\r\n</tr><tr><td>199 Ft/kWh (bruttó)</td>\r\n<td>289 Ft/kWh (bruttó)</td>\r\n<td>299 Ft/kWh (bruttó)</td>\r\n</tr></tbody></table>\r\n<p>* váltóáramú<br>\r\n** egyenáramú</p>\r\n"
+      }
+    },
+    {
+      "model": {
+        "text": "<h3>Fizetéssel kapcsolatos információk</h3>\r\n<ul></ul>\r\n<ul><li>Eseti (alkalmi) töltés indításakor ideiglenesen 14 999 Ft kerül zárolásra a bankkártyán.</li><li>A töltés befejezése után:<ul><li>a ténylegesen felhasznált energia díját számoljuk el,</li><li>a töltés tényleges díja kerül levonásra, vagy a zárolt összeg és a tényleges töltés díjának a különbözete szabadul fel.</li></ul>\r\n</li><li>A zárolás feloldásának ideje a kártyakibocsátó bank gyakorlatától függ.</li></ul>\r\n"
+      }
+    }
+  ]
+}
