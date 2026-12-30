@@ -57,7 +57,7 @@ test("Eleport: prices for Estonia, more expensive locations", () => {
 test("Ignitis ON: regular price ranges during and after the promotion", () => {
   const page = html("ignitis");
   const t = parseIgnitis(page);
-  const regular = { "ignitis-adhoc": [[0.26, 0.3], [0.32, 0.35], [0.36, 0.39]] };
+  const regular = { "ignitis-on-adhoc": [[0.26, 0.3], [0.32, 0.35], [0.36, 0.39]] };
   assert.deepEqual(prices(t), regular);
   assert.deepEqual(t[0]!.versions[0]!.energy.map((e) => e.power_kw), [{ up_to: 22 }, { over: 22, below: 150 }, { at_least: 150 }]);
   assert.match(t[0]!.versions[0]!.notes!, /promotion with lower prices runs 1\.10\.–31\.12\.2026\./);

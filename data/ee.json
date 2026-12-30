@@ -6,6 +6,31 @@
   "timezone": "Europe/Tallinn",
   "providers": [
     {
+      "id": "enefit",
+      "name": "Enefit",
+      "url": "https://www.enefit.ee/et/era/avalik-laadimine"
+    },
+    {
+      "id": "eleport",
+      "name": "Eleport",
+      "url": "https://eleport.com/et/laadimine/"
+    },
+    {
+      "id": "ignitis-on",
+      "name": "Ignitis ON",
+      "url": "https://ignitison.ee/hind"
+    },
+    {
+      "id": "alexela",
+      "name": "Alexela",
+      "url": "https://www.alexela.ee/et/e-mobiilsus-avalik-laadimine"
+    },
+    {
+      "id": "terminal",
+      "name": "Terminal",
+      "url": "https://terminalenergia.ee/elekter/avalik-laadimine/"
+    },
+    {
       "id": "ionity",
       "name": "IONITY",
       "url": "https://www.ionity.eu/de/abonnements"
@@ -17,6 +42,753 @@
     }
   ],
   "tariffs": [
+    {
+      "id": "enefit-registered",
+      "provider": "enefit",
+      "name": "Registreeritud kasutaja",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.33,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 100
+              },
+              "time": {
+                "from": "08:00",
+                "to": "21:00"
+              }
+            },
+            {
+              "price": 0.27,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 100
+              },
+              "time": {
+                "from": "21:00",
+                "to": "08:00"
+              }
+            },
+            {
+              "price": 0.45,
+              "precision": "exact",
+              "power_kw": {
+                "over": 100
+              },
+              "time": {
+                "from": "08:00",
+                "to": "21:00"
+              }
+            },
+            {
+              "price": 0.41,
+              "precision": "exact",
+              "power_kw": {
+                "over": 100
+              },
+              "time": {
+                "from": "21:00",
+                "to": "08:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 100
+                },
+                "per_minute": 0.05,
+                "after_minutes": 360,
+                "max": null,
+                "time": {
+                  "from": "08:00",
+                  "to": "21:00"
+                }
+              },
+              {
+                "power_kw": {
+                  "over": 100
+                },
+                "per_minute": 0.1,
+                "after_minutes": 90,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.enefit.ee/et/era/avalik-laadimine",
+            "method": "scraped"
+          },
+          "notes": "At least 0.5 € per session.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "enefit-adhoc",
+      "provider": "enefit",
+      "name": "Registreerimata kasutaja",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.42,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 100
+              }
+            },
+            {
+              "price": 0.54,
+              "precision": "exact",
+              "power_kw": {
+                "over": 100
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 100
+                },
+                "per_minute": 0.05,
+                "after_minutes": 360,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 100
+                },
+                "per_minute": 0.1,
+                "after_minutes": 90,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.enefit.ee/et/era/avalik-laadimine",
+            "method": "scraped"
+          },
+          "notes": "At least 0.5 € per session. Also applies to payment at the terminal.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "enefit-customer",
+      "provider": "enefit",
+      "name": "Enefiti 10% soodustus",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "energy_contract",
+        "description": "Customers with an electricity contract or a home or business charger from Enefit"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.297,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 100
+              },
+              "time": {
+                "from": "08:00",
+                "to": "21:00"
+              }
+            },
+            {
+              "price": 0.243,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 100
+              },
+              "time": {
+                "from": "21:00",
+                "to": "08:00"
+              }
+            },
+            {
+              "price": 0.4,
+              "precision": "exact",
+              "power_kw": {
+                "over": 100
+              },
+              "time": {
+                "from": "08:00",
+                "to": "21:00"
+              }
+            },
+            {
+              "price": 0.369,
+              "precision": "exact",
+              "power_kw": {
+                "over": 100
+              },
+              "time": {
+                "from": "21:00",
+                "to": "08:00"
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 100
+                },
+                "per_minute": 0.05,
+                "after_minutes": 360,
+                "max": null,
+                "time": {
+                  "from": "08:00",
+                  "to": "21:00"
+                }
+              },
+              {
+                "power_kw": {
+                  "over": 100
+                },
+                "per_minute": 0.1,
+                "after_minutes": 90,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.enefit.ee/et/era/avalik-laadimine",
+            "method": "scraped"
+          },
+          "notes": "At least 0.5 € per session.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eleport-adhoc",
+      "provider": "eleport",
+      "name": "Hinnakiri",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.29,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.32,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.39,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://eleport.com/et/laadimine/",
+            "method": "scraped"
+          },
+          "notes": "The page states one price and does not distinguish between app, card and one-time payment. 3 locations cost up to 0.46 €/kWh above 50 kW. The page does not mention VAT.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ignitis-on-adhoc",
+      "provider": "ignitis-on",
+      "name": "Laadimistasu",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.26,
+              "price_max": 0.3,
+              "precision": "range",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.32,
+              "price_max": 0.35,
+              "precision": "range",
+              "power_kw": {
+                "over": 22,
+                "below": 150
+              }
+            },
+            {
+              "price": 0.36,
+              "price_max": 0.39,
+              "precision": "range",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://ignitison.ee/hind",
+            "method": "scraped"
+          },
+          "notes": "Range over the stations, the page does not distinguish between app and payment without registration. Regular price, a promotion with lower prices runs 1.10.–31.12.2026.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "alexela-app",
+      "provider": "alexela",
+      "name": "Tariifilepinguga",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.28,
+              "price_max": 0.35,
+              "precision": "range",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.28,
+              "price_max": 0.39,
+              "precision": "range",
+              "power_kw": {
+                "over": 22,
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.42,
+              "price_max": 0.49,
+              "precision": "range",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "over": 22,
+                  "up_to": 50
+                },
+                "per_minute": 0.1,
+                "after_minutes": 90,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 50
+                },
+                "per_minute": 0.2,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.alexela.ee/et/e-mobiilsus-avalik-laadimine",
+            "method": "scraped"
+          },
+          "notes": "With the app, payment card or gift card. The price depends on location, time, occupancy and the electricity price. No time fee is stated up to 22 kW. The page does not mention VAT.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "terminal-adhoc",
+      "provider": "terminal",
+      "name": "Laadimistariif",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.31,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.35,
+              "precision": "exact",
+              "power_kw": {
+                "over": 22,
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.41,
+              "precision": "exact",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 22
+                },
+                "per_minute": 0.05,
+                "after_minutes": 360,
+                "max": null,
+                "time": {
+                  "from": "09:00",
+                  "to": "23:00"
+                },
+                "session_start": {
+                  "from": "00:00",
+                  "to": "17:00"
+                }
+              },
+              {
+                "power_kw": {
+                  "over": 22,
+                  "up_to": 50
+                },
+                "per_minute": 0.1,
+                "after_minutes": 90,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 50
+                },
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://terminalenergia.ee/elekter/avalik-laadimine/",
+            "method": "scraped"
+          },
+          "notes": "In the car parks of Ülemiste City AC costs 0.32 €/kWh. The page does not mention VAT.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "terminal-regular",
+      "provider": "terminal",
+      "name": "Püsiklient",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.29,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.33,
+              "precision": "exact",
+              "power_kw": {
+                "over": 22,
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 22
+                },
+                "per_minute": 0.05,
+                "after_minutes": 360,
+                "max": null,
+                "time": {
+                  "from": "09:00",
+                  "to": "23:00"
+                },
+                "session_start": {
+                  "from": "00:00",
+                  "to": "17:00"
+                }
+              },
+              {
+                "power_kw": {
+                  "over": 22,
+                  "up_to": 50
+                },
+                "per_minute": 0.1,
+                "after_minutes": 90,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 50
+                },
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://terminalenergia.ee/elekter/avalik-laadimine/",
+            "method": "scraped"
+          },
+          "notes": "2 cents off the general price, 3 cents in the month after charging at least 100 kWh. In the car parks of Ülemiste City AC costs 0.3 €/kWh. The page does not mention VAT.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "terminal-nupukas",
+      "provider": "terminal",
+      "name": "Energiapakett Nupukas",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "energy_contract",
+        "description": "Customers with the electricity package Nupukas"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.21,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.25,
+              "precision": "exact",
+              "power_kw": {
+                "over": 22,
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.31,
+              "precision": "exact",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 22
+                },
+                "per_minute": 0.05,
+                "after_minutes": 360,
+                "max": null,
+                "time": {
+                  "from": "09:00",
+                  "to": "23:00"
+                },
+                "session_start": {
+                  "from": "00:00",
+                  "to": "17:00"
+                }
+              },
+              {
+                "power_kw": {
+                  "over": 22,
+                  "up_to": 50
+                },
+                "per_minute": 0.1,
+                "after_minutes": 90,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 50
+                },
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://terminalenergia.ee/elekter/avalik-laadimine/",
+            "method": "scraped"
+          },
+          "notes": "10 cents off the general price. In the car parks of Ülemiste City AC costs 0.22 €/kWh. The page does not mention VAT.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "terminal-pro",
+      "provider": "terminal",
+      "name": "Energiapakett Pro",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "energy_contract",
+        "description": "Customers with the electricity package Pro"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.16,
+              "precision": "exact",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.2,
+              "precision": "exact",
+              "power_kw": {
+                "over": 22,
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.26,
+              "precision": "exact",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "power_kw": {
+                  "up_to": 22
+                },
+                "per_minute": 0.05,
+                "after_minutes": 360,
+                "max": null,
+                "time": {
+                  "from": "09:00",
+                  "to": "23:00"
+                },
+                "session_start": {
+                  "from": "00:00",
+                  "to": "17:00"
+                }
+              },
+              {
+                "power_kw": {
+                  "over": 22,
+                  "up_to": 50
+                },
+                "per_minute": 0.1,
+                "after_minutes": 90,
+                "max": null
+              },
+              {
+                "power_kw": {
+                  "over": 50
+                },
+                "per_minute": 0.1,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://terminalenergia.ee/elekter/avalik-laadimine/",
+            "method": "scraped"
+          },
+          "notes": "15 cents off the general price. In the car parks of Ülemiste City AC costs 0.17 €/kWh. The page does not mention VAT.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
     {
       "id": "ionity-direct",
       "provider": "ionity",

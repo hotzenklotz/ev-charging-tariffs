@@ -30,7 +30,7 @@ export function parseIgnitis(html: string) {
     if (badge) promotions.add(badge);
     return { ...parsePrice(`${range} €`), power_kw };
   });
-  return [tariff({ id: "ignitis-adhoc", provider: "ignitis", name: "Laadimistasu", kind: "adhoc" }, url, {
+  return [tariff({ id: "ignitis-on-adhoc", provider: "ignitis-on", name: "Laadimistasu", kind: "adhoc" }, url, {
     energy,
     blocking_fee: { status: "unknown" },
     notes: "Range over the stations, the page does not distinguish between app and payment without registration." +
@@ -38,4 +38,4 @@ export function parseIgnitis(html: string) {
   })];
 }
 
-export const ignitis = simple("ignitis", "Ignitis ON", url, parseIgnitis);
+export const ignitis = simple("ignitis-on", "Ignitis ON", url, parseIgnitis);
