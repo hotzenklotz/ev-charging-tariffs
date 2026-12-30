@@ -11,7 +11,7 @@ Prices of German EV charging providers **at their own stations**, as JSON, plus 
 ## Usage
 
 ```ts
-const url = "https://raw.githubusercontent.com/<owner>/<repo>/main/data/tariffs.json";
+const url = "https://raw.githubusercontent.com/hotzenklotz/ev-charging-tariffs/main/data/tariffs.json";
 const { tariffs } = await (await fetch(url)).json();
 ```
 
