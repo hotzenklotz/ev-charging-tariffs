@@ -1,0 +1,14 @@
+{
+ "path": "/times-fortisis/",
+ "result": {
+  "data": {
+   "prismicSimplePage": {
+    "data": {
+     "code": {
+      "text": "<!DOCTYPE html>\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Τιμές Φόρτισης</title>\n<style>\n  table {\n    border-collapse: collapse;\n    width: 100%;\n  }\n\n  th, td {\n    border: 2px solid #F15A22;\n    padding: 8px;\n    text-align: center;\n  }\n\n  th {\n    background-color: #F15A22;\n  }\n.additional-text {\n    margin-top: 20px;\n    font-style: italic;\n    color: #FFFFFF;\nfont-size: 80%;\nmargin-bottom: 20px;\n}\n</style>\n</head>\n<body>\n<table border=\"1\">\n  <tr>\n    <th> </th>\n    <th>Εγγεγραμμένοι Χρήστες<br>(€/kWh)</th>\n    <th>Μη Εγγεγραμμένοι Χρήστες<br>(€/kWh)</th>\n  </tr>\n  <tr>\n    <td>AC</td>\n    <td>0,40</td>\n    <td>0,47</td>\n  </tr>\n  <tr>\n    <td>DC <=40kW</td>\n    <td>0,45</td>\n    <td>0,52</td>\n  </tr>\n  <tr>\n    <td>DC 50-120kW</td>\n    <td>0,53</td>\n    <td>0,60</td>\n  </tr>\n<tr>\n    <td>DC >=150kW</td>\n    <td>0,58</td>\n    <td>0,65</td>\n  </tr>\n</table>\n<div class=\"additional-text\">\n  <p>Ανανεωμένες τιμές φόρτισης από 15/12/2026</p>\n  <p>Οι τιμές είναι εκφρασμένες σε €/kWh, συμπεριλαμβανομένου ΦΠΑ 6%</p>\n  <p>Οι εγγεγραμμένοι χρήστες στο Chargespot απολαμβάνουν προνομιακές τιμές, βάσει του πίνακα</p>\n  <p>Οι τιμές που αφορούν σε εξατομικευμένες συμφωνίες παραμένουν ως έχουν</p>\n</div>\n</body>\n</html>"
+     }
+    }
+   }
+  }
+ }
+}
