@@ -6,12 +6,712 @@
   "timezone": "Europe/Vilnius",
   "providers": [
     {
+      "id": "ignitis-on",
+      "name": "Ignitis ON",
+      "url": "https://ignitison.lt/kainos"
+    },
+    {
+      "id": "eldrive",
+      "name": "Eldrive",
+      "url": "https://eldrive.eu/lt-lt/pricing"
+    },
+    {
+      "id": "enefit",
+      "name": "Enefit",
+      "url": "https://ev.vialietuva.lt/"
+    },
+    {
+      "id": "inbalance-grid",
+      "name": "Inbalance grid",
+      "url": "https://ev.vialietuva.lt/"
+    },
+    {
+      "id": "vilniaus-apsvietimas",
+      "name": "Vilniaus apšvietimas (Vilnius)",
+      "url": "https://ev.vialietuva.lt/"
+    },
+    {
+      "id": "elektrum",
+      "name": "Elektrum Drive",
+      "url": "https://www.elektrum.lt/lt/elektrum-drive/kainos"
+    },
+    {
+      "id": "lidl",
+      "name": "Lidl",
+      "url": "https://www.lidl.lt/c/e-mobilumas/s10024740"
+    },
+    {
+      "id": "via-lietuva",
+      "name": "Via Lietuva",
+      "url": "https://ev.vialietuva.lt/"
+    },
+    {
+      "id": "eleport",
+      "name": "Eleport",
+      "url": "https://eleport.com/lt/ikrovimas/"
+    },
+    {
+      "id": "kaunas",
+      "name": "Kauno miesto savivaldybė (Kaunas)",
+      "url": "https://ev.vialietuva.lt/"
+    },
+    {
+      "id": "neste",
+      "name": "Neste",
+      "url": "https://ev.vialietuva.lt/"
+    },
+    {
       "id": "ionity",
       "name": "IONITY",
       "url": "https://www.ionity.eu/de/abonnements"
     }
   ],
   "tariffs": [
+    {
+      "id": "ignitis-on-standard",
+      "provider": "ignitis-on",
+      "name": "Ignitis ON",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.27,
+              "price_max": 0.39,
+              "precision": "range",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 44
+              }
+            },
+            {
+              "price": 0.32,
+              "price_max": 0.39,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 45,
+                "up_to": 149
+              }
+            },
+            {
+              "price": 0.39,
+              "price_max": 0.47,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.1,
+                "after_minutes": 15,
+                "after_charging": true,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://ignitison.lt/kainos",
+            "method": "scraped"
+          },
+          "notes": "The price depends on the station. Stations of partners have their own prices. Local parking fees may apply. The page does not say whether payment without registration costs the same.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ignitis-on-fiksuotas",
+      "provider": "ignitis-on",
+      "name": "Fiksuotas",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.35,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.1,
+                "after_minutes": 15,
+                "after_charging": true,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://ignitison.lt/prenumerata",
+            "method": "scraped"
+          },
+          "notes": "For private customers only. Not at the stations of partners.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "ignitis-on-lankstus",
+      "provider": "ignitis-on",
+      "name": "Lankstus",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.22,
+              "price_max": 0.34,
+              "precision": "range",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 44
+              }
+            },
+            {
+              "price": 0.27,
+              "price_max": 0.34,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 45,
+                "up_to": 149
+              }
+            },
+            {
+              "price": 0.34,
+              "price_max": 0.42,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 0.1,
+                "after_minutes": 15,
+                "after_charging": true,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://ignitison.lt/prenumerata",
+            "method": "scraped"
+          },
+          "notes": "For private customers only. Not at the stations of partners. Calculated from the stated discount of 0.05 €/kWh on the regular price, which depends on the station.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eldrive-app",
+      "provider": "eldrive",
+      "name": "Eldrive",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.35,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.45,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 24,
+                "up_to": 400
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://eldrive.eu/lt-lt/pricing",
+            "method": "scraped"
+          },
+          "notes": "The page refers to the app for the price of a station and does not state a price without registration.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eldrive-smart",
+      "provider": "eldrive",
+      "name": "Eldrive SMART",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 5.9,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.31,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://eldrive.eu/lt-lt/pricing",
+            "method": "scraped"
+          },
+          "notes": "Valid for 30 days, for up to 250 kWh. After that the regular prices apply.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eldrive-pro",
+      "provider": "eldrive",
+      "name": "Eldrive PRO",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 11.9,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.29,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.31,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://eldrive.eu/lt-lt/pricing",
+            "method": "scraped"
+          },
+          "notes": "Valid for 30 days, for up to 250 kWh. After that the regular prices apply.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "enefit-adhoc",
+      "provider": "enefit",
+      "name": "Ad hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.3,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.35,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              }
+            },
+            {
+              "price": 0.49,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://ev.vialietuva.lt/",
+            "method": "third_party"
+          },
+          "notes": "The register does not say which way of payment the price applies to, the app may differ. Data: Via Lietuva (ev.vialietuva.lt), license CC BY 4.0, summarised and shown incl. VAT.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "inbalance-grid-adhoc",
+      "provider": "inbalance-grid",
+      "name": "Ad hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.28,
+              "price_max": 0.48,
+              "precision": "range",
+              "current": "AC"
+            },
+            {
+              "price": 0.19,
+              "price_max": 0.39,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://ev.vialietuva.lt/",
+            "method": "third_party"
+          },
+          "notes": "Range over the stations without rare prices. Some stations have no price in the register. Does not include the stations of Via Lietuva and Vilniaus apšvietimas. The most common price is 0.38 €/kWh for AC and 0.29 €/kWh for DC. The register does not say which way of payment the price applies to, the app may differ. Data: Via Lietuva (ev.vialietuva.lt), license CC BY 4.0, summarised and shown incl. VAT.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "vilniaus-apsvietimas-adhoc",
+      "provider": "vilniaus-apsvietimas",
+      "name": "Ad hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.29,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 11
+              }
+            },
+            {
+              "price": 0.3,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "over": 11
+              }
+            },
+            {
+              "price": 0.3,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://ev.vialietuva.lt/",
+            "method": "third_party"
+          },
+          "notes": "Municipal network of Vilnius, mostly at lamp posts, run by Inbalance grid. The register does not say which way of payment the price applies to, the app may differ. Data: Via Lietuva (ev.vialietuva.lt), license CC BY 4.0, summarised and shown incl. VAT.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "elektrum-app",
+      "provider": "elektrum",
+      "name": "Elektrum Drive",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.291,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.31,
+              "price_max": 0.369,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 50,
+                "up_to": 180
+              }
+            },
+            {
+              "price": 0.31,
+              "price_max": 0.411,
+              "precision": "range",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 300
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.elektrum.lt/lt/elektrum-drive/kainos",
+            "method": "scraped"
+          },
+          "notes": "Prices may differ by location and with current offers, so the lower end can be a temporary offer. The page does not mention VAT.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "lidl-adhoc",
+      "provider": "lidl",
+      "name": "Elektromobilio įkrovimas",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.36,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.43,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.lidl.lt/c/e-mobilumas/s10024740",
+            "method": "scraped"
+          },
+          "notes": "The Lidl Plus app can be cheaper, the page does not say by how much. Charging is limited to 3 hours (AC) or 1 hour (DC).",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "via-lietuva-adhoc",
+      "provider": "via-lietuva",
+      "name": "Ad hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.46,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.46,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://ev.vialietuva.lt/",
+            "method": "third_party"
+          },
+          "notes": "Stations along state roads, run by Inbalance grid. The register does not say which way of payment the price applies to, the app may differ. Data: Via Lietuva (ev.vialietuva.lt), license CC BY 4.0, summarised and shown incl. VAT.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "eleport-app",
+      "provider": "eleport",
+      "name": "Eleport App",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "from",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.41,
+              "precision": "from",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 400
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://eleport.com/lt/ikrovimas/",
+            "method": "scraped"
+          },
+          "notes": "Regular price. A few shopping centres listed on the page cost more, up to 0.49 €/kWh. The page does not state a separate price without registration for Lithuania.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "kaunas-adhoc",
+      "provider": "kaunas",
+      "name": "Ad hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.27,
+              "precision": "exact",
+              "current": "AC",
+              "session_fee": 0.23
+            },
+            {
+              "price": 0.27,
+              "precision": "exact",
+              "current": "DC",
+              "session_fee": 0.23
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://ev.vialietuva.lt/",
+            "method": "third_party"
+          },
+          "notes": "Stations owned by the city of Kaunas, run by Stuart Energy. The register does not say which way of payment the price applies to, the app may differ. Data: Via Lietuva (ev.vialietuva.lt), license CC BY 4.0, summarised and shown incl. VAT.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "neste-adhoc",
+      "provider": "neste",
+      "name": "Ad hoc",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.39,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://ev.vialietuva.lt/",
+            "method": "third_party"
+          },
+          "notes": "The register does not say which way of payment the price applies to, the app may differ. Data: Via Lietuva (ev.vialietuva.lt), license CC BY 4.0, summarised and shown incl. VAT.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
     {
       "id": "ionity-direct",
       "provider": "ionity",

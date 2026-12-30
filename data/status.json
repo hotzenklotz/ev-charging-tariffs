@@ -1236,6 +1236,50 @@
   "lt": {
     "checked_on": "2026-12-30",
     "providers": {
+      "ignitis-on": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "eldrive": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "enefit": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "inbalance-grid": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "vilniaus-apsvietimas": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "elektrum": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "lidl": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "via-lietuva": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "eleport": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "kaunas": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
+      "neste": {
+        "status": "ok",
+        "last_success": "2026-12-30"
+      },
       "ionity": {
         "status": "ok",
         "last_success": "2026-12-30"
