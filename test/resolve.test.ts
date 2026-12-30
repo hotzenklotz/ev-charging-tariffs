@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { inWindow, priceAt } from "../src/resolve.ts";
-import { Dataset, type EnergyPrice, type Tariff } from "../src/schema.ts";
+import { Dataset, EnergyPrice, type Tariff } from "../src/schema.ts";
 import { parseAral } from "../src/providers/aral.ts";
+import { parseKaufland } from "../src/providers/kaufland.ts";
 import { mergeTariff } from "../src/merge.ts";
 
 test("location and overnight time windows in Berlin time", () => {
@@ -36,6 +37,19 @@ test("Aral: power and effective date", () => {
   assert.equal(price("2026-12-31T23:59:00+01:00", "DC", 150), 0.62);
   assert.equal(price("2027-01-01T00:00:00+01:00", "DC", 150), 0.59);
   assert.equal(price("2027-01-01T00:00:00+01:00", "AC", 11), 0.44);
+});
+
+test("Kaufland: 150 kW belongs to the upper tier", () => {
+  const html = readFileSync(new URL("./fixtures/kaufland.html", import.meta.url), "utf8");
+  const t = mergeTariff(undefined, parseKaufland(html)[1]!, "2026-12-30");
+  const price = (kw: number) => priceAt(t, { at: new Date("2026-12-30T12:00:00+01:00"), current: "DC", kw })?.price;
+  assert.deepEqual([50, 149, 150, 300].map(price), [0.55, 0.55, 0.78, 0.78]);
+});
+
+test("price_max is required for ranges only", () => {
+  assert.throws(() => EnergyPrice.parse({ price: 0.4, precision: "range" }));
+  assert.throws(() => EnergyPrice.parse({ price: 0.4, price_max: 0.5, precision: "exact" }));
+  assert.throws(() => EnergyPrice.parse({ price: 0.5, price_max: 0.4, precision: "range" }));
 });
 
 test("weekday refers to the start of the window", () => {

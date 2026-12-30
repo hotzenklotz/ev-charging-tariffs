@@ -129,6 +129,11 @@
                     }
                   ]
                 },
+                "session_fee": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 5
+                },
                 "energy": {
                   "type": "array",
                   "items": {
@@ -139,11 +144,17 @@
                         "minimum": 0.05,
                         "maximum": 1.5
                       },
+                      "price_max": {
+                        "type": "number",
+                        "minimum": 0.05,
+                        "maximum": 1.5
+                      },
                       "precision": {
                         "type": "string",
                         "enum": [
                           "exact",
-                          "from"
+                          "from",
+                          "range"
                         ]
                       },
                       "current": {
@@ -157,6 +168,12 @@
                         "type": "object",
                         "properties": {
                           "over": {
+                            "type": "number"
+                          },
+                          "at_least": {
+                            "type": "number"
+                          },
+                          "below": {
                             "type": "number"
                           },
                           "up_to": {

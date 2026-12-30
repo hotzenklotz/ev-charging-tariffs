@@ -1,15 +1,10 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { z } from "zod";
 import { mergeTariff } from "./merge.ts";
-import { aral } from "./providers/aral.ts";
-import { enbw } from "./providers/enbw.ts";
-import { ewe } from "./providers/ewe.ts";
-import { ionity } from "./providers/ionity.ts";
-import { tesla } from "./providers/tesla.ts";
+import { providers } from "./providers/index.ts";
 import { Dataset, ParsedTariff, Status, type Tariff } from "./schema.ts";
 import { berlinDate, fetchText, NeedsReview } from "./util.ts";
 
-const providers = [enbw, tesla, ionity, aral, ewe];
 const file = (name: string) => new URL(`../data/${name}`, import.meta.url);
 
 async function readJson<T>(name: string, schema: z.ZodType<T>): Promise<T | undefined> {

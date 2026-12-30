@@ -1,0 +1,93 @@
+{
+  "id": "eon",
+  "name": "E.ON Drive",
+  "url": "https://www.eon-drive.de/de/unterwegs-laden.html",
+  "reason": "The website rejects automated requests (403)",
+  "verified_on": "2026-12-30",
+  "review_after_days": 45,
+  "tariffs": [
+    {
+      "id": "eon-more",
+      "provider": "eon",
+      "name": "Drive More",
+      "kind": "subscription",
+      "versions": [
+        {
+          "valid_from": null,
+          "base_fee": {
+            "amount": 4.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.5,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.55,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/",
+            "method": "manual"
+          },
+          "notes": "ADAC, as of 2026-12-15. Temporary promotions are not included."
+        }
+      ]
+    },
+    {
+      "id": "eon-light",
+      "provider": "eon",
+      "name": "Drive Light",
+      "kind": "registered",
+      "versions": [
+        {
+          "valid_from": null,
+          "base_fee": null,
+          "energy": [],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/",
+            "method": "manual"
+          },
+          "notes": "Variable prices according to ADAC, shown in the app."
+        }
+      ]
+    },
+    {
+      "id": "eon-adhoc",
+      "provider": "eon",
+      "name": "Ad hoc",
+      "kind": "adhoc",
+      "versions": [
+        {
+          "valid_from": null,
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.58,
+              "price_max": 0.65,
+              "precision": "range"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://einfacheauto.de/blog/e-auto-ladetarife-im-dezember-2026",
+            "method": "manual"
+          },
+          "notes": "Press overview, as of 2026-12-01."
+        }
+      ]
+    }
+  ]
+}

@@ -24,6 +24,10 @@ How to read the data:
 - If a price rule lacks a field (`current`, `power_kw`, `location`, `time`), it applies regardless of it.
 - `time.from > time.to` crosses midnight, `to` is exclusive.
 - `precision: "from"` is a "starting at" price, some locations may cost more.
+- `precision: "range"` depends on the station and lies between `price` and `price_max`.
+- `power_kw`: `over` and `below` are exclusive, `at_least` and `up_to` are inclusive.
+- `session_fee` is charged per session on top of the energy price.
+- `source.method` is `scraped`, `reviewed` (checked by a human against the page) or `manual`. `source.url` shows where the value comes from.
 - An empty `energy` list means the price is not publicly known. It does not mean free.
 - `valid_from_basis: "observed"` is the day we first saw a price, not necessarily the day it changed.
 
@@ -31,11 +35,19 @@ How to read the data:
 
 | Provider | Method |
 |---|---|
-| Aral pulse, EWE Go, IONITY | Automatic, from HTML |
+| Allego, Aral pulse, Citywatt, EWE Go, Fastned, IONITY, Kaufland, Lidl, Pfalzwerke, Vattenfall InCharge | Automatic, from HTML |
+| Electra | Automatic, from the data file behind the price page |
 | EnBW | Prices are only shown as images: changes are detected, a human maintains the values in `manual/enbw-tiles.json` |
-| Tesla | The website blocks bots: maintained by hand in `manual/tesla.json`, with a reminder after 45 days |
+| ALDI SÜD, E.ON Drive, Mer, Shell Recharge, TEAG Mobil, Tesla, TotalEnergies | Maintained by hand in `manual/<id>.json`, with a reminder after 45 days. `reason` says why |
 
-Missing: ad hoc prices of EnBW and EWE Go, and Tesla prices for other brands without a membership.
+The manual values for ALDI SÜD, E.ON Drive, Mer, Shell Recharge and TotalEnergies come from ADAC and press overviews,
+not from the providers themselves.
+
+### Missing
+
+- **ALDI Nord, Circle K, Comfortcharge, EDEKA:** no reliable public price found. Circle K and Comfortcharge only show it in an app.
+- Ad hoc prices of EnBW, EWE Go and Lidl, and Tesla prices for other brands without a membership.
+- Temporary promotions and prices at individual locations.
 
 ## Operation
 

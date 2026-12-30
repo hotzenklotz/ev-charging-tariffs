@@ -12,17 +12,32 @@ export const TimeWindow = z.strictObject({
 });
 
 /** A price rule. Any missing restriction field means "always applies". */
+const Price = z.number().min(0.05).max(1.5);
+
 export const EnergyPrice = z.strictObject({
   /** EUR/kWh incl. VAT. The bounds catch parser errors such as 54 instead of 0.54. */
-  price: z.number().min(0.05).max(1.5),
-  /** exact = fixed price, from = "starting at" price, some locations may cost more */
-  precision: z.enum(["exact", "from"]),
+  price: Price,
+  /** Upper end, only for precision "range" */
+  price_max: Price.optional(),
+  /**
+   * exact = fixed price, from = "starting at" price, some locations may cost more,
+   * range = depends on the location, between price and price_max
+   */
+  precision: z.enum(["exact", "from", "range"]),
   current: z.enum(["AC", "DC"]).optional(),
-  /** over is exclusive, up_to is inclusive */
-  power_kw: z.strictObject({ over: z.number().optional(), up_to: z.number().optional() }).optional(),
+  /** over and below are exclusive, at_least and up_to are inclusive */
+  power_kw: z.strictObject({
+    over: z.number().optional(),
+    at_least: z.number().optional(),
+    below: z.number().optional(),
+    up_to: z.number().optional(),
+  }).optional(),
   location: z.strictObject({ id: z.string(), name: z.string() }).optional(),
   time: TimeWindow.optional(),
-});
+}).refine(
+  (e) => (e.precision === "range") === (e.price_max !== undefined) && (e.price_max ?? Infinity) > e.price,
+  "price_max is required for ranges only and must exceed price",
+);
 
 export const BlockingFee = z.discriminatedUnion("status", [
   z.strictObject({ status: z.literal("none") }),
@@ -40,6 +55,8 @@ export const BlockingFee = z.discriminatedUnion("status", [
 
 export const Terms = z.strictObject({
   base_fee: z.strictObject({ amount: z.number().positive().max(300), per: z.enum(["month", "year"]) }).nullable(),
+  /** EUR per charging session, on top of the energy price */
+  session_fee: z.number().positive().max(5).optional(),
   /** Empty = price not publicly known, see notes */
   energy: z.array(EnergyPrice),
   blocking_fee: BlockingFee,

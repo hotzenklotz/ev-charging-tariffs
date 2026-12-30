@@ -1,0 +1,43 @@
+{
+  "id": "aldi-sued",
+  "name": "ALDI SÜD",
+  "url": "https://www.e-ladestation.aldi-sued.de/",
+  "reason": "The page is rendered by JavaScript, its HTML contains no prices",
+  "verified_on": "2026-12-30",
+  "review_after_days": 45,
+  "tariffs": [
+    {
+      "id": "aldi-sued",
+      "provider": "aldi-sued",
+      "name": "ALDI SÜD",
+      "kind": "adhoc",
+      "versions": [
+        {
+          "valid_from": null,
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.29,
+              "precision": "exact",
+              "current": "AC"
+            },
+            {
+              "price": 0.44,
+              "price_max": 0.47,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.auto-motor-und-sport.de/news/ladepreise-im-dezember-2026-guenstig-strom-tanken-bei-lidl-netto-und-co/",
+            "method": "manual"
+          },
+          "notes": "Press report of December 2026. The DC price depends on the charging power."
+        }
+      ]
+    }
+  ]
+}

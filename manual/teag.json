@@ -1,0 +1,36 @@
+{
+  "id": "teag",
+  "name": "TEAG Mobil",
+  "url": "https://www.teag-mobil.de/",
+  "reason": "The price only appears in news posts on the website",
+  "verified_on": "2026-12-30",
+  "review_after_days": 45,
+  "tariffs": [
+    {
+      "id": "teag",
+      "provider": "teag",
+      "name": "TEAG Mobil",
+      "kind": "adhoc",
+      "versions": [
+        {
+          "valid_from": null,
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.49,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.teag-mobil.de/",
+            "method": "manual"
+          },
+          "notes": "Same price with the app and by bank card at all TEAG Mobil stations."
+        }
+      ]
+    }
+  ]
+}

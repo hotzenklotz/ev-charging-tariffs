@@ -3,8 +3,12 @@ import { Terms, type ParsedTariff, type Tariff, type Version } from "./schema.ts
 import { addDays, NeedsReview } from "./util.ts";
 
 const termsOf = (v: Terms): Terms => {
-  const { base_fee, energy, blocking_fee, source, notes } = v;
-  return { base_fee, energy, blocking_fee, source, ...(notes === undefined ? {} : { notes }) };
+  const { base_fee, session_fee, energy, blocking_fee, source, notes } = v;
+  return {
+    base_fee, energy, blocking_fee, source,
+    ...(session_fee === undefined ? {} : { session_fee }),
+    ...(notes === undefined ? {} : { notes }),
+  };
 };
 const sameTerms = (a: Terms, b: Terms) => isDeepStrictEqual(termsOf(a), termsOf(b));
 

@@ -30,6 +30,8 @@ export function priceAt(tariff: Tariff, ctx: ChargeContext): EnergyPrice | undef
     .filter((e) =>
       (!e.current || e.current === ctx.current) &&
       (e.power_kw?.over === undefined || ctx.kw > e.power_kw.over) &&
+      (e.power_kw?.at_least === undefined || ctx.kw >= e.power_kw.at_least) &&
+      (e.power_kw?.below === undefined || ctx.kw < e.power_kw.below) &&
       (e.power_kw?.up_to === undefined || ctx.kw <= e.power_kw.up_to) &&
       (!e.location || e.location.id === ctx.locationId) &&
       (!e.time || inWindow(ctx.at, e.time)))

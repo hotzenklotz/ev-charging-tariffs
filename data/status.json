@@ -9,15 +9,72 @@
       "status": "ok",
       "last_success": "2026-12-30"
     },
-    "ionity": {
-      "status": "ok",
-      "last_success": "2026-12-30"
-    },
     "aral": {
       "status": "ok",
       "last_success": "2026-12-30"
     },
+    "shell": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
     "ewe-go": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "allego": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "pfalzwerke": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "lidl": {
+      "status": "error",
+      "last_success": "2026-12-30",
+      "message": "fetch failed (Headers Overflow Error)"
+    },
+    "eon": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "ionity": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "vattenfall": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "kaufland": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "aldi-sued": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "mer": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "teag": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "totalenergies": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "citywatt": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "electra": {
+      "status": "ok",
+      "last_success": "2026-12-30"
+    },
+    "fastned": {
       "status": "ok",
       "last_success": "2026-12-30"
     }
