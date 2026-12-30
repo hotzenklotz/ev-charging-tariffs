@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "country": "IS",
+  "currency": "ISK",
+  "vat_included": true,
+  "timezone": "Atlantic/Reykjavik",
+  "providers": [
+    {
+      "id": "on",
+      "name": "ON (Orka náttúrunnar)",
+      "url": "https://www.on.is/verdskrar"
+    },
+    {
+      "id": "orkusalan",
+      "name": "Orkusalan",
+      "url": "https://www.orkusalan.is/verdskra"
+    },
+    {
+      "id": "orkan",
+      "name": "Orkan",
+      "url": "https://www.orkan.is/rafmagn/"
+    },
+    {
+      "id": "instavolt",
+      "name": "InstaVolt",
+      "url": "https://instavolt.is/pricing-terms-and-conditions/"
+    },
+    {
+      "id": "atlantsolia",
+      "name": "Atlantsolía",
+      "url": "https://www.atlantsolia.is/stodvar/"
+    },
+    {
+      "id": "hsorka",
+      "name": "HS Orka",
+      "url": "https://www.hsorka.is/hledslustoedvar/hlada-med-e1/"
+    }
+  ],
+  "tariffs": [
+    {
+      "id": "on-standard",
+      "provider": "on",
+      "name": "Almenningshleðsla",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 33,
+              "price_max": 48,
+              "precision": "range",
+              "current": "AC"
+            },
+            {
+              "price": 69,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.5,
+                "after_minutes": 0,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.on.is/verdskrar",
+            "method": "scraped"
+          },
+          "notes": "AC costs 33 kr/kWh at Hverfahleðsla (neighbourhood) and 48 kr/kWh at Ferðahleðsla (travel) stations. AC also has a time fee, the page states no free minutes.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "on-vildarkjor",
+      "provider": "on",
+      "name": "Vildarkjör",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "energy_contract",
+        "description": "ON household electricity customers"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 27.06,
+              "price_max": 38.88,
+              "precision": "range",
+              "current": "AC"
+            },
+            {
+              "price": 55.2,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "AC",
+                "per_minute": 0.5,
+                "after_minutes": 0,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.on.is/verdskrar",
+            "method": "scraped"
+          },
+          "notes": "AC costs 27,06 kr/kWh at Hverfahleðsla (neighbourhood) and 38,88 kr/kWh at Ferðahleðsla (travel) stations. AC also has a time fee, the page states no free minutes.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "orkusalan-standard",
+      "provider": "orkusalan",
+      "name": "Almenningshleðslustöðvar",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 30,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 59,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150,
+                "up_to": 225
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.orkusalan.is/verdskra",
+            "method": "scraped"
+          },
+          "notes": "The DC price is for CCS, CHAdeMO costs 44 kr. / kWh. The page states no price for CCS below 150 kW or above 225 kW. It does not mention VAT for public charging.",
+          "valid_from": "2026-05-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "orkusalan-hledsluorka",
+      "provider": "orkusalan",
+      "name": "HleðsluOrka",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "energy_contract",
+        "description": "Household electricity customers with the HleðsluOrka plan"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 24,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 47,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150,
+                "up_to": 225
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.orkusalan.is/verdskra",
+            "method": "scraped"
+          },
+          "notes": "The DC price is for CCS, CHAdeMO costs 35 kr. / kWh. The page states no price for CCS below 150 kW or above 225 kW. It does not mention VAT for public charging.",
+          "valid_from": "2026-05-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "orkan-adhoc",
+      "provider": "orkan",
+      "name": "Lægsta verðið",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 49,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 49,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.orkan.is/rafmagn/",
+            "method": "scraped"
+          },
+          "notes": "Price of the cheapest stations, the page does not state the others. The blocking fee per minute equals the price of one kWh at the station. With the Orkulykill key 12 kr. less per kWh, but not at the cheapest stations. The page does not mention VAT.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "instavolt-adhoc",
+      "provider": "instavolt",
+      "name": "Contactless",
+      "kind": "adhoc",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 75,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://instavolt.is/pricing-terms-and-conditions/",
+            "method": "scraped"
+          },
+          "notes": "The page does not mention VAT.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "instavolt-app",
+      "provider": "instavolt",
+      "name": "InstaVolt App / RFID",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 75,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://instavolt.is/pricing-terms-and-conditions/",
+            "method": "scraped"
+          },
+          "notes": "The page does not mention VAT.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "atlantsolia-standard",
+      "provider": "atlantsolia",
+      "name": "Rafmagn",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 65,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "current": "DC",
+                "per_minute": 65,
+                "after_minutes": 60,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.atlantsolia.is/stodvar/",
+            "method": "scraped"
+          },
+          "notes": "Same price at all stations with chargers. The pages do not say how to pay and do not mention VAT.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "hsorka-e1",
+      "provider": "hsorka",
+      "name": "e1",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 33,
+              "precision": "from"
+            }
+          ],
+          "blocking_fee": {
+            "status": "applies",
+            "rules": [
+              {
+                "per_minute": 0.5,
+                "after_minutes": 0,
+                "max": null
+              }
+            ]
+          },
+          "source": {
+            "url": "https://www.hsorka.is/hledslustoedvar/hlada-med-e1/",
+            "method": "scraped"
+          },
+          "notes": "Paid with the e1 app or key. The fee per minute is a \"from\" price too. The page does not say whether the prices are for AC or DC and does not mention VAT.",
+          "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    }
+  ]
+}

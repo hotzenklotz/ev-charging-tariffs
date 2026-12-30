@@ -128,6 +128,9 @@ test("parseAmount rejects ambiguous input", () => {
   assert.equal(parseAmount("1 219,50 CZK", "CZK"), 1219.5);
   assert.equal(parseAmount("DKK44,99", "DKK"), 44.99);
   assert.equal(parseAmount("83p/kWh", "GBP"), 0.83);
+  assert.equal(parseAmount("1.190 kr.", "ISK"), 1190);
+  assert.equal(parseAmount("265.00 HUF/kWh", "HUF"), 265);
+  assert.equal(parseAmount("1.095 PLN", "PLN"), 1.095);
   assert.throws(() => parseAmount("0,54 €", "CHF"));
   assert.deepEqual(parsePrice("0,48 – 0,60 €/kWh"), { price: 0.48, price_max: 0.6, precision: "range" });
   assert.deepEqual(parsePrice("ab 0,44 €/kWh"), { price: 0.44, precision: "from" });

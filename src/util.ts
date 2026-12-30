@@ -42,12 +42,14 @@ const escaped = (names: readonly string[]) => names.map((n) => n.replace(".", "\
  * so that they are never dropped silently.
  */
 export function parseAmount(text: string, currency: Currency = "EUR"): number {
-  const { major, minor } = CURRENCIES[currency];
+  const { major, minor, scale } = CURRENCIES[currency];
   const m = squash(text).match(new RegExp(
     `^((?:${escaped(major)}) ?)?(\\d{1,3}(?: \\d{3})+(?:[.,]\\d+)?|\\d+(?:[.,]\\d+)?) ?(${escaped([...major, ...minor])})?(?: ?(?:/|je|pr\\.|pro|per|par|za) ?kWh)?$`,
   ));
   if (!m || !m[1] === !m[3]) throw new Error(`No unambiguous ${currency} amount: "${squash(text)}"`);
-  const value = Number(m[2]!.replaceAll(" ", "").replace(",", "."));
+  // Nobody states a thousandth of a forint or an Icelandic króna, so "1.190 Ft" is more than a thousand.
+  const number = scale > 100 ? m[2]!.replace(/\.(?=\d{3}$)/, "") : m[2]!;
+  const value = Number(number.replaceAll(" ", "").replace(",", "."));
   return (minor as readonly string[]).includes(m[3] ?? "") ? value / 100 : value;
 }
 
