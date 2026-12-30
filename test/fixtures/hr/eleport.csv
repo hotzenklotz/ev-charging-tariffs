@@ -1,0 +1,4 @@
+naziv_usluge;maloprodajna_cijena;posebni_oblik_prodaje;bazna_cijena
+DC punjenje - ad hoc (EUR/kWh, s PDV-om);0.56;;0.56
+DC punjenje - registrirani korisnici (EUR/kWh, s PDV-om);0.53;Cijena za registrirane korisnike;0.53
+AC punjenje (EUR/kWh, s PDV-om);0.34;;0.34

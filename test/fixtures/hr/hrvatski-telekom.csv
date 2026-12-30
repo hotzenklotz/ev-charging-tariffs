@@ -1,0 +1,78 @@
+﻿AC - punionice priključne snage do 22 kW;;;;;;;;
+ID punionice;Naziv punionice;Adresa;Mjerna jedinica naplate;Cijena za mjernu jedinicu naplate (s PDV-om);Bazna cijena;Datum bazne cijene;Vrijeme naplate;
+HR051032-1;Aminess Grand Azur Hotel - Orebić;Kralja Petra Krešimira IV 107, 20250 Orebić;kWh;0,50 EUR ;0,50 EUR ;10.09.2026.;00:00 - 23:59;
+HR050163-117;4M Pizzeria Petrijanec;Ulica Vladimira Nazora 134, 42206 Petrijanec;kWh;0,29 EUR ;0,29 EUR ;10.09.2026.;07:00 - 22:59;
+HR050163-118;4M Pizzeria Petrijanec;Ulica Vladimira Nazora 134, 42206 Petrijanec;kWh;0,29 EUR ;0,29 EUR ;10.09.2026.;07:00 - 22:59;
+HR050309-124;Sub Rosa;Put bana 19, 21204 Dugopolje;kWh;0,21 EUR ;0,21 EUR ;10.09.2026.;00:00 - 23:59;
+HR052063-1;Hotel Vicko – Starigrad Paklenica;Ulica Jose Dokoza 20, 23244 Starigrad;kWh;0,57 EUR;0,57 EUR;10.09.2026.;00:00 - 23:59;
+HR050347-01;Aminess Maravea Camping resort;Mareda bb, 52466 Novigrad;kWh;0,50 EUR ;0,50 EUR ;10.09.2026.;00:00 - 23:59;
+HR050113-01;Općina Bistra;Bistra - , 10298 Bistra;kWh;0,28 EUR ;0,28 EUR ;10.09.2026.;00:00 - 23:59;
+HR050126-31;Hotel Premantura Resort;Runke 23, 52100 Premantura;kWh;0,50 EUR ;0,50 EUR ;10.09.2026.;00:00 - 23:59;
+HR050414-01;Grad Đurđevac;Stjepana Radića 6, 48350 Đurđevac;kWh;0,31 EUR ;0,31 EUR ;10.09.2026.;00:00 - 23:59;
+HR050450-01;Hotel Hilton- Rijeka Costabella;Opatijska ulica 9, 51000 Rijeka;kWh;0,80 EUR ;0,80 EUR ;10.09.2026.;00:00 - 23:59;
+HR050450-02;Hotel Hilton- Rijeka Costabella;Opatijska ulica 9, 51000 Rijeka;kWh;0,80 EUR ;0,80 EUR ;10.09.2026.;00:00 - 23:59;
+HR050450-03;Hotel Hilton- Rijeka Costabella;Opatijska ulica 9, 51000 Rijeka;kWh;0,80 EUR ;0,80 EUR ;10.09.2026.;00:00 - 23:59;
+ HR050015-1;Grad Gospić;Budačka 55, 53000 Gospić;kWh;0,44 EUR ;0,44 EUR ;10.09.2026.;00:00 - 23:59;
+ HR051301-3;Wyndham Grand Novi Vinodolski Resort 02;Hrastić 15, 51250 Novi Vinodolski;kWh;0,57 EUR;0,57 EUR;10.09.2026.;00:00 - 23:59;
+ HR051261-1;Maistra - Hotel Park 1;Smareglijeva ulica 1A, 52210 Rovinj;kWh;0,55 EUR;0,55 EUR;10.09.2026.;00:00 - 23:59;
+ HR051262-1;Maistra - Hotel Park 2;Smareglijeva ulica 1A, 52210 Rovinj;kWh;0,55 EUR;0,55 EUR;10.09.2026.;00:00 - 23:59;
+ HR051262-2;Maistra - Hotel Park 2;Smareglijeva ulica 1A, 52210 Rovinj;kWh;0,55 EUR;0,55 EUR;10.09.2026.;00:00 - 23:59;
+HR005E01070-01;Restoran Ribič;Zagrebačka ulica11, 49214 Veliko Trgovišće;kWh;0,46 EUR;0,46 EUR;10.09.2026.;00:00 - 23:59;
+ HR051230-1;Hotel Panorama Prelog;Ulica Matije Gupca 102, 40323 Prelog;kWh;0,51 EUR;0,51 EUR;10.09.2026.;00:00 - 23:59;
+ HR051230-2;Hotel Panorama Prelog;Ulica Matije Gupca 102, 40323 Prelog;kWh;0,51 EUR;0,51 EUR;10.09.2026.;00:00 - 23:59;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+DC - punionice priključne snage iznad 22 kW;;;;;;;;
+ID punionice;Naziv punionice;Adresa;Mjerna jedinica naplate;Cijena za mjernu jedinicu naplate (s PDV-om);Bazna cijena;Datum bazne cijene;Vrijeme naplate;
+HR050401-01;Konzum Čakovec;Zagrebačka ulica 87, 40000 Čakovec;kWh;0,45 EUR ;0,45 EUR ;10.09.2026.;00:00 - 23:59;
+HR050305-01;Konzum Delnice;Podštor ulica 1, 51300 Delnice;kWh;0,45 EUR ;0,45 EUR ;10.09.2026.;00:00 - 23:59;
+HR050303-02;Konzum Karlovac;Trg Hrvatskih Redarstvenika 1, 47000 Karlovac;kWh;0,45 EUR ;0,45 EUR ;10.09.2026.;00:00 - 23:59;
+HR050316-01;Konzum Samobor;Ulica Bleiburških žrtava 1, 10430 Samobor;kWh;0,45 EUR ;0,45 EUR ;10.09.2026.;00:00 - 23:59;
+HR050346-01;Ultra Fast Konzum Sarajevska;Sarajevska cesta 6, 10000 Zagreb;kWh;0,55 EUR ;0,55 EUR ;10.09.2026.;00:00 - 23:59;
+HR050317-01;Konzum Varaždin;Ulica Gustava Krkleca 1a, 42000 Varaždin;kWh;0,45 EUR ;0,45 EUR ;10.09.2026.;00:00 - 23:59;
+HR050379-01;Konzum Zadar;Ulica Bleiburških žrtava 17, 23000 Zadar;kWh;0,45 EUR ;0,45 EUR ;10.09.2026.;00:00 - 23:59;
+HR050177-01;KTC Karlovac - Fast;Senjska ulica 118A, 47000 Karlovac;kWh;0,45 EUR ;0,45 EUR ;10.09.2026.;00:00 - 23:59;
+HR050418-01;Zabok - HT Fast;Ulica mladih 22, 49210 Zabok;kWh;0,31 EUR ;0,31 EUR ;10.09.2026.;00:00 - 23:59;
+HR050351-01;HT Fast Vukovarska;Iločka ulica 31, 10000 Zagreb;kWh;0,31 EUR ;0,31 EUR ;10.09.2026.;00:00 - 23:59;
+HR050415-01;Monter - Strojarske Montaže;Velimira Škorpika 28, 10090 Zagreb;kWh;0,31 EUR ;0,31 EUR ;10.09.2026.;00:00 - 23:59;
+HR050315-01;Auto-Remetinec;Karlovačka cesta 5, 10000 Zagreb;kWh;0,80 EUR ;0,80 EUR ;10.09.2026.;00:00 - 23:59;
+;;;;;;;;
+;;;;;;;;
+Punionice drugih pružatelja usluge;;;;;;;;
+Pružatelj usluge;Cijena pristupa punionici;Cijena punjenja;Cijena prekovremenog ostajanja;Bazna cijena pristupa punionici;Bazna cijena punjenja;Bazna cijena prekovremenog ostajanja;Datum bazne cijene;Vrijeme naplate
+Ostali pružatelji usluge;;0,90 EUR/kWh ;;;0,90 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+Porsche Slovenija (AC);0,75 EUR ;0,50 EUR/kWh ;0,15 EUR/min  – nakon 30 min od završetka sesije;0,75 EUR ;0,50 EUR/kWh ;0,15 EUR/min  – nakon 30 min od završetka sesije;10.09.2026.;00:00 - 23:59
+Porsche Slovenija (DC do 50 kW);0,75 EUR ;0,60 EUR/kWh ;0,15 EUR/min  – nakon 30 min od završetka sesije;0,75 EUR ;0,60 EUR/kWh ;0,15 EUR/min  – nakon 30 min od završetka sesije;10.09.2026.;00:00 - 23:59
+Porsche Slovenija (DC iznad 50 kW);0,75 EUR ;0,79 EUR/kWh;0,15 EUR/min  – nakon 30 min od završetka sesije;0,75 EUR ;0,79 EUR/kWh;0,15 EUR/min  – nakon 30 min od završetka sesije;10.09.2026.;00:00 - 23:59
+HEP (AC do 22kW);;0,66 EUR/kWh;;;0,66 EUR/kWh;;10.09.2026.;00:00 - 23:59
+HEP (DC do 50kW);;0,90 EUR/kWh ;;;0,90 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+HEP (DC iznad 50kW);;1,23 EUR/kWh ;;;1,23 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+Petrol HR (AC do 22kW);;0,59 EUR/kWh;;;0,59 EUR/kWh;;10.09.2026.;00:00 - 23:59
+Petrol HR (AC 43kW);;1,18 EUR/kWh ;;;1,18 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+Petrol HR (DC do 50kW);;1,18 EUR/kWh ;;;1,18 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+Petrol HR (DC iznad 50kW);;1,30 EUR/kWh ;;;1,30 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+Eleport HR (AC do 22kW);;0,52 EUR/kWh ;;;0,52 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+Eleport HR (DC do 50kW);;0,66 EUR/kWh ;;;0,66 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+Eleport HR (DC iznad 50kW);;0,66 EUR/kWh ;;;0,66 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+Greenway HR (AC do 25kW);;0,55 EUR/kWh;;;0,55 EUR/kWh;;10.09.2026.;00:00 - 23:59
+Greenway HR (DC iznad 25kW );;0,81 EUR/kWh;;;0,81 EUR/kWh;;10.09.2026.;00:00 - 23:59
+Electrip HR (AC do 22kW);;0,54 EUR/kWh ;;;0,54 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+Electrip HR (DC do 60kW);;0,67 EUR/kWh ;;;0,67 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+Electrip HR (DC iznad 60kW);;0,89 EUR/kWh;;;0,89 EUR/kWh;;10.09.2026.;00:00 - 23:59
+Ionity HR (DC);;0,89 EUR/kWh ;;;0,89 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+Mol HR/Tifon (AC do 22kW);;0,89 EUR/kWh ;;;0,89 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+Mol HR/Tifon (DC do 50kW);;0,89 EUR/kWh ;;;0,89 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+Mol HR/Tifon (DC iznad 50kW);;0,89 EUR/kWh ;;;0,89 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+Qelo HR (AC do 22kW);;0,67 EUR/kWh ;;;0,67 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+Qelo HR (DC iznad 22kW);;1,24 EUR/kWh ;;;1,24 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+Lidl HR (AC do 22kW);;0,61 EUR/kWh ;;;0,61 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+Lidl HR (DC iznad 22kW);;0,61 EUR/kWh;;;0,61 EUR/kWh;;10.09.2026.;00:00 - 23:59
+Kaufland HR (AC do 22kW);;0,61 EUR/kWh;;;0,61 EUR/kWh;;10.09.2026.;00:00 - 23:59
+Kaufland HR (DC iznad 22kW);;0,61 EUR/kWh ;;;0,61 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+Porsche HR (AC do 22kW);;0,89 EUR/kWh;;;0,89 EUR/kWh;;10.09.2026.;00:00 - 23:59
+Porsche HR (DC iznad 22kW);;0,89 EUR/kWh ;;;0,89 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+Enna Charge DC;;0,79 EUR/kWh ;;;0,79 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+E.ON Energija d.o.o. DC;;0,79 EUR/kWh ;;;0,79 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+Acciona Recarga Croatia (AC do 22kW);;0,55 EUR/kWh ;;;0,55 EUR/kWh ;;10.09.2026.;00:00 - 23:59
+Acciona Recarga Croatia (DC iznad 22kW);;0,73 EUR/kWh ;;;0,73 EUR/kWh ;;10.09.2026.;00:00 - 23:59

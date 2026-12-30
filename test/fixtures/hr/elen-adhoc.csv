@@ -1,0 +1,11 @@
+Naziv usluge;Mjerna jedinica naplate;Maloprodajna cijena s PDV-om (EUR);Poseban oblik prodaje (DA/NE);Naziv posebnog oblika prodaje;Bazna cijena s PDV-om (EUR);Datum bazne cijene
+Punjenje EV izvan autocesta – prikljucak nazivne snage do 22,1 kW - Direktno pla?anje;kWh;0,37;NE;;0,37;30.11.2026
+Punjenje EV izvan autocesta – prikljucak nazivne snage od 22,2 kW do 50 kW - Direktno pla?anje;kWh;0,48;NE;;0,48;30.11.2026
+Punjenje EV na autocestama – prikljucak nazivne snage do 22,1 kW - Direktno pla?anje;kWh;0,44;NE;;0,44;30.11.2026
+Punjenje EV na autocestama – prikljucak nazivne snage od 22,2 kW do 50 kW - Direktno pla?anje;kWh;0,6;NE;;0,6;30.11.2026
+Punjenje EV na autocestama – prikljucak nazivne snage iznad 50 kW - Direktno pla?anje;kWh;0,82;NE;;0,82;30.11.2026
+Prekomjerno zauzimanje konektora nakon 180 min besplatnog vremena – izvan autocesta – prikljucak do 22,1 kW - Direktno pla?anje;minuta;0,06;NE;;0,06;30.11.2026
+Prekomjerno zauzimanje konektora nakon 60 min besplatnog vremena – izvan autocesta – prikljucak od 22,2 kW do 50 kW - Direktno pla?anje;minuta;0,06;NE;;0,06;30.11.2026
+Prekomjerno zauzimanje konektora nakon 180 min besplatnog vremena – na autocestama – prikljucak do 22,1 kW - Direktno pla?anje;minuta;0,14;NE;;0,14;30.11.2026
+Prekomjerno zauzimanje konektora nakon 60 min besplatnog vremena – na autocestama – prikljucak od 22,2 kW do 50 kW - Direktno pla?anje;minuta;0,14;NE;;0,14;30.11.2026
+Prekomjerno zauzimanje konektora nakon 45 min besplatnog vremena – na autocestama – prikljucak iznad 50 kW - Direktno pla?anje;minuta;0,14;NE;;0,14;30.11.2026
