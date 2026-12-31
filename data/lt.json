@@ -683,6 +683,34 @@
           "notes": "Stations owned by the city of Kaunas, run by Stuart Energy. The register does not say which way of payment the price applies to, the app may differ. Data: Via Lietuva (ev.vialietuva.lt), license CC BY 4.0, summarised and shown incl. VAT.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
+          "valid_until": "2026-12-30"
+        },
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.28,
+              "precision": "exact",
+              "current": "AC",
+              "session_fee": 0.23
+            },
+            {
+              "price": 0.28,
+              "precision": "exact",
+              "current": "DC",
+              "session_fee": 0.23
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://ev.vialietuva.lt/",
+            "method": "third_party"
+          },
+          "notes": "Stations owned by the city of Kaunas, run by Stuart Energy. The register does not say which way of payment the price applies to, the app may differ. Data: Via Lietuva (ev.vialietuva.lt), license CC BY 4.0, summarised and shown incl. VAT.",
+          "valid_from": "2026-12-31",
+          "valid_from_basis": "observed",
           "valid_until": null
         }
       ]

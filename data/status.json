@@ -1,1645 +1,1650 @@
 {
   "de": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "enbw": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "aral": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "shell": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ewe-go": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "allego": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "pfalzwerke": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "lidl": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "eon": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "vattenfall": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "kaufland": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "aldi-sued": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "mer": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "teag": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "totalenergies": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "citywatt": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "electra": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "fastned": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "swm": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "henw": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "enercity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tanke": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "n-ergie": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ladeverbundplus": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "berliner-stadtwerke": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "audi": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "bmw": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "cupra": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "elli": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "mercedes": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "mini": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "at": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "wien-energie": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "evn": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "smatrics": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "omv": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "shell": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "energie-ag": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "energie-steiermark": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "salzburg-ag": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tiwag": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ikb": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "vkw": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "burgenland-energie": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "oeamtc": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "da-emobil": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "electra": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "allego": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "be": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "allego": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "energyvision": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "antwerpen-laadt": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "interparking": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "dats24": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "electra": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "fastned": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "powerdot": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "q8": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "lidl": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "sparki": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "shell": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "aldi-nord": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "ch": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "joya": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "evpass": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "shell": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "migrol": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "agrola": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "aviavolt": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "lidl": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "electra": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "fastned": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "socar": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "iwb": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "amag": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "cz": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "cez": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "pre": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "eon": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "teplarny-brno": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "lidl": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "mol": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "innogy": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "shell": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "orlen": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "omv": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "electra": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "dk": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "clever": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "norlys": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "eon": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ok": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "circlek": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "q8": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "unox": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "shell": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "nrgi": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "recharge": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "eviny": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "allego": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "fastned": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "fr": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "powerdot": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "engie-vianeo": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "lidl": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "totalenergies": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "driveco": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "eleclerc": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "freshmile": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "electra": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "izivia-fast": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "allego": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "fastned": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "atlante": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "le-plein": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "plug-inn": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "izivia-express": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "belib": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "eborn": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ouest-charge": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "mobive": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "metropolis": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "izivia-grand-lyon": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "lu": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "enodrive": {
-        "status": "ok",
-        "last_success": "2026-12-30"
+        "status": "error",
+        "last_success": "2026-12-30",
+        "message": "enodrive: table \"Unsere Tarife (Chargy und SuperChargy)\" not found"
       },
       "bestcharge": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "sudstroum": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "lidl": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "q8": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "electra": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "shell": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "nl": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "vattenfall": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "totalenergies": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "allego": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "fastned": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "shell": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "qwello": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "velian": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "lidl": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "electra": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "pl": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "greenway": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "powerdot": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "lidl": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "orlen": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "kaufland": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "moya": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "budimex": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tauron": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "eleport": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "chargeeuropa": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "enefit": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "polenergia": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "allego": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "es": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "iberdrola": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "endesa": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "repsol": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "zunder": {
-        "status": "error",
-        "last_success": "2026-12-30",
-        "message": "The operation was aborted due to timeout"
+        "status": "ok",
+        "last_success": "2026-12-31"
       },
       "moeve": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "powerdot": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "wenea": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "acciona": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "endolla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "eranovum": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "allego": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "fastned": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "electra": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "atlante": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "fi": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "abc": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "k-lataus": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "plugit": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "recharge": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "lidl": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "neste": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "st1": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "autoliitto": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "faast": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "allego": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "gb": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "ubitricity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "instavolt": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "mfg": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "bppulse": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "gridserve": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "shell": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "osprey": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "believ": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "beev": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "chargy": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "lidl": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "smart-charge": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "evyve": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "fastned": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "arnold-clark": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "allego": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "hu": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "mobiliti": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "mol": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "eon": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "lidl": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "omv": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "shell": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "eon-myenergy": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "it": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "enel": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "plenitude": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ewiva": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "atlante": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "powy": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "electrip": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "free-to-x": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "neogy": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "duferco": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "electra": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "allego": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "fastned": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "no": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "eviny": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "recharge": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "kople": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "circlek": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "mer": {
-        "status": "ok",
-        "last_success": "2026-12-30"
+        "status": "error",
+        "last_success": "2026-12-30",
+        "message": "HTTP 403 for https://no.mer.eco/ladenettverk/priser/"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "st1": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ishavsveien": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ragde": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "trondheim": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "allego": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "pt": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "galp": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "edp": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "powerdot": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "iberdrola": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "atlante": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "continente": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "moeve": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "enable-mobility": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "se": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "vattenfall": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "recharge": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "mer": {
-        "status": "ok",
-        "last_success": "2026-12-30"
+        "status": "error",
+        "last_success": "2026-12-30",
+        "message": "HTTP 403 for https://se.mer.eco/laddstationer/priser/"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "circlek": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "okq8": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "eon": {
-        "status": "ok",
-        "last_success": "2026-12-30"
+        "status": "error",
+        "last_success": "2026-12-30",
+        "message": "E.ON: \"from\" prices of Direct not found"
       },
       "st1": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "eviny": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "lidl": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "parkering-goteborg": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "uppsala-parkering": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "powerdot": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "allego": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "sk": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "zse-drive": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "greenway": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ejoin": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "omv": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "shell": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "mol": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "is": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "on": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "isorka": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "n1": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "orkusalan": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "orkan": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "instavolt": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "atlantsolia": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "hsorka": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "gr": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "dei-blue": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "nrg-incharge": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "chargespot": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "eko": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "joltie": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "blink": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "electrip": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "athenscharge": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "ee": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "enefit": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "elektrum": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "eleport": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ignitis-on": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "alexela": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "terminal": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "allego": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "hr": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "elen": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "petrol": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "hrvatski-telekom": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "electrip": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "eleport": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "greenway": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "mol": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "lidl": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "ie": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "esb": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ezo": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "lidl": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "weev": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "source": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "brite": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "lt": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "ignitis-on": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "eldrive": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "enefit": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "inbalance-grid": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "vilniaus-apsvietimas": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "elektrum": {
-        "status": "ok",
-        "last_success": "2026-12-30"
+        "status": "error",
+        "last_success": "2026-12-30",
+        "message": "fetch failed (Connect Timeout Error (attempted address: www.elektrum.lt:443, timeout: 10000ms))"
       },
       "lidl": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "via-lietuva": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "eleport": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "kaunas": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "neste": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "lv": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "elektrum": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ignitis-on": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "eleport": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "enefit": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "virsi": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "si": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "petrol": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "gremo": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "mooncharge": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "megatel": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "enertec": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "mol": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "gen-i": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ionity": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "cy": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "eac": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "ro": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "echarge": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "ppcblue": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "omv": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "petrom": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "eldrive": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "evconnect": {
-        "status": "ok",
-        "last_success": "2026-12-30"
+        "status": "error",
+        "last_success": "2026-12-30",
+        "message": "HTTP 403 for https://evconnect.ro/tarife"
       },
       "mol": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "eon": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "evspots": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "rompetrol": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "sibiu": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "bg": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "eldrive": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "fines": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "wink": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "electrocharge": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "omv": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "kaufland": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       },
       "tesla": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   },
   "mt": {
-    "checked_on": "2026-12-30",
+    "checked_on": "2026-12-31",
     "providers": {
       "chargemyride": {
         "status": "ok",
-        "last_success": "2026-12-30"
+        "last_success": "2026-12-31"
       }
     }
   }

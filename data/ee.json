@@ -446,7 +446,7 @@
             "url": "https://ignitison.ee/hind",
             "method": "scraped"
           },
-          "notes": "Range over the stations, the page does not distinguish between app and payment without registration. Regular price, a promotion with lower prices runs 1.10.–31.12.2026.",
+          "notes": "Range over the stations, the page does not distinguish between app and payment without registration.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
           "valid_until": null
