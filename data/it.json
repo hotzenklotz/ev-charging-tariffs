@@ -1534,6 +1534,27 @@
           },
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.66,
+              "price_max": 0.79,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "observed",
           "valid_until": null
         }
       ]
@@ -1566,6 +1587,30 @@
             "method": "scraped"
           },
           "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": {
+            "amount": 1.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.56,
+              "price_max": 0.69,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2027-01-01",
           "valid_from_basis": "observed",
           "valid_until": null
         }
@@ -1600,6 +1645,30 @@
           },
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": {
+            "amount": 19.99,
+            "per": "year"
+          },
+          "energy": [
+            {
+              "price": 0.56,
+              "price_max": 0.69,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "observed",
           "valid_until": null
         }
       ]
@@ -1633,6 +1702,30 @@
           },
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": {
+            "amount": 4.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.46,
+              "price_max": 0.59,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "observed",
           "valid_until": null
         }
       ]
@@ -1665,6 +1758,30 @@
             "method": "scraped"
           },
           "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": {
+            "amount": 49.99,
+            "per": "year"
+          },
+          "energy": [
+            {
+              "price": 0.46,
+              "price_max": 0.59,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2027-01-01",
           "valid_from_basis": "observed",
           "valid_until": null
         }

@@ -1799,6 +1799,45 @@
           },
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.46,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 0.53,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "below": 150
+              }
+            },
+            {
+              "price": 0.56,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 150
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://filiale.kaufland.de/service/e-ladestationen.html",
+            "method": "scraped"
+          },
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "observed",
           "valid_until": null
         }
       ]

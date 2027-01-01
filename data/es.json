@@ -1765,6 +1765,26 @@
           },
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.67,
+              "precision": "from",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "observed",
           "valid_until": null
         }
       ]
@@ -1794,6 +1814,27 @@
             "method": "scraped"
           },
           "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.49,
+              "price_max": 0.67,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2027-01-01",
           "valid_from_basis": "observed",
           "valid_until": null
         }
@@ -1829,6 +1870,30 @@
           "notes": "Calculated from the app price on the price page, the page about the subscription states 0.39-0.59€.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": {
+            "amount": 1.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.39,
+              "price_max": 0.57,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "observed",
           "valid_until": null
         }
       ]
@@ -1862,6 +1927,30 @@
           },
           "notes": "Calculated from the app price on the price page, the page about the subscription states 0.39-0.59€.",
           "valid_from": "2026-12-30",
+          "valid_from_basis": "observed",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": {
+            "amount": 19.99,
+            "per": "year"
+          },
+          "energy": [
+            {
+              "price": 0.39,
+              "price_max": 0.57,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2027-01-01",
           "valid_from_basis": "observed",
           "valid_until": null
         }
@@ -1897,6 +1986,30 @@
           "notes": "Calculated from the app price on the price page, the page about the subscription states 0.39-0.59€.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": {
+            "amount": 4.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.29,
+              "price_max": 0.47,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "observed",
           "valid_until": null
         }
       ]
@@ -1931,6 +2044,62 @@
           "notes": "Calculated from the app price on the price page, the page about the subscription states 0.39-0.59€.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "base_fee": {
+            "amount": 49.99,
+            "per": "year"
+          },
+          "energy": [
+            {
+              "price": 0.29,
+              "price_max": 0.47,
+              "precision": "range",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.go-electra.com/de/price/",
+            "method": "scraped"
+          },
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "atlante-go",
+      "provider": "atlante",
+      "name": "AtlanteGo",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 9.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.36,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://atlante.energy/es/myatlante-app/",
+            "method": "scraped"
+          },
+          "notes": "AtlanteGo subscription at Atlante stations in Spain (GreenGems ChargeBack not deducted). Prices without a subscription depend on the station and are only shown in the myAtlante app. The page does not mention VAT; consumer prices are taken as incl. VAT.",
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "published",
           "valid_until": null
         }
       ]

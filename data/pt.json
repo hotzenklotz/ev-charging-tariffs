@@ -119,6 +119,39 @@
       ]
     },
     {
+      "id": "edp-uve",
+      "provider": "edp",
+      "name": "Cartão EDP Charge / UVE",
+      "kind": "registered",
+      "scope": "own_network",
+      "eligibility": {
+        "type": "membership",
+        "description": "Members of the drivers' association UVE"
+      },
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.5,
+              "precision": "exact"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.uve.pt/page/protocolo-edp-uve-preco-fixo/",
+            "method": "third_party"
+          },
+          "notes": "All costs included, agreed until 2027-03-31. Stations where card and station fee add up to less charge the lower price. The membership fee of UVE is not included.",
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
       "id": "powerdot-adhoc",
       "provider": "powerdot",
       "name": "Powerdot",
@@ -223,6 +256,75 @@
           "notes": "Payment by card terminal or QR code. The power is the maximum of the charger. The page has no price for chargers between 180 and 300 kW.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "atlante-app",
+      "provider": "atlante",
+      "name": "myAtlante",
+      "kind": "registered",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.6,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://atlante.energy/pt-pt/tarifas-de-energia/",
+            "method": "scraped"
+          },
+          "notes": "All costs included. Also applies at fast chargers of other operators in Portugal. Below 50 kW the price depends on the station.",
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "published",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "id": "atlante-go",
+      "provider": "atlante",
+      "name": "AtlanteGo",
+      "kind": "subscription",
+      "scope": "own_network",
+      "versions": [
+        {
+          "base_fee": {
+            "amount": 7.99,
+            "per": "month"
+          },
+          "energy": [
+            {
+              "price": 0.54,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "at_least": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://atlante.energy/pt-pt/tarifas-de-energia/",
+            "method": "scraped"
+          },
+          "notes": "All costs included. Also applies at fast chargers of other operators in Portugal. Below 50 kW the price depends on the station.",
+          "valid_from": "2027-01-01",
+          "valid_from_basis": "published",
           "valid_until": null
         }
       ]
