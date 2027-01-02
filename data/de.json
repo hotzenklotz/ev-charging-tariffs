@@ -2466,6 +2466,47 @@
           },
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
+          "valid_until": "2027-01-01"
+        },
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 0.47,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              },
+              "session_fee": 1.99
+            },
+            {
+              "price": 0.47,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "up_to": 50
+              },
+              "session_fee": 1.99
+            },
+            {
+              "price": 0.69,
+              "precision": "exact",
+              "current": "DC",
+              "power_kw": {
+                "over": 50
+              }
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.henw-mobil.de/de/laden/oeffentliches_laden",
+            "method": "scraped"
+          },
+          "valid_from": "2027-01-02",
+          "valid_from_basis": "observed",
           "valid_until": null
         }
       ]

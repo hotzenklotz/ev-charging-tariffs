@@ -727,6 +727,35 @@
           "notes": "The Bilkraft app shows the current price per station.",
           "valid_from": "2026-12-30",
           "valid_from_basis": "observed",
+          "valid_until": "2027-01-01"
+        },
+        {
+          "base_fee": null,
+          "energy": [
+            {
+              "price": 3.79,
+              "precision": "exact",
+              "current": "AC",
+              "power_kw": {
+                "up_to": 22
+              }
+            },
+            {
+              "price": 4.59,
+              "precision": "exact",
+              "current": "DC"
+            }
+          ],
+          "blocking_fee": {
+            "status": "unknown"
+          },
+          "source": {
+            "url": "https://www.eviny.dk/",
+            "method": "scraped"
+          },
+          "notes": "The Bilkraft app shows the current price per station.",
+          "valid_from": "2027-01-02",
+          "valid_from_basis": "observed",
           "valid_until": null
         }
       ]
